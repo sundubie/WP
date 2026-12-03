@@ -1,0 +1,76 @@
+<!-- 협력기업: 지역 사이드 필터 + 협약 문의서 (기획서 v2 5장) -->
+<div class="phead">
+  <div class="wrap">
+    <p class="phead__crumb"><a href="index.html">홈</a> &gt; <a href="about.html">회사 소개</a> &gt; 협력기업</p>
+    <h1>협력기업</h1>
+    <p>지속가능한 상생을 위한 협력 파트너를 기다립니다.</p>
+  </div>
+</div>
+
+<section id="list" aria-labelledby="list-title">
+  <div class="wrap listing" data-partners>
+    <aside class="side" data-filter-side aria-label="지역 필터">
+      <div class="side__close" style="text-align:right"><button class="icon-btn" type="button" data-side-close aria-label="필터 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+      <fieldset><legend>지역</legend><div data-region-list></div></fieldset>
+      <button class="btn btn--line btn--sm" type="button" data-reset>지역 초기화</button>
+    <div class="side__close" style="margin-top:.75rem"><button class="btn btn--action btn--sm" type="button" data-side-close style="width:100%">결과 보기</button></div>
+    </aside>
+    <div>
+      <h2 class="sec__title" id="list-title">전국 협력기업 <span class="num">89</span>곳</h2>
+      <p class="sec__lead" style="margin-bottom:1.5rem">펜테크 공법으로 시공하는 지역 협력기업입니다. 업체 연락처는 공개 여부를 확인한 뒤 안내합니다.</p>
+      <div class="lbar"><button class="btn btn--line btn--sm filter-open" type="button" data-side-open>지역 선택 <span data-filter-n></span></button><span class="lbar__count" data-count-total aria-live="polite"></span></div>
+      <ul class="plist" data-plist></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--gray" id="inquiry" aria-labelledby="inq-title">
+  <div class="wrap form-layout form-layout--flush">
+    <div>
+      <h2 class="sec__title" id="inq-title">협약 문의</h2>
+      <p class="sec__lead" style="margin-bottom:1.5rem">협약 조건은 문의를 주시면 담당자가 안내합니다.</p>
+      <form data-simple-form novalidate>
+        <div class="grid2">
+          <div class="q"><label for="p-co">업체명<span class="req">필수</span></label><input class="field" id="p-co" name="company" data-required="text" placeholder="예: ○○건설"><p class="err" hidden>업체명을 입력해 주세요.</p></div>
+          <div class="q"><label for="p-name">담당자명<span class="req">필수</span></label><input class="field" id="p-name" name="name" data-required="text" placeholder="홍길동"><p class="err" hidden>담당자명을 입력해 주세요.</p></div>
+          <div class="q"><label for="p-phone">연락처<span class="req">필수</span></label><input class="field" id="p-phone" name="phone" type="tel" data-required="phone" placeholder="010-0000-0000"><p class="err" hidden>연락처를 010-0000-0000 형식으로 입력해 주세요.</p></div>
+          <div class="q"><label for="p-mail">이메일<span class="opt">선택</span></label><input class="field" id="p-mail" name="email" type="email" placeholder="name@example.com"></div>
+        </div>
+        <fieldset class="q" data-required="group">
+          <legend>시공 분야<span class="req">필수, 여러 개 가능</span></legend>
+          <div class="choice">
+            <label><input type="checkbox" name="field" value="방수">방수</label>
+            <label><input type="checkbox" name="field" value="도장">도장</label>
+            <label><input type="checkbox" name="field" value="미장">미장</label>
+            <label><input type="checkbox" name="field" value="포장">포장</label>
+            <label><input type="checkbox" name="field" value="시설물유지관리">시설물 유지관리</label>
+          </div>
+          <p class="err" hidden>시공 분야를 하나 이상 골라 주세요.</p>
+        </fieldset>
+        <div class="q"><label for="p-area">활동 지역<span class="opt">선택</span></label><input class="field" id="p-area" name="area" placeholder="예: 경기 남부, 충남"></div>
+        <div class="q"><label for="p-msg">문의 내용<span class="opt">선택</span></label><textarea class="field" id="p-msg" name="msg"></textarea></div>
+        <div class="q consent" data-required="check">
+          <p>수집 항목: 업체명, 담당자명, 연락처. 협약 문의 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</p>
+          <label class="check"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+          <p class="err" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+        </div>
+        <button class="btn btn--action" type="submit">협약 문의 보내기</button>
+      </form>
+      <div class="done" data-done hidden tabindex="-1">
+        <h2>협약 문의가 접수되었습니다</h2>
+        <p>담당자가 연락드립니다.</p>
+        <p class="demo-note">이 화면은 과제 시연용이며, 입력하신 내용은 어디에도 전송·저장되지 않습니다.</p>
+      </div>
+    </div>
+    <aside class="aside">
+      <div class="box box--navy">
+        <h2>협약 상담 전화</h2>
+        <a class="box__tel num" href="tel:15997041">1599-7041</a>
+      </div>
+      <div class="box">
+        <h2>펜테크가 약속하는 것</h2>
+        <p>협력사 상생과 공정 계약, 공정한 파트너십 운영 (ESG 경영 실천 항목)</p>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+# 펜테크 리뉴얼 사이트 — 작업 안내
+
+완성된 사이트는 `site/`에 있다. 서버 없이 `site/index.html`을 브라우저로 열면 된다.
+
+## 폴더
+
+```
+site/                 배포하는 결과물 (정적 HTML)
+  index.html …        국문 6쪽: index, technology, cases, about, partner, contact
+  en/                 영문 6쪽 (같은 이름)
+  css/tokens.css      디자인 토큰 (색·글자·간격·모서리). 값은 여기서만 바꾼다
+  css/style.css       컴포넌트 스타일
+  js/data.js          영상 45편, 시공 사례 30건, 협력기업 89곳, FAQ (pentech.kr·옥상남TV에서 수집)
+  js/main.js          띠 배너, 메가메뉴, 모바일 메뉴, 검색, 글자 크게, 탭, 영상 창, 시즌 팝업, FAQ
+  js/cases.js         시공 사례 사이드 필터
+  js/forms.js         시공 문의 4단계 신청서, 협약 문의 (서버로 보내지 않음)
+  js/partner.js       협력기업 지역 필터
+  img/                pentech.kr 공개 사진
+site-src/
+  build.py            공통 부분(띠 배너·헤더·메가메뉴·검색·푸터)을 본문과 합쳐 site/*.html 을 만든다
+  ko/*.html, en/*.html  각 페이지 본문
+```
+
+## 고치는 방법
+
+- **헤더·메뉴·푸터·띠 배너 문구**: `site-src/build.py`의 `L` 사전을 고친 뒤 `python3 site-src/build.py`.
+- **페이지 본문**: `site-src/ko/페이지.html` 또는 `site-src/en/페이지.html`을 고친 뒤 같은 명령.
+- **CSS·JS·데이터**: `site/` 안의 파일을 바로 고친다 (조립 대상이 아님).
+- `site/*.html`을 직접 고치면 다음 조립 때 덮어써진다.
+
+## 지켜야 할 것
+
+- 로고(`img/logo.webp`)는 원본 그대로 흰 바탕에만 쓴다. filter·opacity 금지.
+- 숫자·문구는 pentech.kr에 있는 것만. 출처를 옆에 적는다.
+- 문의 양식은 `preventDefault()`로 막혀 있다. 실제 전송 코드를 넣지 않는다.
