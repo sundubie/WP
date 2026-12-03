@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "site"
-PAGES = ["index", "technology", "cases", "about", "partner", "contact"]
+PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact"]
 
 L = {
     "ko": {
@@ -30,7 +30,7 @@ L = {
             ("about", "회사 소개", [
                 ("#ceo", "CEO 인사말", ""), ("#company", "회사 소개", ""), ("#history", "연혁", ""),
                 ("#vision", "회사비전·ESG", ""), ("partner.html#list", "협력기업", ""),
-                ("partner.html#inquiry", "협약 문의", "")]),
+                ("partner-inquiry.html", "협약 문의", "")]),
         ],
         "cta": "시공 문의", "search": "검색", "yt": "옥상남TV 유튜브 채널 (새 창)", "menu": "메뉴", "close": "닫기",
         "lang_title": "English",
@@ -65,7 +65,7 @@ L = {
             ("about", "About", [
                 ("#ceo", "CEO message", ""), ("#company", "Company", ""), ("#history", "History", ""),
                 ("#vision", "Vision & ESG", ""), ("partner.html#list", "Partners", ""),
-                ("partner.html#inquiry", "Partnership inquiry", "")]),
+                ("partner-inquiry.html", "Partnership inquiry", "")]),
         ],
         "cta": "Request a Quote", "search": "Search", "yt": "RoofmanTV YouTube channel (new window)", "menu": "Menu", "close": "Close",
         "lang_title": "한국어",
@@ -90,10 +90,10 @@ L = {
 TITLES = {
     "ko": {"index": "(주)펜테크 | 지붕·외벽·바닥 방수와 AI 균열 진단",
            "technology": "기술공법 | (주)펜테크", "cases": "시공 사례 | (주)펜테크", "about": "회사 소개 | (주)펜테크",
-           "partner": "협력기업 | (주)펜테크", "contact": "시공 문의 | (주)펜테크"},
+           "partner": "협력기업 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크"},
     "en": {"index": "Pentech | Waterproofing for roofs, walls and floors, plus AI crack inspection",
            "technology": "Technology | Pentech", "cases": "Projects | Pentech", "about": "About | Pentech",
-           "partner": "Partners | Pentech", "contact": "Request a Quote | Pentech"},
+           "partner": "Partners | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech"},
 }
 DESC = {
     "ko": "옥상·지붕, 외벽, 지하주차장 바닥의 누수와 균열을 특허 공법으로 고치고, 드론·AI 진단 에어레카로 균열을 데이터로 관리하는 건물 보수 전문 기업 (주)펜테크.",
@@ -122,7 +122,7 @@ def header(lang: str, page: str) -> str:
     t = L[lang]
     other_href = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
     gnb = "".join(
-        f'<a class="gnb__link{" is-current" if key == page or (page == "partner" and key == "about") else ""}" '
+        f'<a class="gnb__link{" is-current" if key == page or (page.startswith("partner") and key == "about") else ""}" '
         f'href="{key}.html" data-col="{i}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
         for i, (key, label, _) in enumerate(t["nav"]))
     cols = ""
@@ -170,9 +170,9 @@ def header(lang: str, page: str) -> str:
     <nav class="gnb" aria-label="{'주 메뉴' if lang == 'ko' else 'Main'}" data-gnb>{gnb}</nav>
     <div class="util">
       <a class="btn btn--action" href="contact.html#form">{t["cta"]}</a>
-      <a class="icon-btn icon-btn--lang" href="{other_href}" hreflang="{t["other"]}" lang="{t["other"]}" title="{t["lang_title"]}" data-lang-link>{ICON["globe"]}<span aria-hidden="true">{t["cur_label"]}</span><span class="sr-only">{t["lang_title"]}</span></a>
-      <button class="icon-btn" type="button" data-search-open aria-label="{t["search"]}">{ICON["search"]}</button>
+      <button class="icon-btn" type="button" data-search-open aria-label="{t["search"]}" title="{t["search"]}">{ICON["search"]}</button>
       <a class="icon-btn icon-btn--yt" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="{t["yt"]}">{ICON["yt"]}</a>
+      <a class="icon-btn icon-btn--lang" href="{other_href}" hreflang="{t["other"]}" lang="{t["other"]}" title="{t["lang_title"]}" data-lang-link>{ICON["globe"]}<span aria-hidden="true">{t["cur_label"]}</span><span class="sr-only">{t["lang_title"]}</span></a>
       <button class="icon-btn menu-btn" type="button" data-mnav-open aria-label="{t["menu"]}" aria-expanded="false">{ICON["menu"]}</button>
     </div>
   </div>
@@ -252,8 +252,11 @@ def page_html(lang: str, page: str, body: str) -> str:
     pre = "../" if lang == "en" else ""
     alt_ko = f'{"../" if lang == "en" else ""}{page}.html'
     alt_en = f'{"" if lang == "en" else "en/"}{page}.html'
-    extra_js = {"cases": ["cases.js"], "contact": ["forms.js"], "partner": ["forms.js", "partner.js"]}.get(page, [])
+    extra_js = {"cases": ["cases.js"], "contact": ["forms.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"]}.get(page, [])
     scripts = "".join(f'<script src="{pre}js/{s}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
+    if page == "partner":  # 지도: Leaflet 1.9.4 (cdnjs)
+        scripts = ('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
+                   '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>') + scripts
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>

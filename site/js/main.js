@@ -188,15 +188,18 @@
     window.addEventListener('hashchange', fromHash); fromHash();
   }
 
-  /* ---- 시즌 레이어 팝업 (메인) ---- */
+  /* ---- 시즌 안내 사이드바 (메인): 접으면 세로 탭으로 남고, 오늘 하루 숨기면 사라진다 ---- */
   var popup = $('[data-popup]');
   if (popup && store('pt-popup-hide') !== today()) {
     var md = function (s) { var p = s.split('-'); return +p[0] * 100 + +p[1]; };
     var now = new Date(), cur = (now.getMonth() + 1) * 100 + now.getDate();
     var s = md(popup.dataset.start), e2 = md(popup.dataset.end);
     var inRange = s <= e2 ? (cur >= s && cur <= e2) : (cur >= s || cur <= e2);
-    if (inRange) popup.hidden = false;
-    $('[data-popup-close]', popup).addEventListener('click', function () { popup.hidden = true; });
+    var tab = $('[data-popup-tab]', popup);
+    var setOpen = function (on) { popup.classList.toggle('is-open', on); tab.setAttribute('aria-expanded', on); store('pt-popup-fold', on ? '' : today()); };
+    if (inRange) { popup.hidden = false; if (store('pt-popup-fold') === today() || window.innerWidth < 1024) setOpen(false); }
+    tab.addEventListener('click', function () { setOpen(true); var b = $('.btn', popup); if (b) b.focus(); });
+    $('[data-popup-close]', popup).addEventListener('click', function () { setOpen(false); tab.focus(); });
     $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });
   }
 
@@ -233,7 +236,7 @@
       ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection project 50'],
       ['technology.html#patent', 'Patents & certifications', 'patent certification'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
-      ['partner.html', 'Partners', 'partner partnership'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
+      ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
     ] : [
       ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
       ['technology.html#wallterguard', '월터가드 · 외벽 보수·방수', '외벽 균열 재도장 ALC 적벽돌 드라이비트 타일 백화'],
@@ -243,7 +246,7 @@
       ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 프로젝트 50'],
       ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
-      ['partner.html', '협력기업', '협력기업 협약'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
+      ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
       ['contact.html#docs', '자료 내려받기 (카탈로그·제안서·시방서)', '자료 다운로드 카탈로그 시방서 제안서']
     ];
     var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };

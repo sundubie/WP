@@ -145,20 +145,23 @@
 <div class="partner-band">
   <div class="wrap partner-band__in">
     <p>전국에서 펜테크 공법을 함께 시공할 협력기업을 찾습니다.</p>
-    <a class="btn btn--line btn--sm" href="partner.html#inquiry">협약 문의</a>
+    <a class="btn btn--line btn--sm" href="partner-inquiry.html">협약 문의</a>
   </div>
 </div>
 
-<!-- 시즌 레이어 팝업: 날짜가 맞을 때만 보인다 (기획서 v2 4장) -->
-<aside class="popup" data-popup data-start="12-01" data-end="02-28" aria-labelledby="popup-title" hidden>
-  <div class="popup__body">
-    <img src="img/tech/4/ex_01.webp" alt="" width="378" height="272">
-    <h2 id="popup-title">눈·결빙철 미끄럼 사고,<br>미리 막을 수 있습니다</h2>
-    <p>비·눈·결빙 때 노면 마찰력이 급감합니다. 단지 내 교차로와 경사로를 로드가드로 점검해 보세요.</p>
-    <a class="btn btn--action" href="technology.html#roadguard">로드가드 보기</a>
-  </div>
-  <div class="popup__foot">
-    <button type="button" data-popup-today>오늘 하루 보지 않기</button>
-    <button type="button" data-popup-close>닫기</button>
+<!-- 시즌 안내 사이드바: 날짜가 맞을 때만 보이고, 닫으면 오른쪽 세로 탭으로 접힌다 (기획서 v2 4장) -->
+<aside class="sidepop is-open" data-popup data-start="12-01" data-end="02-28" aria-label="시즌 안내" hidden>
+  <button class="sidepop__tab" type="button" data-popup-tab aria-expanded="false">겨울철 안내</button>
+  <div class="sidepop__panel">
+    <div class="sidepop__body">
+      <img src="img/tech/4/ex_01.webp" alt="" width="378" height="272">
+      <h2>눈·결빙철 미끄럼 사고,<br>미리 막을 수 있습니다</h2>
+      <p>비·눈·결빙 때 노면 마찰력이 급감합니다. 단지 내 교차로와 경사로를 로드가드로 점검해 보세요.</p>
+      <a class="btn btn--action" href="technology.html#roadguard">로드가드 보기</a>
+    </div>
+    <div class="sidepop__foot">
+      <button type="button" data-popup-today>오늘 하루 보지 않기</button>
+      <button type="button" data-popup-close>접기</button>
+    </div>
   </div>
 </aside>

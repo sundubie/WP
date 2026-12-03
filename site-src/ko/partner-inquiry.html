@@ -1,0 +1,58 @@
+<!-- 협약 문의: 별도 페이지 -->
+<div class="phead">
+  <div class="wrap">
+    <p class="phead__crumb"><a href="index.html">홈</a> &gt; <a href="about.html">회사 소개</a> &gt; 협약 문의</p>
+    <h1>협약 문의</h1>
+    <p>지속가능한 상생을 위한 협력 파트너를 기다립니다. 협약 조건은 문의를 주시면 담당자가 안내합니다.</p>
+  </div>
+</div>
+
+<div class="wrap form-layout">
+  <div>
+    <form data-simple-form novalidate>
+      <div class="grid2">
+        <div class="q"><label for="p-co">업체명<span class="req">필수</span></label><input class="field" id="p-co" name="company" data-required="text" placeholder="예: ○○건설"></div>
+        <div class="q"><label for="p-name">담당자명<span class="req">필수</span></label><input class="field" id="p-name" name="name" data-required="text" placeholder="홍길동"></div>
+        <div class="q"><label for="p-phone">연락처<span class="req">필수</span></label><input class="field" id="p-phone" name="phone" type="tel" data-required="phone" placeholder="010-0000-0000"></div>
+        <div class="q"><label for="p-mail">이메일<span class="opt">선택</span></label><input class="field" id="p-mail" name="email" type="email" placeholder="name@example.com"></div>
+      </div>
+      <fieldset class="q" data-required="group">
+        <legend>시공 분야<span class="req">필수, 여러 개 가능</span></legend>
+        <div class="choice">
+          <label><input type="checkbox" name="field" value="방수">방수</label>
+          <label><input type="checkbox" name="field" value="도장">도장</label>
+          <label><input type="checkbox" name="field" value="미장">미장</label>
+          <label><input type="checkbox" name="field" value="포장">포장</label>
+          <label><input type="checkbox" name="field" value="시설물유지관리">시설물 유지관리</label>
+        </div>
+      </fieldset>
+      <div class="q"><label for="p-area">활동 지역<span class="opt">선택</span></label><input class="field" id="p-area" name="area" placeholder="예: 경기 남부, 충남"></div>
+      <div class="q"><label for="p-msg">문의 내용<span class="opt">선택</span></label><textarea class="field" id="p-msg" name="msg"></textarea></div>
+      <div class="q consent" data-required="check">
+        <p>수집 항목: 업체명, 담당자명, 연락처. 협약 문의 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</p>
+        <label class="check"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+      </div>
+      <button class="btn btn--action" type="submit">협약 문의 보내기</button>
+    </form>
+    <div class="done" data-done hidden tabindex="-1">
+      <h2>협약 문의가 접수되었습니다</h2>
+      <p>담당자가 연락드립니다.</p>
+      <p class="demo-note">이 화면은 과제 시연용이며, 입력하신 내용은 어디에도 전송·저장되지 않습니다.</p>
+    </div>
+  </div>
+  <aside class="aside" aria-label="협약 안내">
+    <div class="box box--navy">
+      <h2>협약 상담 전화</h2>
+      <a class="box__tel num" href="tel:15997041">1599-7041</a>
+    </div>
+    <div class="box">
+      <h2>펜테크가 약속하는 것</h2>
+      <p>협력사 상생과 공정 계약, 공정한 파트너십 운영 (ESG 경영 실천 항목)</p>
+    </div>
+    <div class="box">
+      <h2>지금 함께하는 곳</h2>
+      <p>전국 12개 시·도의 협력기업 89곳</p>
+      <p style="margin-top:.75rem"><a class="link" href="partner.html">협력기업 지도 보기</a></p>
+    </div>
+  </aside>
+</div>
