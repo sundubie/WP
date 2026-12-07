@@ -1,20 +1,22 @@
 # 펜테크 리뉴얼 사이트 — 작업 안내
 
+> 이어서 작업한다면 먼저 `docs/handoff.md`(인수인계서)를 읽는다.
+
 완성된 사이트는 `site/`에 있다. 서버 없이 `site/index.html`을 브라우저로 열면 된다.
 
 ## 폴더
 
 ```
 site/                 배포하는 결과물 (정적 HTML)
-  index.html …        국문 6쪽: index, technology, cases, about, partner, contact
-  en/                 영문 6쪽 (같은 이름)
+  index.html …        국문 7쪽: index, technology, cases, about, partner, partner-inquiry, contact
+  en/                 영문 7쪽 (같은 이름)
   css/tokens.css      디자인 토큰 (색·글자·간격·모서리). 값은 여기서만 바꾼다
   css/style.css       컴포넌트 스타일
   js/data.js          영상 45편, 시공 사례 30건, 협력기업 89곳, FAQ (pentech.kr·옥상남TV에서 수집)
-  js/main.js          띠 배너, 메가메뉴, 모바일 메뉴, 검색, 글자 크게, 탭, 영상 창, 시즌 팝업, FAQ
+  js/main.js          띠 배너, 메가메뉴, 모바일 메뉴, 검색, 글자 크게, 탭, 영상 창, 시즌 사이드 팝업, FAQ
   js/cases.js         시공 사례 사이드 필터
-  js/forms.js         시공 문의 4단계 신청서, 협약 문의 (서버로 보내지 않음)
-  js/partner.js       협력기업 지역 필터
+  js/forms.js         시공 문의 4단계 신청서, 협약 문의서 (서버로 보내지 않음)
+  js/partner.js       협력기업 지도(Leaflet, 핀 89개) + 목록 표
   img/                pentech.kr 공개 사진
 site-src/
   build.py            공통 부분(띠 배너·헤더·메가메뉴·검색·푸터)을 본문과 합쳐 site/*.html 을 만든다
