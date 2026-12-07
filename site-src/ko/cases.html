@@ -1,0 +1,56 @@
+<!-- 시공 사례: 사진 사례와 영상을 왼쪽 필터 하나로 함께 거른다 (기획서 v2 6장) -->
+<div class="phead">
+  <div class="wrap">
+    <p class="phead__crumb"><a href="index.html">홈</a> &gt; 시공 사례</p>
+    <h1>시공 사례</h1>
+    <p>실제 시공으로 확인하는 펜테크의 공법. 우리와 같은 건물의 사례만 골라 보세요.</p>
+  </div>
+</div>
+
+<div class="wrap listing" data-cases>
+  <aside class="side" data-filter-side aria-label="필터">
+    <div class="side__close" style="text-align:right"><button class="icon-btn" type="button" data-side-close aria-label="필터 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <fieldset>
+      <legend>부위</legend>
+      <label class="check"><input type="checkbox" name="part" value="roof">지붕·옥상<em data-count="part:roof"></em></label>
+      <label class="check"><input type="checkbox" name="part" value="wall">외벽<em data-count="part:wall"></em></label>
+      <label class="check"><input type="checkbox" name="part" value="floor">바닥·주차장<em data-count="part:floor"></em></label>
+      <label class="check"><input type="checkbox" name="part" value="ai">AI 균열 진단<em data-count="part:ai"></em></label>
+    </fieldset>
+    <fieldset>
+      <legend>건물 유형</legend>
+      <label class="check"><input type="checkbox" name="building" value="apt">아파트<em data-count="building:apt"></em></label>
+      <label class="check"><input type="checkbox" name="building" value="house">주택·펜션<em data-count="building:house"></em></label>
+      <label class="check"><input type="checkbox" name="building" value="public">교회·학교·공공<em data-count="building:public"></em></label>
+      <label class="check"><input type="checkbox" name="building" value="biz">상가·공장<em data-count="building:biz"></em></label>
+    </fieldset>
+    <fieldset data-only="video">
+      <legend>영상 유형</legend>
+      <label class="check"><input type="checkbox" name="type" value="cause">왜 새나요<em data-count="type:cause"></em></label>
+      <label class="check"><input type="checkbox" name="type" value="process">시공 과정<em data-count="type:process"></em></label>
+      <label class="check"><input type="checkbox" name="type" value="result">시공 전후<em data-count="type:result"></em></label>
+      <label class="check"><input type="checkbox" name="type" value="voice">고객 증언<em data-count="type:voice"></em></label>
+      <label class="check"><input type="checkbox" name="type" value="news">회사 소식<em data-count="type:news"></em></label>
+    </fieldset>
+    <button class="btn btn--line btn--sm" type="button" data-reset>조건 초기화</button>
+    <div class="side__close" style="margin-top:.75rem"><button class="btn btn--action btn--sm" type="button" data-side-close style="width:100%">결과 보기</button></div>
+  </aside>
+
+  <div>
+    <div class="lbar">
+      <div class="seg" role="group" aria-label="보기">
+        <button type="button" data-view="all" aria-pressed="true">전체</button>
+        <button type="button" data-view="case" aria-pressed="false">사진 사례</button>
+        <button type="button" data-view="video" aria-pressed="false">영상</button>
+      </div>
+      <button class="btn btn--line btn--sm filter-open" type="button" data-side-open>필터 <span data-filter-n></span></button>
+      <span class="lbar__count" data-count-total aria-live="polite"></span>
+    </div>
+    <div class="chips" data-chips style="margin-bottom:1rem"></div>
+    <div class="cards" data-results></div>
+    <div class="cta-mini">
+      <p>우리 단지도 같은 문제라면, 고른 조건 그대로 문의하세요.</p>
+      <a class="btn btn--action" href="contact.html#form" data-cases-cta>시공 문의</a>
+    </div>
+  </div>
+</div>

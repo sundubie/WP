@@ -1,0 +1,283 @@
+/* 펜테크 리뉴얼 공통 스크립트
+   띠 배너, 헤더(메가메뉴), 모바일 메뉴, 검색, 글자 크기, 탭, 영상 카드·창, 시즌 팝업, FAQ */
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var EN = html.lang === 'en';
+  var BASE = EN ? '../' : '';
+  var T = EN ? {
+    play: 'Play video', ytOpen: 'Watch on YouTube', ask: 'Ask about this', korean: 'Korean audio',
+    topic: { roof: 'Roof', wall: 'Wall', floor: 'Floor', ai: 'AI check' },
+    type: { cause: 'Why it leaks', process: 'How it is done', result: 'Before & after', voice: 'Customer voice', news: 'News' },
+    groups: { page: 'Pages', video: 'Videos', faq: 'FAQ', case: 'Projects' }, none: 'No results. Try a shorter word, or call us.',
+    all: 'All'
+  } : {
+    play: '영상 재생', ytOpen: '유튜브에서 보기', ask: '이 내용으로 시공 문의', korean: '',
+    topic: { roof: '지붕·옥상', wall: '외벽', floor: '바닥·주차장', ai: 'AI 진단' },
+    type: { cause: '왜 새나요', process: '시공 과정', result: '시공 전후', voice: '고객 증언', news: '회사 소식' },
+    groups: { page: '페이지', video: '영상', faq: '자주 묻는 질문', case: '시공 사례' }, none: '찾는 내용이 없습니다. 더 짧은 말로 검색하거나 1599-7041로 전화 주세요.',
+    all: '전체'
+  };
+  window.PT = { EN: EN, BASE: BASE, T: T };
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  PT.$ = $; PT.$$ = $$; PT.esc = esc;
+
+  /* ---- 글자 크게 ---- */
+  if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
+  function syncFs() { $$('[data-fs-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', html.classList.contains('fs-lg')); }); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fs-toggle]'); if (!b) return;
+    html.classList.toggle('fs-lg'); store('pt-fs', html.classList.contains('fs-lg') ? 'lg' : 'md'); syncFs();
+  });
+
+  /* ---- 띠 배너 ---- */
+  var strip = $('[data-strip]');
+  if (strip) {
+    if (store('pt-strip-hide') === today()) strip.hidden = true;
+    $('[data-strip-close]', strip).addEventListener('click', function () { strip.hidden = true; });
+    $('[data-strip-today]', strip).addEventListener('click', function () { store('pt-strip-hide', today()); strip.hidden = true; });
+  }
+
+  /* ---- 헤더: 스크롤 시 높이 줄이기 ---- */
+  var header = $('[data-header]');
+  var onScroll = function () { header.classList.toggle('is-small', window.scrollY > 40); };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---- 메가메뉴: 어느 메뉴든 전체 펼침, 고른 열만 밝게 ---- */
+  var mega = $('[data-mega]'), closeTimer;
+  var gnbLinks = $$('.gnb__link'), cols = $$('.mega__col[data-col]');
+  function setActive(i) {
+    gnbLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.col === String(i)); });
+    cols.forEach(function (c) { c.classList.toggle('is-active', c.dataset.col === String(i)); });
+  }
+  function openMega(i) { clearTimeout(closeTimer); header.classList.add('is-open'); setActive(i); }
+  function closeMega() { header.classList.remove('is-open'); setActive(-1); showSide('default'); }
+  function laterClose() { clearTimeout(closeTimer); closeTimer = setTimeout(closeMega, 300); }
+  gnbLinks.forEach(function (a) {
+    a.addEventListener('mouseenter', function () { openMega(a.dataset.col); });
+    a.addEventListener('focus', function () { openMega(a.dataset.col); });
+  });
+  cols.forEach(function (c) {
+    c.addEventListener('mouseenter', function () { openMega(c.dataset.col); });
+    c.addEventListener('focusin', function () { openMega(c.dataset.col); });
+  });
+  if (mega) {
+    mega.addEventListener('mouseenter', function () { clearTimeout(closeTimer); });
+    mega.addEventListener('mouseleave', laterClose);
+    $('[data-gnb]').addEventListener('mouseleave', laterClose);
+    header.addEventListener('focusout', function (e) { if (!header.contains(e.relatedTarget)) closeMega(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) {
+        var cur = $('.gnb__link.is-active'); closeMega(); if (cur) cur.focus();
+      }
+    });
+    $$('.gnb__link').forEach(function (a) {
+      a.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); var first = $('.mega__col[data-col="' + a.dataset.col + '"] a'); if (first) first.focus(); }
+      });
+    });
+  }
+  /* 영상으로 보기에 올리면 오른쪽 칸을 썸네일로 바꾼다 */
+  function showSide(which) { $$('[data-side]').forEach(function (s) { s.hidden = s.dataset.side !== which; }); }
+  var pv = $('[data-preview="videos"]'), pvList = $('[data-mega-videos]'), pvFilled = false;
+  function fillPreview() {
+    if (pvFilled || !pvList || !window.PT_VIDEOS) return; pvFilled = true;
+    ['uxeToRFAPY8', '9_C5nbqkTNU', '36cPU5Ue2kc'].map(videoById).filter(Boolean).forEach(function (v) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + v.id + '" data-video="' + v.id + '"><img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" alt="" width="112" height="63" loading="lazy"><span>' + esc(v.title) + '</span></a>';
+      pvList.appendChild(li);
+    });
+  }
+  if (pv) {
+    ['mouseenter', 'focus'].forEach(function (ev) { pv.addEventListener(ev, function () { fillPreview(); showSide('videos'); }); });
+    $$('.mega__col a').forEach(function (a) { if (a !== pv) a.addEventListener('mouseenter', function () { showSide('default'); }); });
+  }
+
+  /* ---- 모바일 메뉴 ---- */
+  var mnav = $('[data-mnav]'), mOpen = $('[data-mnav-open]');
+  if (mnav && mOpen) {
+    mOpen.addEventListener('click', function () { mnav.hidden = false; mOpen.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('[data-mnav-close]').focus(); });
+    $('[data-mnav-close]').addEventListener('click', function () { mnav.hidden = true; mOpen.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; mOpen.focus(); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) { mnav.hidden = true; document.body.style.overflow = ''; } });
+  }
+
+  /* ---- 언어 전환: 지금 보는 위치(#, ?)를 그대로 넘긴다 ---- */
+  $$('[data-lang-link], .mnav__tools a[hreflang]').forEach(function (a) {
+    a.addEventListener('click', function () { a.href = a.getAttribute('href').split(/[?#]/)[0] + location.search + location.hash; });
+  });
+
+  /* ---- 영상 카드 / 영상 창 ---- */
+  function videoById(id) { return (window.PT_VIDEOS || []).filter(function (v) { return v.id === id; })[0]; }
+  PT.videoCard = function (v) {
+    return '<button class="card" type="button" data-video="' + v.id + '">' +
+      '<span class="card__img"><img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">' +
+      '<span class="card__play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0v12l10-6z"/></svg></span></span>' +
+      '<span class="card__body"><span class="card__title">' + esc(v.title) + '</span><span class="card__tags">' +
+      '<span class="tag">' + T.topic[v.topic] + '</span><span class="tag tag--data">' + T.type[v.type] + '</span>' +
+      (EN ? '<span class="tag">' + T.korean + '</span>' : '') + '</span></span>' +
+      '<span class="sr-only">' + T.play + '</span></button>';
+  };
+  $$('[data-video-cards]').forEach(function (box) {
+    box.innerHTML = box.dataset.videoCards.split(',').map(videoById).filter(Boolean).map(PT.videoCard).join('');
+  });
+  var feat = $('[data-featured-videos]');
+  if (feat && window.PT_VIDEOS) feat.innerHTML = ['uxeToRFAPY8', '9_C5nbqkTNU', '36cPU5Ue2kc'].map(videoById).filter(Boolean).map(PT.videoCard).join('');
+
+  var modal = $('[data-modal]'), lastFocus;
+  PT.openModal = function (title, mediaHtml, footHtml) {
+    lastFocus = document.activeElement;
+    $('[data-modal-title]').textContent = title;
+    $('[data-modal-media]').innerHTML = mediaHtml;
+    $('[data-modal-foot]').innerHTML = footHtml || '';
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+    $('[data-modal-close]').focus();
+  };
+  function closeModal() { modal.hidden = true; $('[data-modal-media]').innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  if (modal) {
+    $('[data-modal-close]').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') { /* 창 안에서만 초점 이동 */
+        var f = $$('button, a[href], iframe', modal); var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  var partToQuery = function (topic) { return topic === 'ai' ? 'type=aireka' : 'part=' + topic; };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-video]'); if (!b || !modal) return;
+    e.preventDefault();
+    var id = b.dataset.video, v = videoById(id) || { title: '', topic: 'roof' };
+    closeMega();
+    PT.openModal(v.title,
+      '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + esc(v.title) + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>',
+      '<a class="link" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + T.ytOpen + '</a>' +
+      '<a class="btn btn--action btn--sm" href="contact.html?' + partToQuery(v.topic) + '#form">' + T.ask + '</a>');
+  });
+
+  /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
+  var tabs = $('[data-tabs]');
+  if (tabs) {
+    var btns = $$('[role="tab"]', tabs);
+    var panels = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+    var select = function (id, focusPanel) {
+      var found = false;
+      btns.forEach(function (b, i) {
+        var on = b.getAttribute('aria-controls') === id; if (on) found = true;
+        b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on;
+      });
+      if (!found) return select(btns[0].getAttribute('aria-controls'));
+      if (focusPanel) { window.scrollTo({ top: tabs.offsetTop - 64, behavior: 'auto' }); }
+    };
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true); });
+      b.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+        var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
+      });
+    });
+    var fromHash = function () { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id)); };
+    window.addEventListener('hashchange', fromHash); fromHash();
+  }
+
+  /* ---- 시즌 안내 사이드바 (메인): 접으면 세로 탭으로 남고, 오늘 하루 숨기면 사라진다 ---- */
+  var popup = $('[data-popup]');
+  if (popup && store('pt-popup-hide') !== today()) {
+    var md = function (s) { var p = s.split('-'); return +p[0] * 100 + +p[1]; };
+    var now = new Date(), cur = (now.getMonth() + 1) * 100 + now.getDate();
+    var s = md(popup.dataset.start), e2 = md(popup.dataset.end);
+    var inRange = s <= e2 ? (cur >= s && cur <= e2) : (cur >= s || cur <= e2);
+    var tab = $('[data-popup-tab]', popup);
+    var setOpen = function (on) { popup.classList.toggle('is-open', on); tab.setAttribute('aria-expanded', on); store('pt-popup-fold', on ? '' : today()); };
+    if (inRange) { popup.hidden = false; if (store('pt-popup-fold') === today() || window.innerWidth < 1024) setOpen(false); }
+    tab.addEventListener('click', function () { setOpen(true); var b = $('.btn', popup); if (b) b.focus(); });
+    $('[data-popup-close]', popup).addEventListener('click', function () { setOpen(false); tab.focus(); });
+    $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });
+  }
+
+  /* ---- FAQ (시공 문의) ---- */
+  var faqBox = $('[data-faq]');
+  var FAQ = EN ? window.PT_FAQ_EN : window.PT_FAQ;
+  if (faqBox && FAQ) {
+    var pins = EN ? [] : ['겨울', '냄새', '통행', '폐기물', '개인주택'];
+    var cats = [T.all].concat(FAQ.map(function (f) { return f.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    var catBox = $('[data-faq-cats]'), list = $('[data-faq-list]');
+    var render = function (cat) {
+      var items = FAQ.slice();
+      if (cat === T.all) {
+        items.sort(function (a, b) { var pa = pins.some(function (p) { return a.q.indexOf(p) > -1; }) ? 0 : 1, pb = pins.some(function (p) { return b.q.indexOf(p) > -1; }) ? 0 : 1; return pa - pb; });
+      } else items = items.filter(function (f) { return f.cat === cat; });
+      list.innerHTML = items.map(function (f) { return '<details class="qa"><summary>' + esc(f.q) + ' <small>' + esc(f.cat) + '</small></summary><p>' + esc(f.a) + '</p></details>'; }).join('');
+      $$('button', catBox).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat); });
+    };
+    catBox.innerHTML = cats.map(function (c) { return '<button type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    catBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) render(b.dataset.cat); });
+    render(T.all);
+  }
+
+  /* ---- 검색 ---- */
+  var sBox = $('[data-search]');
+  if (sBox) {
+    var input = $('[data-search-input]'), out = $('[data-search-results]'), sOpenBtn;
+    var pages = EN ? [
+      ['technology.html#roofguard', 'Roof Guard', 'roof leak waterproofing slab shingle tile'],
+      ['technology.html#wallterguard', 'Wallter Guard', 'wall cracks repainting ALC brick'],
+      ['technology.html#penterguard', 'Penter Guard', 'parking garage floor dust odor'],
+      ['technology.html#roadguard', 'Road Guard', 'anti-slip crosswalk ice'],
+      ['technology.html#polyurea', 'Polyurea', 'fast curing coating emergency'],
+      ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection project 50'],
+      ['technology.html#patent', 'Patents & certifications', 'patent certification'],
+      ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
+      ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
+    ] : [
+      ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
+      ['technology.html#wallterguard', '월터가드 · 외벽 보수·방수', '외벽 균열 재도장 ALC 적벽돌 드라이비트 타일 백화'],
+      ['technology.html#penterguard', '펜터가드 · 지하주차장 바닥', '지하주차장 바닥 분진 냄새 타이어 에폭시'],
+      ['technology.html#roadguard', '로드가드 · 미끄럼방지 포장', '미끄럼 결빙 횡단보도 어린이 보호구역 경사로'],
+      ['technology.html#polyurea', '폴리우레아 · 친환경 방수재', '폴리우레아 긴급 누수 관급 수영장'],
+      ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 프로젝트 50'],
+      ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
+      ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
+      ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
+      ['contact.html#docs', '자료 내려받기 (카탈로그·제안서·시방서)', '자료 다운로드 카탈로그 시방서 제안서']
+    ];
+    var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };
+    var close = function () { sBox.hidden = true; document.body.style.overflow = ''; if (sOpenBtn) sOpenBtn.focus(); };
+    $$('[data-search-open]').forEach(function (b) { b.addEventListener('click', open); });
+    $('[data-search-close]').addEventListener('click', close);
+    sBox.addEventListener('click', function (e) { if (e.target === sBox) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sBox.hidden) close(); });
+    var run = function (q) {
+      q = q.trim().toLowerCase(); if (!q) { out.innerHTML = ''; return; }
+      var words = q.split(/\s+/);
+      var hit = function (text) { text = text.toLowerCase(); return words.every(function (w) { return text.indexOf(w) > -1; }); };
+      var groups = [];
+      var pg = pages.filter(function (p) { return hit(p[1] + ' ' + p[2]); }).map(function (p) { return [p[0], p[1], '']; });
+      if (pg.length) groups.push([T.groups.page, pg]);
+      var vd = (window.PT_VIDEOS || []).filter(function (v) { return hit(v.title + ' ' + T.topic[v.topic]); }).slice(0, 6)
+        .map(function (v) { return ['cases.html?view=video', v.title, T.topic[v.topic] + ' / ' + T.type[v.type], v.id]; });
+      if (vd.length) groups.push([T.groups.video, vd]);
+      var fq = ((EN ? window.PT_FAQ_EN : window.PT_FAQ) || []).filter(function (f) { return hit(f.q + ' ' + f.a + ' ' + f.cat); }).slice(0, 5)
+        .map(function (f) { return ['contact.html#faq', f.q, f.cat]; });
+      if (fq.length) groups.push([T.groups.faq, fq]);
+      out.innerHTML = groups.length ? groups.map(function (g) {
+        return '<div><h3>' + g[0] + ' (' + g[1].length + ')</h3><ul>' + g[1].map(function (r) {
+          return '<li><a href="' + r[0] + '"' + (r[3] ? ' data-video="' + r[3] + '"' : '') + '>' + esc(r[1]) + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</a></li>';
+        }).join('') + '</ul></div>';
+      }).join('') : '<p class="search__empty">' + T.none + '</p>';
+    };
+    input.addEventListener('input', function () { run(input.value); });
+    $('[data-search-form]').addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
+    $$('[data-q]', sBox).forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.q; run(b.dataset.q); input.focus(); }); });
+    out.addEventListener('click', function (e) { if (e.target.closest('a') && !e.target.closest('[data-video]')) close(); else if (e.target.closest('[data-video]')) { sBox.hidden = true; document.body.style.overflow = 'hidden'; } });
+  }
+  syncFs();
+})();

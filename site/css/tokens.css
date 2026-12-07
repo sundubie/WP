@@ -1,0 +1,66 @@
+/* Pentech Site System — 디자인 토큰 (기획서 v1 11장 + v2 10장)
+   값은 여기서만 정하고, style.css는 변수만 쓴다. */
+:root {
+  /* 색: 로고 남색이 기준, 주황은 상담 버튼 전용, 파랑은 AI·데이터 전용 */
+  --pt-navy-900: #181C61;   /* 로고색, 제목, 패널 */
+  --pt-navy-700: #2A3192;   /* 링크, 선택 상태, 초점 */
+  --pt-navy-050: #EEF0F8;   /* 선택 배경 */
+  --pt-action:   #C2410C;   /* 시공 문의 버튼 */
+  --pt-action-dark: #9A3412;
+  --pt-data:     #1764E3;   /* 에어레카·측정 표시 */
+  --pt-data-soft:#8FB4FF;   /* 어두운 바탕 위 데이터 표시 */
+  --pt-ink:      #1A1D29;   /* 본문 */
+  --pt-ink-sub:  #4A4F5C;   /* 보조 글자 */
+  --pt-line:     #D5D8DE;   /* 구분선, 카드 테두리 */
+  --pt-surface:  #FFFFFF;
+  --pt-concrete: #F2F3F5;   /* 섹션 배경 (차가운 콘크리트 회색) */
+  --pt-success:  #157F3B;
+  --pt-error:    #C62828;
+
+  /* 글자: Pretendard 한 가족, 본문 18px */
+  --pt-font: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --pt-fs-display: clamp(2.125rem, 1.2rem + 3.2vw, 3.25rem);
+  --pt-fs-h1: clamp(1.875rem, 1.3rem + 1.8vw, 2.5rem);
+  --pt-fs-h2: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
+  --pt-fs-h3: clamp(1.3125rem, 1.15rem + .5vw, 1.5rem);
+  --pt-fs-stat: clamp(2.25rem, 1.6rem + 2vw, 3rem);
+  --pt-fs-lead: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --pt-fs-body: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);
+  --pt-fs-label: 1rem;
+  --pt-fs-caption: .9375rem;
+
+  /* 간격 (4px 배수) */
+  --pt-s1: .25rem; --pt-s2: .5rem; --pt-s3: .75rem; --pt-s4: 1rem; --pt-s5: 1.5rem;
+  --pt-s6: 2rem; --pt-s7: 3rem; --pt-s8: 4rem; --pt-s9: 6rem;
+  --pt-section: clamp(4rem, 3rem + 3vw, 6rem);
+  --pt-container: 1200px;
+  --pt-gutter: clamp(1rem, .6rem + 1.5vw, 1.5rem);
+
+  /* 형태: 각지게 (v2 10장) */
+  --pt-radius-0: 0;
+  --pt-radius-2: 2px;
+  --pt-radius-4: 4px;
+
+  /* 크기 */
+  --pt-strip-h: 64px;
+  --pt-header-h: 80px;
+  --pt-header-h-small: 64px;
+  --pt-btn-h: 56px;
+  --pt-btn-h-sm: 48px;
+  --pt-tap: 48px;
+
+  /* 움직임: 사용자가 누르거나 올렸을 때만 */
+  --pt-fast: 150ms;
+  --pt-mid: 250ms;
+  --pt-ease: cubic-bezier(.2, .7, .3, 1);
+
+  --pt-focus: 0 0 0 2px #fff, 0 0 0 5px var(--pt-navy-700);
+}
+
+@media (max-width: 1023px) {
+  :root { --pt-strip-h: 52px; --pt-header-h: 64px; --pt-btn-h: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --pt-fast: 0ms; --pt-mid: 0ms; }
+}
