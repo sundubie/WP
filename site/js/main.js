@@ -197,7 +197,7 @@
     var inRange = s <= e2 ? (cur >= s && cur <= e2) : (cur >= s || cur <= e2);
     var tab = $('[data-popup-tab]', popup);
     var setOpen = function (on) { popup.classList.toggle('is-open', on); tab.setAttribute('aria-expanded', on); store('pt-popup-fold', on ? '' : today()); };
-    if (inRange) { popup.hidden = false; if (store('pt-popup-fold') === today() || window.innerWidth < 1024) setOpen(false); }
+    if (inRange) { popup.hidden = false; popup.classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); } /* 첫 화면 정보량을 줄이려고 처음에는 늘 접힌 탭으로 시작 */
     tab.addEventListener('click', function () { setOpen(true); var b = $('.btn', popup); if (b) b.focus(); });
     $('[data-popup-close]', popup).addEventListener('click', function () { setOpen(false); tab.focus(); });
     $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });

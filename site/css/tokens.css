@@ -49,6 +49,12 @@
   --pt-btn-h-sm: 48px;
   --pt-tap: 48px;
 
+  /* 헤더 열 폭: 1024px(최소)~1280px(최대) 사이에서 화면 폭에 따라 줄어든다.
+     메가메뉴 열도 같은 값을 써서 메뉴 글자와 하위 메뉴가 세로로 맞는다. */
+  --pt-logo-col: clamp(176px, 31.25vw - 144px, 260px);
+  --pt-gnb-col: clamp(128px, 28.125vw - 160px, 200px);
+  --pt-gnb-fs: clamp(1.0625rem, .6rem + .75vw, 1.1875rem);
+
   /* 움직임: 사용자가 누르거나 올렸을 때만 */
   --pt-fast: 150ms;
   --pt-mid: 250ms;
