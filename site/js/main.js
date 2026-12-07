@@ -163,6 +163,31 @@
       '<a class="btn btn--action btn--sm" href="contact.html?' + partToQuery(v.topic) + '#form">' + T.ask + '</a>');
   });
 
+  /* ---- 메인 건물 단면: 층 표시판(지금 층만 켬) + 시공 전후 비교선 ---- */
+  var lift = $('[data-lift]');
+  if (lift) {
+    var liftLinks = $$('[data-lift-link]', lift), liftNow = $('[data-lift-now]', lift);
+    var floorEls = liftLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var liftAt = -1;
+    var pickFloor = function () {
+      var line = window.innerHeight * 0.4, cur = 0;
+      floorEls.forEach(function (f, k) { if (f && f.getBoundingClientRect().top <= line) cur = k; });
+      if (cur === liftAt) return;
+      liftAt = cur;
+      liftLinks.forEach(function (a, k) { if (k === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      if (liftNow) liftNow.textContent = liftLinks[cur].dataset.code;
+    };
+    window.addEventListener('scroll', pickFloor, { passive: true });
+    window.addEventListener('resize', pickFloor);
+    pickFloor();
+  }
+  $$('[data-ba]').forEach(function (box) {
+    var range = $('input', box);
+    var setPos = function () { box.style.setProperty('--pos', range.value + '%'); };
+    range.addEventListener('input', setPos);
+    setPos();
+  });
+
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
   var tabs = $('[data-tabs]');
   if (tabs) {
