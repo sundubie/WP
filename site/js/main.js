@@ -188,6 +188,32 @@
     setPos();
   });
 
+  /* ---- 특허증: 누르면 창에서 크게 ---- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cert]'); if (!b || !PT.openModal) return;
+    var src = BASE + b.dataset.cert, title = b.dataset.certTitle || '';
+    PT.openModal(title,
+      '<img class="modal__cert" src="' + esc(src) + '" alt="' + esc(title) + ' ' + (EN ? 'certificate' : '특허증') + '">',
+      '<a class="link" href="' + esc(src) + '" target="_blank" rel="noopener">' + (EN ? 'Open full size' : '원본 크기로 보기') + '</a>');
+  });
+
+  /* ---- 스크롤 움직임: 화면에 들어오면 한 번만 부드럽게 올라온다. 움직임 줄이기 설정이면 하지 않는다 ---- */
+  var rvEls = $$('.rv, .fl');
+  if (rvEls.length && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    html.classList.add('rv-on');
+    var rvIo = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.classList.contains('rv')) el.style.transitionDelay = Math.min(k++, 4) * 90 + 'ms';
+        el.classList.add('is-in');
+        rvIo.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rvEls.forEach(function (el) { rvIo.observe(el); });
+  }
+
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
   var tabs = $('[data-tabs]');
   if (tabs) {

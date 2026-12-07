@@ -34,7 +34,7 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   var base = { radius: 7, color: '#fff', weight: 2, fillColor: '#181C61', fillOpacity: 0.9 };
-  var on = { radius: 10, color: '#fff', weight: 2, fillColor: '#C2410C', fillOpacity: 1 };
+  var on = { radius: 10, color: '#fff', weight: 2, fillColor: (getComputedStyle(document.documentElement).getPropertyValue('--pt-action').trim() || '#C2410C'), fillOpacity: 1 }; /* 포인트색은 tokens.css에서만 */
   var markers = P.map(function (p, i) {
     var m = L.circleMarker([p.lat, p.lng], base).addTo(map);
     m.bindTooltip(p.name, { className: 'pt-tip', direction: 'top', offset: [0, -6] });

@@ -9,6 +9,7 @@
   --pt-navy-800: #3A3F86;   /* 남색 바탕 위 구분선 */
   --pt-action:   #C2410C;   /* 시공 문의 버튼 */
   --pt-action-dark: #9A3412;
+  --pt-action-ink: #FFFFFF; /* 시공 문의 버튼 글자색. 밝은 포인트색으로 바꾸면 남색으로 */
   --pt-data:     #1764E3;   /* 에어레카·측정 표시 */
   --pt-data-soft:#8FB4FF;   /* 어두운 바탕 위 데이터 표시 */
   --pt-ink:      #1A1D29;   /* 본문 */

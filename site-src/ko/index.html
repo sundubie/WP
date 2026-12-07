@@ -1,77 +1,50 @@
 <!-- 메인 A안 「페이지가 곧 건물」 (2026-12-07 사용자 결정, 캔버스 시안 Building.dc.html)
-     옥상(RF) → 외벽 → 단지 도로(1F) → 지하주차장(B1) 순서로 내려간다. 층 하나 = 공법 하나. -->
+     옥상(RF) → 외벽 → 단지 도로(1F) → 지하주차장(B1) 순서로 내려간다. 층 하나 = 공법 하나.
+     2026-12-07 피드백: 히어로는 실제 외관 사진(hero_02) 위 번호, 땅속(B1)만 단면. 층마다 특허증. 스크롤하면 부드럽게 나타남. -->
 <section class="bh" aria-labelledby="hero-title">
-  <div class="wrap bh__grid">
-    <div>
-      <h1 class="bh__title" id="hero-title"><span>지붕·외벽·바닥,</span><span>새는 곳을 찾아</span><span>고칩니다</span></h1>
-      <p class="hero__desc">2007년부터 쌓은 방수·보수 시공 경험에 드론과 AI 균열 진단을 더했습니다.</p>
-      <div class="hero__cta">
-        <a class="btn btn--action" href="contact.html#form">시공 문의</a>
-        <a class="btn btn--line num" href="tel:15997041">전화 1599-7041</a>
+  <div class="bh__stage">
+    <div class="bh__shot">
+      <img class="bh__photo" src="img/main/hero_02.webp" alt="고층 아파트 단지를 드론으로 내려다본 모습. 파란 금속 지붕과 흰 외벽, 오른쪽 위로 단지 앞 도로가 보인다" width="1782" height="901" fetchpriority="high">
+      <a class="bh__pin" href="#f-rf" style="left:70%;top:68%"><b class="num">RF</b><span>지붕·옥상</span></a>
+      <a class="bh__pin" href="#f-wall" style="left:52.5%;top:50%"><b>외벽</b><span>외벽·AI 진단</span></a>
+      <a class="bh__pin" href="#f-road" style="left:78%;top:14.4%"><b class="num">1F</b><span>단지 도로</span></a>
+    </div>
+    <div class="wrap bh__over">
+      <div class="bh__panel">
+        <h1 class="bh__title" id="hero-title"><span>지붕·외벽·바닥,</span><span>새는 곳을 찾아</span><span>고칩니다</span></h1>
+        <p class="hero__desc">2007년부터 쌓은 방수·보수 시공 경험에 드론과 AI 균열 진단을 더했습니다.</p>
+        <div class="hero__cta">
+          <a class="btn btn--action" href="contact.html#form">시공 문의</a>
+          <a class="btn btn--line num" href="tel:15997041">전화 1599-7041</a>
+        </div>
+        <p class="bh__how"><b>사진의 번호를 누르세요.</b> 그 부위에서 생기는 문제와 고치는 방법으로 내려갑니다.</p>
       </div>
-      <p class="bh__how"><b>건물 그림에서 층을 누르세요.</b> 옥상부터 지하주차장까지, 그 층에서 생기는 문제와 고치는 방법으로 내려갑니다.</p>
     </div>
+  </div>
 
-    <div class="bh__map">
-      <svg viewBox="0 0 640 600" role="img" aria-label="아파트 한 동을 세로로 자른 그림. 위에서부터 옥상, 외벽, 지상 도로, 지하주차장">
-        <rect x="0" y="416" width="640" height="184" fill="#F2F3F5"/>
-        <rect x="48" y="426" width="384" height="114" fill="#fff"/>
-        <rect x="160" y="426" width="8" height="114" fill="#B4B9C8"/>
-        <rect x="290" y="426" width="8" height="114" fill="#B4B9C8"/>
-        <rect x="330" y="514" width="76" height="20" rx="2" fill="#181C61"/>
-        <rect x="344" y="498" width="46" height="18" rx="2" fill="#181C61"/>
-        <circle cx="346" cy="536" r="8" fill="#1A1D29"/>
-        <circle cx="390" cy="536" r="8" fill="#1A1D29"/>
-        <rect x="40" y="416" width="8" height="138" fill="#181C61"/>
-        <rect x="432" y="416" width="8" height="138" fill="#181C61"/>
-        <rect x="40" y="540" width="400" height="14" fill="#181C61"/>
-        <rect x="0" y="414" width="640" height="4" fill="#181C61"/>
-        <rect x="40" y="416" width="400" height="10" fill="#181C61"/>
-        <rect x="440" y="406" width="200" height="8" fill="#4A4F5C"/>
-        <rect x="470" y="409" width="24" height="2" fill="#fff"/>
-        <rect x="530" y="409" width="24" height="2" fill="#fff"/>
-        <rect x="590" y="409" width="24" height="2" fill="#fff"/>
-        <g fill="#B4B9C8">
-          <rect x="68" y="123" width="264" height="3"/><rect x="68" y="172" width="264" height="3"/><rect x="68" y="221" width="264" height="3"/>
-          <rect x="68" y="270" width="264" height="3"/><rect x="68" y="318" width="264" height="3"/><rect x="68" y="367" width="264" height="3"/>
-        </g>
-        <rect x="60" y="74" width="8" height="342" fill="#181C61"/>
-        <rect x="332" y="74" width="8" height="342" fill="#181C61"/>
-        <g fill="#C9CEEA">
-          <rect x="60" y="88" width="8" height="20"/><rect x="332" y="88" width="8" height="20"/>
-          <rect x="60" y="137" width="8" height="20"/><rect x="332" y="137" width="8" height="20"/>
-          <rect x="60" y="186" width="8" height="20"/><rect x="332" y="186" width="8" height="20"/>
-          <rect x="60" y="235" width="8" height="20"/><rect x="332" y="235" width="8" height="20"/>
-          <rect x="60" y="284" width="8" height="20"/><rect x="332" y="284" width="8" height="20"/>
-          <rect x="60" y="332" width="8" height="20"/><rect x="332" y="332" width="8" height="20"/>
-          <rect x="60" y="381" width="8" height="20"/><rect x="332" y="381" width="8" height="20"/>
-        </g>
-        <rect x="60" y="36" width="10" height="38" fill="#181C61"/>
-        <rect x="330" y="36" width="10" height="38" fill="#181C61"/>
-        <rect x="60" y="60" width="280" height="14" fill="#181C61"/>
-        <rect x="70" y="52" width="260" height="8" fill="#5C63B8"/>
-        <rect x="356" y="158" width="20" height="10" rx="1" fill="#1764E3"/>
-        <rect x="346" y="152" width="40" height="3" fill="#1764E3"/>
-        <line x1="366" y1="168" x2="342" y2="196" stroke="#1764E3" stroke-width="2" stroke-dasharray="4 4"/>
-        <g stroke="#181C61" stroke-width="2">
-          <line x1="340" y1="48" x2="640" y2="48"/>
-          <line x1="340" y1="230" x2="640" y2="230"/>
-          <line x1="600" y1="404" x2="600" y2="372"/>
-          <line x1="440" y1="480" x2="640" y2="480"/>
-        </g>
-        <g class="bh__codes" font-size="30" font-weight="800" text-anchor="middle" fill="#fff">
-          <rect x="548" y="22" width="92" height="52" fill="#181C61"/><text x="594" y="59">RF</text>
-          <rect x="548" y="204" width="92" height="52" fill="#181C61"/><text x="594" y="241">외벽</text>
-          <rect x="548" y="320" width="92" height="52" fill="#181C61"/><text x="594" y="357">1F</text>
-          <rect x="548" y="454" width="92" height="52" fill="#181C61"/><text x="594" y="491">B1</text>
-        </g>
-      </svg>
-      <a class="bh__tag" href="#f-rf" style="top:4%"><b class="num">RF</b><span>지붕·옥상</span></a>
-      <a class="bh__tag" href="#f-wall" style="top:34.33%"><b>외벽</b><span>외벽·AI 진단</span></a>
-      <a class="bh__tag" href="#f-road" style="top:54%"><b class="num">1F</b><span>단지 도로</span></a>
-      <a class="bh__tag" href="#f-b1" style="top:76%"><b class="num">B1</b><span>지하주차장</span></a>
+  <div class="bh__under">
+    <svg class="bh__under-svg" width="100%" height="132" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="ug" width="360" height="132" patternUnits="userSpaceOnUse">
+          <rect x="176" y="10" width="8" height="110" fill="#DADDE6"/>
+          <rect x="44" y="96" width="76" height="20" rx="2" fill="#B4B9C8"/><rect x="58" y="80" width="46" height="18" rx="2" fill="#B4B9C8"/>
+          <circle cx="60" cy="118" r="7" fill="#9AA0B4"/><circle cx="104" cy="118" r="7" fill="#9AA0B4"/>
+          <rect x="236" y="96" width="76" height="20" rx="2" fill="#B4B9C8"/><rect x="250" y="80" width="46" height="18" rx="2" fill="#B4B9C8"/>
+          <circle cx="252" cy="118" r="7" fill="#9AA0B4"/><circle cx="296" cy="118" r="7" fill="#9AA0B4"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="10" fill="#4A4F5C"/>
+      <rect y="10" width="100%" height="110" fill="#fff"/>
+      <rect y="10" width="100%" height="110" fill="url(#ug)"/>
+      <rect y="120" width="100%" height="12" fill="#9AA0B4"/>
+    </svg>
+    <div class="wrap bh__under-in">
+      <a class="bh__pin bh__pin--under" href="#f-b1"><b class="num">B1</b><span>지하주차장</span></a>
+      <p class="bh__under-note">땅속은 잘라서 봅니다</p>
     </div>
+  </div>
 
+  <div class="wrap">
     <nav class="bh__list" aria-label="층 고르기">
       <h2>어느 층이 문제인가요?</h2>
       <a href="#f-rf"><b class="num">RF</b><span>지붕·옥상<small>탑층 세대 누수, 방수층 들뜸·균열</small></span></a>
@@ -94,25 +67,24 @@
     </nav>
 
     <div class="bf__floors">
-      <!-- RF 지붕·옥상 -->
+      <!-- RF 지붕·옥상: 외관(입면) -->
       <section class="fl fl--rf" id="f-rf" aria-labelledby="f-rf-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <defs><pattern id="sp-rf" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="8" height="100" fill="#181C61"/><rect x="192" width="8" height="100" fill="#181C61"/><rect x="48" y="96" width="144" height="4" fill="#B4B9C8"/></pattern></defs>
-            <rect y="40" width="240" height="120" fill="#EEF0F8"/>
-            <rect y="114" width="240" height="100%" fill="url(#sp-rf)"/>
-            <rect x="40" y="66" width="12" height="48" fill="#181C61"/>
-            <rect x="188" y="66" width="12" height="48" fill="#181C61"/>
-            <rect x="40" y="100" width="160" height="14" fill="#181C61"/>
-            <rect x="52" y="92" width="136" height="8" fill="#5C63B8"/>
-            <text x="120" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#181C61">방수층</text>
+            <defs><pattern id="fac-rf" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="42" y="94" width="156" height="2" fill="#EEF0F8"/></pattern></defs>
+            <polygon points="30,112 120,60 210,112" fill="#EEF0F8" stroke="#B4B9C8" stroke-width="2"/>
+            <rect x="30" y="108" width="180" height="6" fill="#B4B9C8"/>
+            <rect y="114" width="240" height="100%" fill="url(#fac-rf)"/>
           </svg>
+          <span class="fl__pin num" style="top:62px">RF</span>
         </div>
         <div class="fl__body">
-          <p class="fl__head"><b class="fl__code num">RF</b><span class="fl__name">지붕·옥상</span><span class="fl__count num">번호를 공개한 특허 5건</span></p>
-          <h2 class="fl__method" id="f-rf-t">루프가드</h2>
-          <p class="fl__intro">5대 하자 문제를 한 번에 해결하도록 설계된 복합 방수 시스템입니다. 슬라브, 슁글, 기와, 칼라강판, 파라펫까지 적용합니다.</p>
-          <div class="fl__grid">
+          <p class="fl__head rv"><b class="fl__code num">RF</b><span class="fl__name">지붕·옥상</span><span class="fl__count num">번호를 공개한 특허 5건</span></p>
+          <div class="rv">
+            <h2 class="fl__method" id="f-rf-t">루프가드</h2>
+            <p class="fl__intro">5대 하자 문제를 한 번에 해결하도록 설계된 복합 방수 시스템입니다. 슬라브, 슁글, 기와, 칼라강판, 파라펫까지 적용합니다.</p>
+          </div>
+          <div class="fl__grid rv">
             <figure class="fl__fig">
               <div class="ba" data-ba>
                 <img src="img/main/roof_after.webp" alt="시공 후: 같은 지붕 가장자리를 루프가드로 덮은 모습" width="700" height="320" loading="lazy">
@@ -130,43 +102,46 @@
                 <li><a href="technology.html#roofguard">탑층 세대 누수</a></li>
                 <li><a href="technology.html#roofguard">방수층 들뜸·균열</a></li>
               </ul>
-              <p class="fl__label">특허 번호</p>
-              <ul class="fl__pats">
-                <li><b class="num">제10-1134486호</b> 노출식 차열 복합방수공법</li>
-                <li><b class="num">제10-1606867호</b> 습기유도로 적용 옥상방수공법</li>
-                <li><b class="num">제10-1753604호</b> 무기질 복합 방수공법</li>
-                <li><b class="num">제10-2119478호</b> 건물 옥상면 반사차열공법</li>
-                <li><b class="num">제10-2470658호</b> 탄성 복합방수공법</li>
-              </ul>
+              <a class="fl__video" href="https://www.youtube.com/watch?v=hGkhho1R9ts" data-video="hGkhho1R9ts"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 같은 단지 영상</small>부산 엘지메트로시티자이아파트 루프가드 시공 사례 입대위회장 인터뷰</span></a>
             </div>
           </div>
-          <a class="fl__video" href="https://www.youtube.com/watch?v=hGkhho1R9ts" data-video="hGkhho1R9ts"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 같은 단지 영상</small>부산 엘지메트로시티자이아파트 루프가드 시공 사례 입대위회장 인터뷰</span></a>
-          <div class="fl__btns">
+          <div class="fl__certs rv">
+            <p class="fl__label">특허증 5장 <span>누르면 크게 봅니다</span></p>
+            <ul>
+              <li><button class="cert" type="button" data-cert="img/cert/10-1134486.webp" data-cert-title="특허 제10-1134486호 노출식 차열 복합방수공법"><img src="img/cert/10-1134486.webp" alt="" width="500" height="705" loading="lazy"><span><b class="num">제10-1134486호</b>노출식 차열 복합방수공법</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-1606867.webp" data-cert-title="특허 제10-1606867호 습기유도로 적용 옥상방수공법"><img src="img/cert/10-1606867.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-1606867호</b>습기유도로 적용 옥상방수공법</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-1753604.webp" data-cert-title="특허 제10-1753604호 무기질 복합 방수공법"><img src="img/cert/10-1753604.webp" alt="" width="594" height="841" loading="lazy"><span><b class="num">제10-1753604호</b>무기질 복합 방수공법</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2119478.webp" data-cert-title="특허 제10-2119478호 건물 옥상면 반사차열공법"><img src="img/cert/10-2119478.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2119478호</b>건물 옥상면 반사차열공법</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2470658.webp" data-cert-title="특허 제10-2470658호 탄성 복합방수공법"><img src="img/cert/10-2470658.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2470658호</b>탄성 복합방수공법</span></button></li>
+            </ul>
+          </div>
+          <div class="fl__btns rv">
             <a class="btn btn--line" href="technology.html#roofguard">루프가드 자세히</a>
             <a class="btn btn--navy" href="contact.html?part=roof&amp;method=roofguard#form">이 층 증상으로 상담</a>
           </div>
         </div>
       </section>
 
-      <!-- 외벽 -->
+      <!-- 외벽: 외관(입면) + 균열 + 드론 -->
       <section class="fl fl--wall" id="f-wall" aria-labelledby="f-wall-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <defs><pattern id="sp-wall" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="8" height="100" fill="#181C61"/><rect x="192" width="8" height="100" fill="#181C61"/><rect x="48" y="14" width="144" height="4" fill="#B4B9C8"/></pattern></defs>
-            <rect y="40" width="240" height="440" fill="#EEF0F8"/>
-            <rect width="240" height="100%" fill="url(#sp-wall)"/>
-            <rect x="192" y="60" width="16" height="400" fill="#181C61"/>
-            <polyline points="201,110 197,140 204,170 198,200 203,230 199,260" fill="none" stroke="#fff" stroke-width="2"/>
-            <rect x="216" y="150" width="16" height="9" rx="1" fill="#1764E3"/>
-            <rect x="210" y="145" width="28" height="3" fill="#1764E3"/>
-            <line x1="224" y1="159" x2="210" y2="190" stroke="#1764E3" stroke-width="2" stroke-dasharray="4 4"/>
+            <defs><pattern id="fac-w" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="42" y="94" width="156" height="2" fill="#EEF0F8"/></pattern></defs>
+            <rect width="240" height="100%" fill="url(#fac-w)"/>
+            <polyline points="192,104 188,134 195,164 189,194 194,224" fill="none" stroke="#4A4F5C" stroke-width="2"/>
+            <rect x="210" y="128" width="18" height="9" rx="1" fill="#1764E3"/>
+            <rect x="204" y="123" width="30" height="3" fill="#1764E3"/>
+            <line x1="219" y1="137" x2="197" y2="166" stroke="#1764E3" stroke-width="2" stroke-dasharray="4 4"/>
           </svg>
+          <span class="fl__pin" style="top:62px">외벽</span>
         </div>
         <div class="fl__body">
-          <p class="fl__head"><b class="fl__code">외벽</b><span class="fl__name">외벽·AI 진단</span><span class="fl__count num">번호를 공개한 특허 3건</span></p>
-          <h2 class="fl__method" id="f-wall-t">월터가드</h2>
-          <p class="fl__intro">외벽 하자는 미관 문제가 아니라 구조 안전의 신호입니다. 균열을 메우고 방수막을 입혀 재도장 주기를 늘립니다.</p>
-          <div class="fl__grid">
+          <p class="fl__head rv"><b class="fl__code">외벽</b><span class="fl__name">외벽·AI 진단</span><span class="fl__count num">번호를 공개한 특허 3건</span></p>
+          <div class="rv">
+            <h2 class="fl__method" id="f-wall-t">월터가드</h2>
+            <p class="fl__intro">외벽 하자는 미관 문제가 아니라 구조 안전의 신호입니다. 균열을 메우고 방수막을 입혀 재도장 주기를 늘립니다.</p>
+          </div>
+          <div class="fl__grid rv">
             <figure class="fl__fig">
               <div class="fl__ai">
                 <img src="img/about/aireka.webp" alt="아파트 외벽 앞을 나는 드론과 균열 분석 화면" width="611" height="334" loading="lazy">
@@ -180,44 +155,46 @@
                 <li><a href="technology.html#wallterguard">외벽 균열, 재도장</a></li>
                 <li><a href="technology.html#wallterguard">ALC·적벽돌 누수</a></li>
               </ul>
-              <p class="fl__label">특허 번호</p>
-              <ul class="fl__pats">
-                <li><b class="num">제10-1857764호</b> 건축물 외벽 시트보수공법 및 고정장치</li>
-                <li><b class="num">제10-2470660호</b> 건물 외벽 보수 보강 및 방수공법</li>
-                <li><b class="num">제10-2596351호</b> 융복합형 차열방수페인트</li>
-              </ul>
+              <a class="fl__video" href="https://www.youtube.com/watch?v=uxeToRFAPY8" data-video="uxeToRFAPY8"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 관리소장 증언</small>아파트 외벽 재도장 후 관리소장님과 입대의회장님의 생생한 증언</span></a>
             </div>
           </div>
-          <a class="fl__video" href="https://www.youtube.com/watch?v=uxeToRFAPY8" data-video="uxeToRFAPY8"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 관리소장 증언</small>아파트 외벽 재도장 후 관리소장님과 입대의회장님의 생생한 증언</span></a>
-          <div class="fl__btns">
+          <div class="fl__certs rv">
+            <p class="fl__label">특허증 3장 <span>누르면 크게 봅니다</span></p>
+            <ul>
+              <li><button class="cert" type="button" data-cert="img/cert/10-1857764.webp" data-cert-title="특허 제10-1857764호 건축물 외벽 시트보수공법 및 고정장치"><img src="img/cert/10-1857764.webp" alt="" width="595" height="841" loading="lazy"><span><b class="num">제10-1857764호</b>건축물 외벽 시트보수공법 및 고정장치</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2470660.webp" data-cert-title="특허 제10-2470660호 건물 외벽 보수 보강 및 방수공법"><img src="img/cert/10-2470660.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2470660호</b>건물 외벽 보수 보강 및 방수공법</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2596351.webp" data-cert-title="특허 제10-2596351호 융복합형 차열방수페인트"><img src="img/cert/10-2596351.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2596351호</b>융복합형 차열방수페인트</span></button></li>
+            </ul>
+          </div>
+          <div class="fl__btns rv">
             <a class="btn btn--line" href="technology.html#wallterguard">월터가드 자세히</a>
             <a class="btn btn--navy" href="contact.html?part=wall&amp;method=wallterguard#form">이 층 증상으로 상담</a>
           </div>
         </div>
       </section>
 
-      <!-- 1F 단지 도로 -->
+      <!-- 1F 단지 도로: 외관 맨 아래 + 아스팔트 -->
       <section class="fl fl--road" id="f-road" aria-labelledby="f-road-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <defs><pattern id="sp-road" width="240" height="100" patternUnits="userSpaceOnUse"><rect width="20" height="100" fill="#E7E9ED"/><rect x="220" width="20" height="100" fill="#E7E9ED"/><rect x="20" width="8" height="100" fill="#181C61"/><rect x="212" width="8" height="100" fill="#181C61"/><rect x="116" width="8" height="100" fill="#B4B9C8"/></pattern></defs>
-            <rect y="40" width="240" height="120" fill="#EEF0F8"/>
-            <rect x="48" y="14" width="144" height="4" fill="#B4B9C8"/>
-            <rect x="40" width="8" height="110" fill="#181C61"/>
-            <rect x="192" width="8" height="110" fill="#181C61"/>
-            <rect y="122" width="240" height="100%" fill="url(#sp-road)"/>
-            <rect y="108" width="240" height="4" fill="#181C61"/>
-            <rect x="20" y="110" width="200" height="12" fill="#181C61"/>
-            <rect x="200" y="98" width="40" height="10" fill="#4A4F5C"/>
-            <rect x="210" y="102" width="12" height="2" fill="#fff"/>
-            <text x="230" y="84" text-anchor="end" font-size="15" font-weight="700" fill="#181C61">도로</text>
+            <defs><pattern id="fac-r" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/></pattern></defs>
+            <rect width="240" height="96" fill="url(#fac-r)"/>
+            <rect y="96" width="240" height="14" fill="#4A4F5C"/>
+            <rect x="12" y="102" width="20" height="2" fill="#fff"/><rect x="72" y="102" width="20" height="2" fill="#fff"/><rect x="132" y="102" width="20" height="2" fill="#fff"/><rect x="192" y="102" width="20" height="2" fill="#fff"/>
+            <rect y="110" width="240" height="100%" fill="#F2F3F5"/>
+            <rect x="20" y="110" width="4" height="100%" fill="#C9CEEA"/><rect x="216" y="110" width="4" height="100%" fill="#C9CEEA"/>
+            <rect x="24" y="110" width="192" height="100%" fill="#fff"/>
+            <rect x="117" y="110" width="6" height="100%" fill="#E7E9ED"/>
           </svg>
+          <span class="fl__pin num" style="top:75px">1F</span>
         </div>
         <div class="fl__body">
-          <p class="fl__head"><b class="fl__code num">1F</b><span class="fl__name">단지 도로</span><span class="fl__count num">번호를 공개한 특허 1건</span></p>
-          <h2 class="fl__method" id="f-road-t">로드가드</h2>
-          <p class="fl__intro">미끄럼 사고는 예방할 수 있습니다. 단지 내 교차로, 경사로, 어린이 보호구역, 학교 주변 보도에 시공합니다.</p>
-          <div class="fl__grid">
+          <p class="fl__head rv"><b class="fl__code num">1F</b><span class="fl__name">단지 도로</span><span class="fl__count num">번호를 공개한 특허 1건</span></p>
+          <div class="rv">
+            <h2 class="fl__method" id="f-road-t">로드가드</h2>
+            <p class="fl__intro">미끄럼 사고는 예방할 수 있습니다. 단지 내 교차로, 경사로, 어린이 보호구역, 학교 주변 보도에 시공합니다.</p>
+          </div>
+          <div class="fl__grid rv">
             <figure class="fl__fig">
               <img src="img/tech/4/ex_01.webp" alt="붉은색 미끄럼방지 포장을 한 횡단보도와 어린이 보호구역" width="378" height="272" loading="lazy">
               <figcaption>횡단보도·어린이 보호구역. 아스팔트면은 MMA 단일 공정입니다.</figcaption>
@@ -228,41 +205,44 @@
                 <li><a href="technology.html#roadguard">눈·결빙철 미끄럼 사고</a></li>
                 <li><a href="technology.html#roadguard">교차로·경사로 미끄럼</a></li>
               </ul>
-              <p class="fl__label">특허 번호</p>
-              <ul class="fl__pats">
-                <li><b class="num">제10-2485610호</b> 내마모성 및 차열성 미끄럼방지 포장재</li>
-              </ul>
+              <a class="fl__video" href="https://www.youtube.com/watch?v=5wDimuh709A" data-video="5wDimuh709A"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 시공 영상</small>미끄럼방지포장재(MMA)</span></a>
             </div>
           </div>
-          <a class="fl__video" href="https://www.youtube.com/watch?v=5wDimuh709A" data-video="5wDimuh709A"><span class="fl__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span><span><small>옥상남TV · 시공 영상</small>미끄럼방지포장재(MMA)</span></a>
-          <div class="fl__btns">
+          <div class="fl__certs rv">
+            <p class="fl__label">특허증 1장 <span>누르면 크게 봅니다</span></p>
+            <ul>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2485610.webp" data-cert-title="특허 제10-2485610호 내마모성 및 차열성 미끄럼방지 포장재"><img src="img/cert/10-2485610.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2485610호</b>내마모성 및 차열성 미끄럼방지 포장재</span></button></li>
+            </ul>
+          </div>
+          <div class="fl__btns rv">
             <a class="btn btn--line" href="technology.html#roadguard">로드가드 자세히</a>
             <a class="btn btn--navy" href="contact.html?part=floor&amp;method=roadguard#form">이 층 증상으로 상담</a>
           </div>
         </div>
       </section>
 
-      <!-- B1 지하주차장 -->
+      <!-- B1 지하주차장: 땅속이라 이 층만 단면 -->
       <section class="fl fl--b1" id="f-b1" aria-labelledby="f-b1-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <defs><pattern id="sp-b1" width="240" height="100" patternUnits="userSpaceOnUse"><rect width="20" height="100" fill="#E7E9ED"/><rect x="220" width="20" height="100" fill="#E7E9ED"/><rect x="20" width="8" height="100" fill="#181C61"/><rect x="212" width="8" height="100" fill="#181C61"/><rect x="116" width="8" height="100" fill="#B4B9C8"/></pattern></defs>
-            <rect x="28" y="40" width="184" height="70" fill="#EEF0F8"/>
-            <rect width="240" height="124" fill="url(#sp-b1)"/>
-            <rect x="138" y="84" width="64" height="18" rx="2" fill="#181C61"/>
-            <rect x="150" y="70" width="40" height="16" rx="2" fill="#181C61"/>
-            <circle cx="152" cy="104" r="7" fill="#1A1D29"/>
-            <circle cx="188" cy="104" r="7" fill="#1A1D29"/>
-            <rect x="20" y="110" width="200" height="14" fill="#181C61"/>
-            <rect y="124" width="240" height="100%" fill="#E7E9ED"/>
-            <text x="120" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#181C61">바닥</text>
+            <rect width="240" height="100%" fill="#F2F3F5"/>
+            <rect x="24" width="192" height="110" fill="#fff"/>
+            <rect x="20" width="4" height="122" fill="#C9CEEA"/><rect x="216" width="4" height="122" fill="#C9CEEA"/>
+            <rect x="117" width="6" height="110" fill="#E7E9ED"/>
+            <rect x="140" y="84" width="64" height="18" rx="2" fill="#B4B9C8"/>
+            <rect x="152" y="70" width="40" height="16" rx="2" fill="#B4B9C8"/>
+            <circle cx="154" cy="104" r="7" fill="#9AA0B4"/><circle cx="190" cy="104" r="7" fill="#9AA0B4"/>
+            <rect x="20" y="110" width="200" height="12" fill="#9AA0B4"/>
           </svg>
+          <span class="fl__pin num" style="top:62px;left:52px">B1</span>
         </div>
         <div class="fl__body">
-          <p class="fl__head"><b class="fl__code num">B1</b><span class="fl__name">지하주차장</span><span class="fl__count num">번호를 공개한 특허 2건</span></p>
-          <h2 class="fl__method" id="f-b1-t">펜터가드</h2>
-          <p class="fl__intro">지하주차장은 건물에서 가장 가혹한 환경입니다. 차량 하중을 견디고, 냄새가 거의 없어 입주민 민원을 줄입니다.</p>
-          <div class="fl__grid">
+          <p class="fl__head rv"><b class="fl__code num">B1</b><span class="fl__name">지하주차장</span><span class="fl__count num">번호를 공개한 특허 2건</span></p>
+          <div class="rv">
+            <h2 class="fl__method" id="f-b1-t">펜터가드</h2>
+            <p class="fl__intro">지하주차장은 건물에서 가장 가혹한 환경입니다. 차량 하중을 견디고, 냄새가 거의 없어 입주민 민원을 줄입니다.</p>
+          </div>
+          <div class="fl__grid rv">
             <figure class="fl__fig">
               <img src="img/tech/3/ex_01.webp" alt="회색 바닥재로 마감한 아파트 지하주차장" width="378" height="272" loading="lazy">
               <figcaption>아파트 지하주차장. 일반 에폭시 바닥 대비 타이어 소음이 적고 미끄럼 방지 성능이 높습니다.</figcaption>
@@ -273,15 +253,17 @@
                 <li><a href="technology.html#penterguard">주차장 분진·마모</a></li>
                 <li><a href="technology.html#polyurea">긴급 방수</a></li>
               </ul>
-              <p class="fl__label">특허 번호</p>
-              <ul class="fl__pats">
-                <li><b class="num">제10-1924227호</b> 바닥재 시공방법 및 바닥재</li>
-                <li><b class="num">제10-2864606호</b> 친환경 폴리우레탄계 포장도료</li>
-              </ul>
+              <a class="fl__video fl__video--link" href="cases.html?part=floor"><span><small>시공 사례</small>바닥·주차장 사례 모두 보기</span></a>
             </div>
           </div>
-          <a class="fl__video fl__video--link" href="cases.html?part=floor"><span><small>시공 사례</small>바닥·주차장 사례 모두 보기</span></a>
-          <div class="fl__btns">
+          <div class="fl__certs rv">
+            <p class="fl__label">특허증 2장 <span>누르면 크게 봅니다</span></p>
+            <ul>
+              <li><button class="cert" type="button" data-cert="img/cert/10-1924227.webp" data-cert-title="특허 제10-1924227호 바닥재 시공방법 및 바닥재"><img src="img/cert/10-1924227.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-1924227호</b>바닥재 시공방법 및 바닥재</span></button></li>
+              <li><button class="cert" type="button" data-cert="img/cert/10-2864606.webp" data-cert-title="특허 제10-2864606호 친환경 폴리우레탄계 포장도료"><img src="img/cert/10-2864606.webp" alt="" width="595" height="842" loading="lazy"><span><b class="num">제10-2864606호</b>친환경 폴리우레탄계 포장도료</span></button></li>
+            </ul>
+          </div>
+          <div class="fl__btns rv">
             <a class="btn btn--line" href="technology.html#penterguard">펜터가드 자세히</a>
             <a class="btn btn--navy" href="contact.html?part=floor&amp;method=penterguard#form">이 층 증상으로 상담</a>
           </div>
@@ -292,7 +274,7 @@
 </div>
 
 <section class="bh-end" aria-labelledby="cta-title">
-  <div class="wrap bh-end__in">
+  <div class="wrap bh-end__in rv">
     <div>
       <p class="bh-end__kicker">여기까지가 건물 한 동입니다</p>
       <h2 id="cta-title">우리 건물 상황을 알려 주시면<br>맞는 방법을 제안해 드립니다</h2>
