@@ -533,28 +533,25 @@ textarea.field { min-height: 120px; padding: var(--pt-s3) var(--pt-s4); resize: 
 
 .bh { background: #fff; }
 .bh__stage { position: relative; }
-.bh__shot { position: relative; background: var(--pt-concrete); }
-.bh__photo { display: block; width: 100%; height: auto; aspect-ratio: 1782 / 901; }
+/* 사진은 첫 화면 높이에 맞춰 위아래만 잘린다. 번호는 --x·--y(원본 사진 기준 %)로 두고, 잘린 만큼 계산해 제자리에 둔다 */
+.bh__shot { position: relative; container-type: size; width: 100%; aspect-ratio: 1782 / 901; max-height: calc(100vh - var(--pt-strip-h) - var(--pt-header-h)); max-height: calc(100svh - var(--pt-strip-h) - var(--pt-header-h)); min-height: 540px; background: var(--pt-concrete); overflow: hidden; }
+.bh__photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .bh__over { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; }
-.bh__panel { pointer-events: auto; width: 100%; max-width: 520px; padding: 44px 44px 36px; background: #fff; border-radius: var(--pt-radius-2); box-shadow: 0 8px 32px rgba(10, 12, 40, .18); }
-.bh__title { font-size: clamp(2.25rem, .5rem + 3.2vw, 3.625rem); line-height: 1.14; font-weight: 800; letter-spacing: -.035em; color: var(--pt-navy-900); }
+.bh__panel { pointer-events: auto; width: 100%; max-width: 500px; padding: 40px 40px 32px; background: #fff; border-radius: var(--pt-radius-2); box-shadow: 0 8px 32px rgba(10, 12, 40, .18); }
+.bh__title { font-size: min(clamp(2.25rem, .5rem + 3.2vw, 3.5rem), 6.4vh); line-height: 1.14; font-weight: 800; letter-spacing: -.035em; color: var(--pt-navy-900); }
 .bh__title span { display: block; word-break: keep-all; }
+html[lang="en"] .bh__title { font-size: min(clamp(2rem, .4rem + 2.6vw, 3rem), 5.6vh); }
 .bh__how { margin-top: var(--pt-s6); padding-top: var(--pt-s4); border-top: 1px solid var(--pt-line); }
 .bh__how b { display: block; color: var(--pt-navy-900); }
 
 /* 사진 위 번호: 네모 가운데가 그 부위 */
-.bh__pin { position: absolute; z-index: 2; margin: -28px 0 0 -28px; display: flex; align-items: stretch; height: 56px; color: var(--pt-navy-900); text-decoration: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(10, 12, 40, .35); border-radius: var(--pt-radius-2); }
+.bh__pin { position: absolute; z-index: 2; left: calc(var(--x) * 1%); top: clamp(40px, calc(50cqh + (var(--y) - 50) * .5056cqw), calc(100cqh - 40px)); margin: -28px 0 0 -28px; display: flex; align-items: stretch; height: 56px; color: var(--pt-navy-900); text-decoration: none; white-space: nowrap; box-shadow: 0 4px 16px rgba(10, 12, 40, .35); border-radius: var(--pt-radius-2); }
 .bh__pin b { width: 56px; display: grid; place-items: center; background: var(--pt-navy-900); border: 3px solid #fff; border-radius: var(--pt-radius-2) 0 0 var(--pt-radius-2); color: #fff; font-size: 1.25rem; font-weight: 800; }
 .bh__pin span { display: flex; align-items: center; padding: 0 16px; background: #fff; border-radius: 0 var(--pt-radius-2) var(--pt-radius-2) 0; font-size: 1.125rem; font-weight: 700; }
 .bh__pin:hover span { background: var(--pt-navy-050); }
 .bh__pin:hover b { background: var(--pt-navy-700); }
 
-/* 땅속 단면 띠: 이 부분만 잘라서 보여 준다 */
-.bh__under { position: relative; background: var(--pt-concrete); }
-.bh__under-svg { display: block; }
-.bh__under-in { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; }
-.bh__pin--under { position: static; margin: 0; }
-.bh__under-note { padding: 4px 10px; background: #fff; font-size: var(--pt-fs-caption); font-weight: 700; color: var(--pt-ink-sub); }
+.bh__pin--b1 { top: auto; bottom: 24px; margin: 0 0 0 -28px; } /* 땅 밑이라 사진 아래 끝에 */
 .bh__list { display: none; }
 
 .bf { border-top: 1px solid var(--pt-line); }
@@ -570,11 +567,10 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 .lift a:hover { background: var(--pt-navy-700); color: #fff; }
 .lift a[aria-current] { background: #fff; color: var(--pt-navy-900); }
 
-/* 층 왼쪽 그림: 외관은 옅게, 번호만 진하게 */
+/* 층 왼쪽 그림: 건물은 옅게, 그 층 부위(지붕·외벽·도로·주차장 바닥)만 두껍고 진하게. 땅속은 아래로 갈수록 어둡게(사용자 요청, 그림 안 SVG만) */
 .fl { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; scroll-margin-top: var(--pt-header-h-small); }
 .fl__spine { position: relative; }
 .fl__svg { position: absolute; top: 0; left: 0; width: 240px; height: 100%; display: block; }
-.fl__pin { position: absolute; left: 92px; width: 56px; height: 56px; display: grid; place-items: center; background: var(--pt-navy-900); border: 3px solid #fff; border-radius: var(--pt-radius-2); box-shadow: 0 4px 16px rgba(10, 12, 40, .28); color: #fff; font-size: 1.25rem; font-weight: 800; }
 .fl__body { min-width: 0; padding: 64px 0 96px; }
 .fl__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 .fl__code { font-size: 3.5rem; line-height: 1; font-weight: 800; color: var(--pt-navy-900); }
@@ -631,20 +627,22 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 /* 스크롤 움직임: JS가 html.rv-on을 붙일 때만(움직임 줄이기 설정이면 안 붙임). 한 번 나타나면 그대로 */
 html.rv-on .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
 html.rv-on .rv.is-in { opacity: 1; transform: none; }
-html.rv-on .fl__pin { opacity: 0; transform: scale(.6); transition: opacity .5s ease-out, transform .6s cubic-bezier(.3, 1.5, .5, 1); }
-html.rv-on .fl.is-in .fl__pin { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: no-preference) {
+html.rv-on html.rv-on .fl.is-in @media (prefers-reduced-motion: no-preference) {
   .bh__pin { animation: pt-pin-in .6s cubic-bezier(.3, 1.4, .5, 1) both; }
   .bh__shot .bh__pin:nth-of-type(1) { animation-delay: .25s; }
   .bh__shot .bh__pin:nth-of-type(2) { animation-delay: .4s; }
   .bh__shot .bh__pin:nth-of-type(3) { animation-delay: .55s; }
-  .bh__pin--under { animation-delay: .7s; }
+  .bh__shot .bh__pin:nth-of-type(4) { animation-delay: .7s; }
 }
 @keyframes pt-pin-in { from { opacity: 0; transform: translateY(12px) scale(.85); } to { opacity: 1; transform: none; } }
 
 @media (min-width: 1024px) and (max-width: 1365px) {
   .fl__body { padding-right: 40px; } /* 오른쪽 끝 시즌 탭(48px)이 특허증·버튼을 가리지 않게 */
   .fl__certs ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .bh__how { display: none; }
+  .bh__panel { padding: 32px 36px 28px; }
 }
 @media (max-width: 1279px) {
   .bh__panel { max-width: 460px; padding: 32px 32px 28px; }
@@ -655,6 +653,7 @@ html.rv-on .fl.is-in .fl__pin { opacity: 1; transform: none; }
 }
 @media (max-width: 1023px) {
   /* 사진 위에 글을 얹지 않고 사진 아래로 */
+  .bh__shot { max-height: none; min-height: 0; }
   .bh__over { position: static; display: block; pointer-events: auto; }
   .bh__panel { max-width: none; padding: var(--pt-s6) 0 var(--pt-s5); box-shadow: none; }
   .bf__grid { display: block; }
@@ -665,8 +664,7 @@ html.rv-on .fl.is-in .fl__pin { opacity: 1; transform: none; }
   .lift a:first-of-type { border-left: 0; }
   .lift a b { font-size: 1.0625rem; }
   .fl { grid-template-columns: 24px minmax(0, 1fr); column-gap: 16px; scroll-margin-top: calc(var(--pt-header-h) + 56px); }
-  .fl__svg, .fl__pin { display: none; }
-  .fl__spine::before { content: ""; position: absolute; left: 10px; top: 48px; bottom: 0; width: 4px; background: var(--pt-navy-300); }
+  .fl__svg,   .fl__spine::before { content: ""; position: absolute; left: 10px; top: 48px; bottom: 0; width: 4px; background: var(--pt-navy-300); }
   .fl__spine::after { content: ""; position: absolute; left: 0; top: 40px; width: 24px; height: 24px; background: var(--pt-navy-900); border-radius: var(--pt-radius-2); }
   .fl--b1 .fl__spine::before { background: var(--pt-line); }
   .fl__body { padding: 40px 0 56px; }
@@ -681,8 +679,7 @@ html.rv-on .fl.is-in .fl__pin { opacity: 1; transform: none; }
   .bh__pin { margin: -22px 0 0 -22px; height: 44px; }
   .bh__pin b { width: 44px; font-size: 1rem; border-width: 2px; border-radius: var(--pt-radius-2); }
   .bh__shot .bh__pin span { display: none; }
-  .bh__pin--under { margin: 0; }
-  .bh__under { display: none; } /* 모바일은 아래 층 목록에 B1이 있다 */
+  .bh__pin--b1 { left: 34%; bottom: 12px; margin: 0 0 0 -22px; } /* 좁은 화면에서 RF와 붙지 않게 */
   .bh__list { display: block; padding-top: var(--pt-s5); }
   .bh__list h2 { margin-bottom: var(--pt-s3); font-size: var(--pt-fs-h3); font-weight: 800; color: var(--pt-navy-900); }
   .bh__list a { min-height: 64px; display: flex; align-items: center; background: var(--pt-navy-900); border-top: 1px solid var(--pt-navy-800); color: #fff; text-decoration: none; }
@@ -695,4 +692,4 @@ html.rv-on .fl.is-in .fl__pin { opacity: 1; transform: none; }
   .fl__btns .btn, .bh-end__btns .btn { flex: 1 1 100%; }
 }
 
-@media print { .strip, .header, .mbar, .popup { display: none !important; } html.rv-on .rv, html.rv-on .fl__pin { opacity: 1; transform: none; } }
+@media print { .strip, .header, .mbar, .popup { display: none !important; } html.rv-on .rv, html.rv-on 

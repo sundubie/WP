@@ -1,13 +1,14 @@
 <!-- 메인 A안 「페이지가 곧 건물」 (2026-12-07 사용자 결정, 캔버스 시안 Building.dc.html)
      옥상(RF) → 외벽 → 단지 도로(1F) → 지하주차장(B1) 순서로 내려간다. 층 하나 = 공법 하나.
-     2026-12-07 피드백: 히어로는 실제 외관 사진(hero_02) 위 번호, 땅속(B1)만 단면. 층마다 특허증. 스크롤하면 부드럽게 나타남. -->
+     2026-12-07 피드백: 히어로는 실제 외관 사진(hero_02) 위 번호(B1은 사진 아래 끝), 층 그림은 외관이고 땅속(B1)만 단면. 층마다 특허증. 스크롤하면 부드럽게 나타남. -->
 <section class="bh" aria-labelledby="hero-title">
   <div class="bh__stage">
     <div class="bh__shot">
       <img class="bh__photo" src="img/main/hero_02.webp" alt="고층 아파트 단지를 드론으로 내려다본 모습. 파란 금속 지붕과 흰 외벽, 오른쪽 위로 단지 앞 도로가 보인다" width="1782" height="901" fetchpriority="high">
-      <a class="bh__pin" href="#f-rf" style="left:70%;top:68%"><b class="num">RF</b><span>지붕·옥상</span></a>
-      <a class="bh__pin" href="#f-wall" style="left:52.5%;top:50%"><b>외벽</b><span>외벽·AI 진단</span></a>
-      <a class="bh__pin" href="#f-road" style="left:78%;top:14.4%"><b class="num">1F</b><span>단지 도로</span></a>
+      <a class="bh__pin" href="#f-rf" style="--x:70;--y:68"><b class="num">RF</b><span>지붕·옥상</span></a>
+      <a class="bh__pin" href="#f-wall" style="--x:52.5;--y:50"><b>외벽</b><span>외벽·AI 진단</span></a>
+      <a class="bh__pin" href="#f-road" style="--x:78;--y:14.4"><b class="num">1F</b><span>단지 도로</span></a>
+      <a class="bh__pin bh__pin--b1" href="#f-b1" style="--x:58"><b class="num">B1</b><span>지하주차장 · 땅 밑</span></a>
     </div>
     <div class="wrap bh__over">
       <div class="bh__panel">
@@ -19,28 +20,6 @@
         </div>
         <p class="bh__how"><b>사진의 번호를 누르세요.</b> 그 부위에서 생기는 문제와 고치는 방법으로 내려갑니다.</p>
       </div>
-    </div>
-  </div>
-
-  <div class="bh__under">
-    <svg class="bh__under-svg" width="100%" height="132" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="ug" width="360" height="132" patternUnits="userSpaceOnUse">
-          <rect x="176" y="10" width="8" height="110" fill="#DADDE6"/>
-          <rect x="44" y="96" width="76" height="20" rx="2" fill="#B4B9C8"/><rect x="58" y="80" width="46" height="18" rx="2" fill="#B4B9C8"/>
-          <circle cx="60" cy="118" r="7" fill="#9AA0B4"/><circle cx="104" cy="118" r="7" fill="#9AA0B4"/>
-          <rect x="236" y="96" width="76" height="20" rx="2" fill="#B4B9C8"/><rect x="250" y="80" width="46" height="18" rx="2" fill="#B4B9C8"/>
-          <circle cx="252" cy="118" r="7" fill="#9AA0B4"/><circle cx="296" cy="118" r="7" fill="#9AA0B4"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="10" fill="#4A4F5C"/>
-      <rect y="10" width="100%" height="110" fill="#fff"/>
-      <rect y="10" width="100%" height="110" fill="url(#ug)"/>
-      <rect y="120" width="100%" height="12" fill="#9AA0B4"/>
-    </svg>
-    <div class="wrap bh__under-in">
-      <a class="bh__pin bh__pin--under" href="#f-b1"><b class="num">B1</b><span>지하주차장</span></a>
-      <p class="bh__under-note">땅속은 잘라서 봅니다</p>
     </div>
   </div>
 
@@ -72,11 +51,11 @@
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
             <defs><pattern id="fac-rf" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="42" y="94" width="156" height="2" fill="#EEF0F8"/></pattern></defs>
-            <polygon points="30,112 120,60 210,112" fill="#EEF0F8" stroke="#B4B9C8" stroke-width="2"/>
-            <rect x="30" y="108" width="180" height="6" fill="#B4B9C8"/>
-            <rect y="114" width="240" height="100%" fill="url(#fac-rf)"/>
+            <rect y="124" width="240" height="100%" fill="url(#fac-rf)"/>
+            <polygon points="26,124 120,50 214,124" fill="#2A3192" stroke="#181C61" stroke-width="6"/>
+            <g stroke="#5C63B8" stroke-width="2"><line x1="78" y1="118" x2="104" y2="72"/><line x1="120" y1="118" x2="120" y2="64"/><line x1="162" y1="118" x2="136" y2="72"/></g>
+            <rect x="18" y="120" width="204" height="10" fill="#181C61"/>
           </svg>
-          <span class="fl__pin num" style="top:62px">RF</span>
         </div>
         <div class="fl__body">
           <p class="fl__head rv"><b class="fl__code num">RF</b><span class="fl__name">지붕·옥상</span><span class="fl__count num">번호를 공개한 특허 5건</span></p>
@@ -128,12 +107,13 @@
           <svg class="fl__svg" width="240" height="100%" focusable="false">
             <defs><pattern id="fac-w" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="42" y="94" width="156" height="2" fill="#EEF0F8"/></pattern></defs>
             <rect width="240" height="100%" fill="url(#fac-w)"/>
-            <polyline points="192,104 188,134 195,164 189,194 194,224" fill="none" stroke="#4A4F5C" stroke-width="2"/>
-            <rect x="210" y="128" width="18" height="9" rx="1" fill="#1764E3"/>
-            <rect x="204" y="123" width="30" height="3" fill="#1764E3"/>
-            <line x1="219" y1="137" x2="197" y2="166" stroke="#1764E3" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect x="36" width="8" height="100%" fill="#181C61"/>
+            <rect x="196" width="8" height="100%" fill="#181C61"/>
+            <polyline points="143,30 139,62 147,94 140,126 146,158 141,190 145,222" fill="none" stroke="#181C61" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="212" y="80" width="20" height="10" rx="1" fill="#1764E3"/>
+            <rect x="206" y="74" width="32" height="3" fill="#1764E3"/>
+            <line x1="220" y1="90" x2="150" y2="124" stroke="#1764E3" stroke-width="2" stroke-dasharray="4 4"/>
           </svg>
-          <span class="fl__pin" style="top:62px">외벽</span>
         </div>
         <div class="fl__body">
           <p class="fl__head rv"><b class="fl__code">외벽</b><span class="fl__name">외벽·AI 진단</span><span class="fl__count num">번호를 공개한 특허 3건</span></p>
@@ -177,16 +157,19 @@
       <section class="fl fl--road" id="f-road" aria-labelledby="f-road-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <defs><pattern id="fac-r" width="240" height="100" patternUnits="userSpaceOnUse"><rect x="40" width="160" height="100" fill="#fff"/><rect x="40" width="2" height="100" fill="#C9CEEA"/><rect x="198" width="2" height="100" fill="#C9CEEA"/><rect x="58" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="104" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="26" width="32" height="44" fill="#F2F3F5" stroke="#DADDE6"/></pattern></defs>
-            <rect width="240" height="96" fill="url(#fac-r)"/>
-            <rect y="96" width="240" height="14" fill="#4A4F5C"/>
-            <rect x="12" y="102" width="20" height="2" fill="#fff"/><rect x="72" y="102" width="20" height="2" fill="#fff"/><rect x="132" y="102" width="20" height="2" fill="#fff"/><rect x="192" y="102" width="20" height="2" fill="#fff"/>
-            <rect y="110" width="240" height="100%" fill="#F2F3F5"/>
-            <rect x="20" y="110" width="4" height="100%" fill="#C9CEEA"/><rect x="216" y="110" width="4" height="100%" fill="#C9CEEA"/>
-            <rect x="24" y="110" width="192" height="100%" fill="#fff"/>
-            <rect x="117" y="110" width="6" height="100%" fill="#E7E9ED"/>
+            <defs><linearGradient id="g-road" x1="0" y1="132" x2="0" y2="100%" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9EBF0"/><stop offset="1" stop-color="#BFC4D0"/></linearGradient></defs>
+            <rect x="40" width="160" height="60" fill="#fff"/>
+            <rect x="40" width="2" height="60" fill="#C9CEEA"/><rect x="198" width="2" height="60" fill="#C9CEEA"/>
+            <rect x="58" y="14" width="32" height="30" fill="#F2F3F5" stroke="#DADDE6"/><rect x="150" y="14" width="32" height="30" fill="#F2F3F5" stroke="#DADDE6"/>
+            <rect x="102" y="18" width="36" height="42" fill="#F2F3F5" stroke="#DADDE6"/>
+            <rect y="58" width="240" height="8" fill="#181C61"/>
+            <rect y="66" width="240" height="58" fill="#3A3F4B"/>
+            <rect y="71" width="240" height="2" fill="#E7E9ED"/><rect y="117" width="240" height="2" fill="#E7E9ED"/>
+            <g fill="#fff"><rect x="6" y="93" width="30" height="4"/><rect x="64" y="93" width="30" height="4"/><rect x="122" y="93" width="30" height="4"/><rect x="180" y="93" width="30" height="4"/></g>
+            <rect y="124" width="240" height="8" fill="#181C61"/>
+            <rect y="132" width="240" height="100%" fill="url(#g-road)"/>
+            <rect x="16" y="132" width="6" height="100%" fill="#9AA0B4"/><rect x="218" y="132" width="6" height="100%" fill="#9AA0B4"/>
           </svg>
-          <span class="fl__pin num" style="top:75px">1F</span>
         </div>
         <div class="fl__body">
           <p class="fl__head rv"><b class="fl__code num">1F</b><span class="fl__name">단지 도로</span><span class="fl__count num">번호를 공개한 특허 1건</span></p>
@@ -225,16 +208,21 @@
       <section class="fl fl--b1" id="f-b1" aria-labelledby="f-b1-t">
         <div class="fl__spine" aria-hidden="true">
           <svg class="fl__svg" width="240" height="100%" focusable="false">
-            <rect width="240" height="100%" fill="#F2F3F5"/>
-            <rect x="24" width="192" height="110" fill="#fff"/>
-            <rect x="20" width="4" height="122" fill="#C9CEEA"/><rect x="216" width="4" height="122" fill="#C9CEEA"/>
-            <rect x="117" width="6" height="110" fill="#E7E9ED"/>
-            <rect x="140" y="84" width="64" height="18" rx="2" fill="#B4B9C8"/>
-            <rect x="152" y="70" width="40" height="16" rx="2" fill="#B4B9C8"/>
-            <circle cx="154" cy="104" r="7" fill="#9AA0B4"/><circle cx="190" cy="104" r="7" fill="#9AA0B4"/>
-            <rect x="20" y="110" width="200" height="12" fill="#9AA0B4"/>
+            <defs>
+              <linearGradient id="g-b1" x1="0" y1="0" x2="0" y2="100%" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BFC4D0"/><stop offset="1" stop-color="#2B2F3C"/></linearGradient>
+              <linearGradient id="g-pk" x1="0" y1="0" x2="0" y2="176" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5A6078"/><stop offset="1" stop-color="#363B4D"/></linearGradient>
+            </defs>
+            <rect width="240" height="100%" fill="url(#g-b1)"/>
+            <rect x="16" width="208" height="176" fill="url(#g-pk)"/>
+            <rect x="16" width="208" height="12" fill="#181C61"/>
+            <g fill="#E7EAF5"><rect x="40" y="12" width="36" height="4"/><rect x="102" y="12" width="36" height="4"/><rect x="164" y="12" width="36" height="4"/></g>
+            <rect x="116" y="12" width="8" height="160" fill="#2B2F3C"/>
+            <g fill="#A6ACBD"><rect x="34" y="142" width="68" height="20" rx="3"/><rect x="46" y="126" width="42" height="18" rx="3"/><rect x="138" y="142" width="68" height="20" rx="3"/><rect x="150" y="126" width="42" height="18" rx="3"/></g>
+            <g fill="#1A1D29"><circle cx="50" cy="164" r="7"/><circle cx="86" cy="164" r="7"/><circle cx="154" cy="164" r="7"/><circle cx="190" cy="164" r="7"/></g>
+            <rect x="16" y="170" width="208" height="8" fill="#C9CEEA"/>
+            <rect x="16" y="178" width="208" height="16" fill="#181C61"/>
+            <rect x="10" width="8" height="194" fill="#181C61"/><rect x="222" width="8" height="194" fill="#181C61"/>
           </svg>
-          <span class="fl__pin num" style="top:62px;left:52px">B1</span>
         </div>
         <div class="fl__body">
           <p class="fl__head rv"><b class="fl__code num">B1</b><span class="fl__name">지하주차장</span><span class="fl__count num">번호를 공개한 특허 2건</span></p>
