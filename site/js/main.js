@@ -222,17 +222,18 @@
   if (tabs) {
     var btns = $$('[role="tab"]', tabs);
     var panels = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
-    var select = function (id, focusPanel) {
+    var select = function (id, focusPanel, smooth) {
       var found = false;
       btns.forEach(function (b, i) {
         var on = b.getAttribute('aria-controls') === id; if (on) found = true;
         b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on;
       });
       if (!found) return select(btns[0].getAttribute('aria-controls'));
-      if (focusPanel) { window.scrollTo({ top: tabs.offsetTop - 64, behavior: 'auto' }); }
+      /* 탭을 누르면 탭 줄까지 부드럽게, 주소로 처음 열 때는 바로 */
+      if (focusPanel) { window.scrollTo({ top: tabs.offsetTop - 64, behavior: smooth && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'smooth' : 'instant' }); }
     };
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true); });
+      b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true, true); });
       b.addEventListener('keydown', function (e) {
         var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();

@@ -3,6 +3,8 @@
 /* ---------- 기본 ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--pt-header-h) + 72px); }
+/* 같은 쪽 안의 #링크는 부드럽게 이동 (2026-12-10 사용자 요청). 움직임 줄이기 설정이면 바로 이동 */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html.fs-lg { font-size: 112.5%; }
 body {
   margin: 0; font-family: var(--pt-font); font-size: var(--pt-fs-body); line-height: 1.7;
@@ -645,7 +647,7 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 /* 스크롤 움직임: JS가 html.rv-on을 붙일 때만(움직임 줄이기 설정이면 안 붙임). 한 번 나타나면 그대로 */
 html.rv-on .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
 html.rv-on .rv.is-in { opacity: 1; transform: none; }
-html.rv-on html.rv-on .fl.is-in @media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .bh__pin { animation: pt-pin-in .6s cubic-bezier(.3, 1.4, .5, 1) both; }
   .bh__shot .bh__pin:nth-of-type(1) { animation-delay: .25s; }
   .bh__shot .bh__pin:nth-of-type(2) { animation-delay: .4s; }
