@@ -116,6 +116,11 @@ OG_SITE = {"ko": "(주)펜테크", "en": "Pentech"}
 OG_ALT = {"ko": "(주)펜테크 로고", "en": "Pentech logo"}
 
 
+def ver(rel: str) -> str:
+    """CSS·JS 주소 뒤 ?v=내용 해시 8자리. 고치면 주소가 바뀌어 미리보기·브라우저가 옛 파일을 쓰지 않는다 (2026-12-10)."""
+    import hashlib
+    return hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]
+
 def href(target: str, page: str) -> str:
     """메가메뉴 항목 주소: '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
     if target.endswith(".html") or ".html#" in target:
@@ -267,7 +272,7 @@ def page_html(lang: str, page: str, body: str) -> str:
     alt_ko = f'{"../" if lang == "en" else ""}{page}.html'
     alt_en = f'{"" if lang == "en" else "en/"}{page}.html'
     extra_js = {"cases": ["cases.js"], "contact": ["forms.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"]}.get(page, [])
-    scripts = "".join(f'<script src="{pre}js/{s}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
+    scripts = "".join(f'<script src="{pre}js/{s}?v={ver('js/' + s)}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
     if page == "partner":  # 지도: Leaflet 1.9.4 (cdnjs)
         scripts = ('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
                    '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>') + scripts
@@ -293,8 +298,8 @@ def page_html(lang: str, page: str, body: str) -> str:
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="{pre}css/tokens.css">
-<link rel="stylesheet" href="{pre}css/style.css">
+<link rel="stylesheet" href="{pre}css/tokens.css?v={ver("css/tokens.css")}">
+<link rel="stylesheet" href="{pre}css/style.css?v={ver("css/style.css")}">
 {scripts}
 </head>
 <body data-page="{page}">
