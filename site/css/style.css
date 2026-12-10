@@ -352,11 +352,11 @@ button { cursor: pointer; }
 }
 
 /* ---------- 협력기업: 왼쪽 고정 지도 + 오른쪽 목록 ---------- */
-.pmap { --pc1: 4rem; --pc3: 9.5rem; --pcols: var(--pc1) minmax(0, 1fr) var(--pc3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cta head" "map list"; column-gap: var(--pt-s6); align-items: start; padding-top: var(--pt-s6); padding-bottom: var(--pt-section); }
-.pmap__aside { grid-area: map; position: sticky; top: calc(var(--pt-header-h-small) + 16px); display: grid; gap: var(--pt-s3); padding-top: var(--pt-s3); }
+.pmap { --pstrip: 5.125rem; --pgap: 12px; --pc1: 4rem; --pc3: 10.5rem; --pcols: var(--pc1) minmax(0, 1fr) var(--pc3); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cta head" "map list"; column-gap: var(--pt-s6); align-items: start; padding-top: var(--pt-s6); padding-bottom: var(--pt-section); }
+.pmap__aside { grid-area: map; position: sticky; top: calc(var(--pt-header-h-small) + var(--pgap) + var(--pstrip)); display: grid; gap: var(--pt-s3); padding-top: var(--pt-s3); }
 .pmap__cta { grid-area: cta; align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: var(--pt-s3); background: var(--pt-navy-900); color: #fff; padding: var(--pt-s4) var(--pt-s5); border-radius: var(--pt-radius-2); }
 .pmap__cta p { font-weight: 700; line-height: 1.4; }
-.pmap__canvas { height: calc(100vh - var(--pt-header-h-small) - 110px); min-height: 380px; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); background: var(--pt-concrete); }
+.pmap__canvas { height: calc(100vh - var(--pt-header-h-small) - var(--pgap) - var(--pstrip) - 48px); min-height: 380px; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); background: var(--pt-concrete); }
 .pmap__note { font-size: .8125rem; color: var(--pt-ink-sub); }
 .ptable { width: 100%; border-collapse: collapse; }
 .pmap__head { grid-area: head; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: var(--pt-s3); }
@@ -375,6 +375,11 @@ button { cursor: pointer; }
 .ptable small { display: block; color: var(--pt-ink-sub); font-size: .875rem; line-height: 1.5; margin-top: 2px; }
 .ptable tr { cursor: pointer; }
 .ptable tbody tr:hover, .ptable tbody tr.is-on { background: var(--pt-navy-050); }
+/* 윗줄(문의 상자 + 제목 + 머리줄)은 헤더 아래에 고정, 지도는 그 아래에 고정, 목록만 흘러간다 (2026-12-10 사용자 요청) */
+.pmap__cta, .pmap__head { position: sticky; top: calc(var(--pt-header-h-small) + var(--pgap)); z-index: 6; min-height: var(--pstrip); }
+.pmap__head { background: #fff; }
+.pmap__head::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--pgap); background: #fff; } /* 고정됐을 때 헤더와 사이 틈으로 목록이 비치지 않게 */
+.ptable tbody tr { scroll-margin-top: calc(var(--pt-header-h-small) + var(--pgap) + var(--pstrip) + 16px); }
 .leaflet-container { font-family: var(--pt-font); }
 .pmap__canvas .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(.82); }
 /* 카카오맵 핀·이름표 (키가 있을 때) */
@@ -386,7 +391,7 @@ button { cursor: pointer; }
   .pmap { grid-template-columns: 1fr; grid-template-areas: "cta" "map" "head" "list"; }
   .pmap__head { margin-top: var(--pt-s5); }
   .pmap { --pc1: 2.75rem; --pc3: 8.5rem; }
-  .pmap__aside { position: static; }
+  .pmap__aside, .pmap__cta, .pmap__head { position: static; }
   .pmap__canvas { height: 360px; min-height: 0; }
   .ptable td:last-child { white-space: normal; }
 }
