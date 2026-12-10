@@ -243,6 +243,20 @@
     window.addEventListener('hashchange', fromHash); fromHash();
   }
 
+  /* ---- 같은 쪽 목차 (회사 소개): 지금 읽는 절을 목차에 표시 ---- */
+  var anchors = $('[data-anchors]');
+  if (anchors && 'IntersectionObserver' in window) {
+    var aLinks = $$('a[href^="#"]', anchors);
+    var aSecs = aLinks.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+    var aSeen = {};
+    var aMark = function (id) { aLinks.forEach(function (l) { if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); };
+    var aIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { aSeen[e.target.id] = e.isIntersecting; });
+      for (var i = 0; i < aSecs.length; i++) { if (aSecs[i] && aSeen[aSecs[i].id]) { aMark(aSecs[i].id); break; } }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    aSecs.forEach(function (sec) { if (sec) aIo.observe(sec); });
+  }
+
   /* ---- 시즌 안내 사이드바 (메인): 접으면 세로 탭으로 남고, 오늘 하루 숨기면 사라진다 ---- */
   var popup = $('[data-popup]');
   if (popup && store('pt-popup-hide') !== today()) {
