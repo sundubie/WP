@@ -60,6 +60,7 @@
 - 검색 창: 추천 검색어가 있고, 결과를 공법·사례·영상·FAQ로 묶어 보여 준다.
 - 모바일: 전체 화면 메뉴(하위 메뉴가 모두 펼쳐짐) + 하단 고정 바 [전화][시공 문의].
 - 푸터: 주소·전화, 「글자 크게」, YouTube·네이버 블로그, "과제 시안" 안내 문구.
+- 링크 미리보기(카톡·디스코드 등, 2026-12-10 사용자 요청 「임베드 디자인을 로고로」): 모든 쪽 `<head>`에 og·twitter 태그. 그림은 pentech.kr 공식 OG 이미지(흰 바탕 로고 원본 1200×630) 절대 주소 `build.py`의 `OG_IMAGE`. 메신저는 미리보기를 캐시하므로 바뀐 게 안 보이면 주소 뒤에 `?v=2`를 붙여 보낸다.
 
 **미리보기 (폰에서도 됨)**: https://raw.githack.com/sundubie/WP/yalu/site/index.html
 - 처음에 영어 안내 화면이 뜨면 「Open the page」를 누른다.
@@ -170,7 +171,7 @@ site-src/
   ko/*.html, en/*.html ← 페이지 본문만
 ```
 
-- 본문을 고치면 `site-src/ko|en/페이지.html`을 고치고 `python3 site-src/build.py`를 실행한다.
+- 본문을 고치면 `site-src/ko|en/페이지.html`을 고치고 `python3 site-src/build.py`를 실행한다(Windows에서 `python`이 안 되면 `py -3 site-src/build.py`).
 - 헤더·메뉴·푸터·띠 배너 문구는 `build.py`의 `L` 사전(ko/en)을 고친다.
 - 페이지를 추가하려면 `PAGES`, `TITLES`, 메가메뉴 링크, `extra_js`를 고치고, 필요하면 `main.js`의 검색 목록에도 넣는다.
 - CSS·JS·데이터는 `site/` 안에서 바로 고친다(빌드 대상이 아니다).

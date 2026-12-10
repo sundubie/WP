@@ -109,6 +109,11 @@ ICON = {
     "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>',
 }
 YT_CHANNEL = "https://www.youtube.com/@roofmanTV"
+# 링크를 카톡·디스코드 등에 붙였을 때 나오는 미리보기 그림: pentech.kr 공식 OG 이미지(흰 바탕에 로고 원본, 1200x630).
+# 미리보기는 절대 주소만 읽으므로 파비콘처럼 pentech.kr 파일을 그대로 가리킨다.
+OG_IMAGE = "https://www.pentech.kr/images/common/og_img_site.png"
+OG_SITE = {"ko": "(주)펜테크", "en": "Pentech"}
+OG_ALT = {"ko": "(주)펜테크 로고", "en": "Pentech logo"}
 
 
 def href(target: str, page: str) -> str:
@@ -264,6 +269,17 @@ def page_html(lang: str, page: str, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLES[lang][page]}</title>
 <meta name="description" content="{DESC[lang]}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{OG_SITE[lang]}">
+<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">
+<meta property="og:title" content="{TITLES[lang][page]}">
+<meta property="og:description" content="{DESC[lang]}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="alternate" hreflang="ko" href="{alt_ko}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
