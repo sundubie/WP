@@ -491,7 +491,7 @@ textarea.field { min-height: 120px; padding: var(--pt-s3) var(--pt-s4); resize: 
 /* 바닥글 유튜브·네이버 블로그: 아이콘만 (이름은 aria-label·title) */
 .tool-ico { width: 48px; height: 48px; display: inline-grid; place-items: center; background: #fff; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); }
 .tool-ico:hover { border-color: var(--pt-navy-900); }
-.tool-ico svg { width: 28px; height: 28px; }
+.tool-ico svg, .tool-ico img { width: 28px; height: 28px; display: block; }
 .footer__note { margin-top: var(--pt-s5); font-size: .875rem; }
 
 /* 모바일 하단 고정 바 */
@@ -603,6 +603,8 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 .fl__video { min-height: 64px; padding: 8px 4px; display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--pt-line); border-bottom: 1px solid var(--pt-line); font-size: 1.0625rem; font-weight: 700; line-height: 1.45; color: var(--pt-ink); text-decoration: none; }
 .fl__video small { display: block; font-size: var(--pt-fs-caption); font-weight: 400; color: var(--pt-ink-sub); }
 .fl__video:hover { background: var(--pt-navy-050); }
+.fl__media { flex: none; position: relative; display: flex; }
+.fl__thumb { display: none; } /* 영상 썸네일은 좁은 화면에서만 (2026-12-10) */
 .fl__play { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--pt-navy-900); border-radius: var(--pt-radius-2); }
 .fl__play svg { width: 16px; height: 16px; fill: #fff; }
 .fl__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -612,8 +614,9 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 .fl__certs ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
 .cert { display: block; width: 100%; height: 100%; padding: 8px; background: #fff; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); text-align: left; cursor: zoom-in; font: inherit; color: var(--pt-ink); transition: border-color var(--pt-fast) var(--pt-ease), box-shadow var(--pt-fast) var(--pt-ease); }
 .cert img { display: block; width: 100%; height: auto; aspect-ratio: 595 / 842; object-fit: cover; object-position: top; border: 1px solid var(--pt-navy-050); }
-.cert span { display: block; margin-top: 8px; font-size: var(--pt-fs-caption); line-height: 1.4; word-break: keep-all; }
+.cert > span { display: block; margin-top: 8px; font-size: var(--pt-fs-caption); line-height: 1.4; word-break: keep-all; }
 .cert b { display: block; color: var(--pt-navy-900); white-space: nowrap; }
+.cert__name { display: block; }
 .cert:hover { border-color: var(--pt-navy-900); box-shadow: 0 4px 16px rgba(10, 12, 40, .14); }
 .modal__media img.modal__cert { width: auto; max-width: 100%; height: auto; max-height: calc(92vh - 160px); aspect-ratio: auto; margin: 0 auto; object-fit: contain; background: #fff; }
 .modal__media:has(.modal__cert) { padding: var(--pt-s4); background: var(--pt-concrete); }
@@ -687,7 +690,11 @@ html.rv-on html.rv-on .fl.is-in @media (prefers-reduced-motion: no-preference) {
   .fl__name { font-size: 1.25rem; }
   .fl__count { margin-left: 0; width: 100%; font-size: var(--pt-fs-caption); }
   .fl__method { margin-top: 16px; }
-  .fl__certs ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fl__certs ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  /* 영상: 재생 단추 대신 썸네일 위에 재생 단추 */
+  .fl__video { gap: 12px; padding: 8px 0; }
+  .fl__thumb { display: block; width: 144px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--pt-radius-2); background: var(--pt-concrete); }
+  .fl__media .fl__play { position: absolute; inset: 0; margin: auto; }
   .bh-end__in { padding-top: var(--pt-s7); padding-bottom: var(--pt-s7); }
   .bh-end__row { margin-top: var(--pt-s6); }
 }
@@ -704,7 +711,11 @@ html.rv-on html.rv-on .fl.is-in @media (prefers-reduced-motion: no-preference) {
   .bh__list b { flex: none; width: 64px; text-align: center; font-size: 1.25rem; font-weight: 800; }
   .bh__list span { display: flex; flex-direction: column; padding: 8px 12px 8px 0; font-size: 1.125rem; font-weight: 700; }
   .bh__list small { font-size: var(--pt-fs-caption); font-weight: 400; color: var(--pt-navy-300); }
-  .fl__certs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* 특허증: 한 줄에 4장, 사진만 (번호·이름은 누르면 뜨는 창 제목에) */
+  .fl__certs ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .cert { padding: 4px; }
+  .cert > span { display: none; }
+  .fl__thumb { width: 120px; }
   .bh-end__btns { width: 100%; }
   .fl__btns .btn, .bh-end__btns .btn { flex: 1 1 100%; }
 }

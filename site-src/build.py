@@ -101,7 +101,6 @@ DESC = {
 }
 
 ICON = {
-    "blog": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#03C75A"/><path d="M6.5 5.5h3.6l3.8 5.9V5.5h3.6v13h-3.6l-3.8-5.9v5.9H6.5z" fill="#fff"/></svg>',
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
     "yt": '<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg>',
@@ -125,11 +124,11 @@ def href(target: str, page: str) -> str:
 
 
 def fs_pair(t: dict) -> str:
-    """글자 크기 [가+][가-] 두 버튼 (2026-12-10 사용자 요청). 지금 크기 쪽 버튼은 눌린 상태로 잠긴다(main.js)."""
+    """글자 크기 [가-][가+] 두 버튼 (2026-12-10 사용자 요청). 지금 크기 쪽 버튼은 눌린 상태로 잠긴다(main.js)."""
     g = t["fs_glyph"]
     return (f'<div class="fs-pair" role="group" aria-label="{t["fs_group"]}">'
-            f'<button class="fs-btn" type="button" data-fs="lg" aria-label="{t["fs"]}" title="{t["fs"]}">{g}<span aria-hidden="true">+</span></button>'
             f'<button class="fs-btn" type="button" data-fs="md" aria-label="{t["fs_down"]}" title="{t["fs_down"]}">{g}<span aria-hidden="true">&minus;</span></button>'
+            f'<button class="fs-btn" type="button" data-fs="lg" aria-label="{t["fs"]}" title="{t["fs"]}">{g}<span aria-hidden="true">+</span></button>'
             '</div>')
 
 
@@ -247,7 +246,7 @@ def footer(lang: str, page: str) -> str:
     <div class="footer__tools">
       {fs_pair(t)}
       <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="YouTube">{ICON["yt"]}</a>
-      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog"]}">{ICON["blog"]}</a>
+      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
     </div>
     <p class="footer__note">{t["note"]}</p>
     <p class="footer__note">© Pentech Co., Ltd.</p>
