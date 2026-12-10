@@ -6,11 +6,22 @@
   var REG_EN = { '서울': 'Seoul', '경기도': 'Gyeonggi', '인천': 'Incheon', '부산': 'Busan', '대구': 'Daegu', '대전': 'Daejeon', '울산': 'Ulsan', '충청북도': 'Chungbuk', '충청남도': 'Chungnam', '경상북도': 'Gyeongbuk', '경상남도': 'Gyeongnam', '전라북도': 'Jeonbuk' };
   var P = PT_PARTNERS;
 
-  /* 지역별 개수 (필터가 아닌 요약) */
-  var counts = {};
-  P.forEach(function (p) { counts[p.region] = (counts[p.region] || 0) + 1; });
-  $('[data-region-sum]').innerHTML = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })
-    .map(function (r) { return '<span class="tag">' + esc(EN ? (REG_EN[r] || r) : r) + ' ' + counts[r] + '</span>'; }).join('');
+  /* 표 머리줄 아래 선을 왼쪽 남색 상자(협약 문의) 아래 선에 맞춘다 (2026-12-10 사용자 요청).
+     두 칸으로 나란히 있을 때만. 글자 크기 [가+]·창 크기·글꼴 로딩이 바뀌면 다시 잰다. */
+  var cta = $('.pmap__cta'), head = $('.ptable thead th') && $('.ptable thead'), ttl = $('.pmap h2');
+  function alignHead() {
+    if (!cta || !head) return;
+    var ths = PT.$$('th', head);
+    ths.forEach(function (th) { th.style.height = ''; });
+    if (cta.getBoundingClientRect().left === ttl.getBoundingClientRect().left) return; /* 한 칸(좁은 화면) */
+    var gap = cta.getBoundingClientRect().bottom - head.getBoundingClientRect().bottom;
+    if (gap) { var h = head.getBoundingClientRect().height + gap; ths.forEach(function (th) { th.style.height = Math.max(28, h) + 'px'; }); }
+  }
+  alignHead();
+  window.addEventListener('resize', alignHead);
+  if ('ResizeObserver' in window) new ResizeObserver(alignHead).observe(cta);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignHead);
+
 
   /* 목록: 업체당 2줄 (업체명 / 연한 색 주소) */
   var tbody = $('[data-ptable]');

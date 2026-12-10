@@ -360,7 +360,8 @@ button { cursor: pointer; }
 .pmap__note { font-size: .8125rem; color: var(--pt-ink-sub); }
 .pmap__sum { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--pt-s3) 0 var(--pt-s5); }
 .ptable { width: 100%; border-collapse: collapse; }
-.ptable thead th { position: sticky; top: var(--pt-header-h-small); background: var(--pt-navy-900); color: #fff; text-align: left; font-size: .9375rem; padding: var(--pt-s3); z-index: 2; }
+.ptable thead th { position: sticky; top: var(--pt-header-h-small); background: #fff; color: var(--pt-ink-sub); text-align: left; vertical-align: bottom; font-size: .875rem; font-weight: 600; line-height: 1.3; padding: 4px var(--pt-s3) 6px; border-bottom: 2px solid var(--pt-navy-900); z-index: 2; }
+.pmap > div > .sec__title { margin-bottom: 0; line-height: 1.2; }
 .ptable td { border-bottom: 1px solid var(--pt-line); padding: var(--pt-s3); vertical-align: top; }
 .ptable td:first-child { width: 3.5em; color: var(--pt-ink-sub); font-variant-numeric: tabular-nums; }
 .ptable td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
