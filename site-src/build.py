@@ -45,7 +45,7 @@ L = {
                        ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
         "addr": [("본사·기업부설연구소", "인천광역시 서해구 보도진로73번길 10"), ("제2공장", "인천광역시 서해구 백범로810번길 27-1"),
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
-        "fs": "글자 크게", "blog": "네이버 블로그",
+        "fs": "글자 크게", "fs_down": "글자 보통 크기로", "fs_group": "글자 크기", "fs_glyph": "가", "blog": "네이버 블로그", "blog_new": "네이버 블로그 (새 창)",
         "note": "이 사이트는 상명대학교 「웹프로그래밍 및 AI 에이전트 활용」 기말 프로젝트로 만든 리뉴얼 시안입니다. 내용과 사진의 출처는 pentech.kr과 옥상남TV이며, 문의 양식은 실제로 전송되지 않습니다.",
         "mbar_tel": "전화 상담",
     },
@@ -81,7 +81,7 @@ L = {
         "addr": [("Head office & R&D center", "10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Plant 2", "27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Phone (Korea only)", "1599-7041")],
-        "fs": "Larger text", "blog": "Naver blog (Korean)",
+        "fs": "Larger text", "fs_down": "Normal text size", "fs_group": "Text size", "fs_glyph": "A", "blog": "Naver blog (Korean)", "blog_new": "Naver blog in Korean (new window)",
         "note": "This site is a redesign prototype made for the Sangmyung University course “Web Programming and AI Agents”. Content and photos come from pentech.kr and RoofmanTV. Forms are not sent anywhere.",
         "mbar_tel": "",
     },
@@ -101,6 +101,7 @@ DESC = {
 }
 
 ICON = {
+    "blog": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#03C75A"/><path d="M6.5 5.5h3.6l3.8 5.9V5.5h3.6v13h-3.6l-3.8-5.9v5.9H6.5z" fill="#fff"/></svg>',
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>',
     "yt": '<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg>',
@@ -121,6 +122,15 @@ def href(target: str, page: str) -> str:
     if target.endswith(".html") or ".html#" in target:
         return target
     return f"{page}.html{target}"
+
+
+def fs_pair(t: dict) -> str:
+    """글자 크기 [가+][가-] 두 버튼 (2026-12-10 사용자 요청). 지금 크기 쪽 버튼은 눌린 상태로 잠긴다(main.js)."""
+    g = t["fs_glyph"]
+    return (f'<div class="fs-pair" role="group" aria-label="{t["fs_group"]}">'
+            f'<button class="fs-btn" type="button" data-fs="lg" aria-label="{t["fs"]}" title="{t["fs"]}">{g}<span aria-hidden="true">+</span></button>'
+            f'<button class="fs-btn" type="button" data-fs="md" aria-label="{t["fs_down"]}" title="{t["fs_down"]}">{g}<span aria-hidden="true">&minus;</span></button>'
+            '</div>')
 
 
 def header(lang: str, page: str) -> str:
@@ -199,7 +209,7 @@ def header(lang: str, page: str) -> str:
     <div class="mnav__tools">
       <a class="btn btn--line btn--sm" href="{other_href}" hreflang="{t["other"]}">{ICON["globe"]} {t["other_label"]}</a>
       <a class="btn btn--line btn--sm" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>
-      <button class="btn btn--line btn--sm" type="button" data-fs-toggle>{t["fs"]}</button>
+      {fs_pair(t)}
     </div>
   </div>
 </div>
@@ -235,9 +245,9 @@ def footer(lang: str, page: str) -> str:
     </div>
     <div class="footer__info">{info}</div>
     <div class="footer__tools">
-      <button class="btn btn--line btn--sm" type="button" data-fs-toggle aria-pressed="false">{t["fs"]}</button>
-      <a class="btn btn--line btn--sm" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn btn--line btn--sm" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener">{t["blog"]}</a>
+      {fs_pair(t)}
+      <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="YouTube">{ICON["yt"]}</a>
+      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog"]}">{ICON["blog"]}</a>
     </div>
     <p class="footer__note">{t["note"]}</p>
     <p class="footer__note">© Pentech Co., Ltd.</p>

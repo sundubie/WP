@@ -27,12 +27,15 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   PT.$ = $; PT.$$ = $$; PT.esc = esc;
 
-  /* ---- 글자 크게 ---- */
+  /* ---- 글자 크기 [가+][가-]: 지금 크기 쪽 버튼은 눌린 상태(더 누를 수 없음) ---- */
   if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
-  function syncFs() { $$('[data-fs-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', html.classList.contains('fs-lg')); }); }
+  function syncFs() {
+    var lg = html.classList.contains('fs-lg');
+    $$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.fs === 'lg') === lg); });
+  }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-fs-toggle]'); if (!b) return;
-    html.classList.toggle('fs-lg'); store('pt-fs', html.classList.contains('fs-lg') ? 'lg' : 'md'); syncFs();
+    var b = e.target.closest('[data-fs]'); if (!b) return;
+    html.classList.toggle('fs-lg', b.dataset.fs === 'lg'); store('pt-fs', b.dataset.fs); syncFs();
   });
 
   /* ---- 띠 배너 ---- */
