@@ -27,6 +27,43 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   PT.$ = $; PT.$$ = $$; PT.esc = esc;
 
+  /* ---- 같은 쪽 안 이동: 순간이동 대신 천천히 스크롤 (2026-12-10 사용자 요청)
+     브라우저 기본 부드러운 스크롤은 빠르고, 컴퓨터의 '애니메이션 효과'가 꺼져 있으면 아예 건너뛰어서 직접 움직인다.
+     거리에 따라 0.8~1.5초, 처음과 끝이 느린 곡선. 사용자가 휠·터치·키를 쓰면 바로 멈춘다. ---- */
+  var scrollRun = 0;
+  PT.scrollToY = function (y) {
+    var from = window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight;
+    var to = Math.max(0, Math.min(y, max)), dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    var dur = Math.max(800, Math.min(1500, 500 + Math.abs(dist) * 0.35)), t0 = null, run = ++scrollRun;
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var stop = function () { scrollRun++; off(); };
+    var off = function () { ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); }); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    (function step(now) {
+      if (run !== scrollRun) return;
+      if (t0 === null) t0 = now;
+      var k = Math.min(1, (now - t0) / dur);
+      window.scrollTo({ top: from + dist * ease(k), behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(step); else off();
+    })(performance.now());
+  };
+  PT.scrollToEl = function (el) {
+    var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+    PT.scrollToY(el.getBoundingClientRect().top + window.pageYOffset - pad);
+  };
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip')) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    /* 기술공법 탭 패널은 탭 코드가 열고 탭 줄까지 천천히 올라간다 */
+    if (el.getAttribute('role') === 'tabpanel') window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else PT.scrollToEl(el);
+  });
+
   /* ---- 글자 크기 [가+][가-]: 지금 크기 쪽 버튼은 눌린 상태(더 누를 수 없음) ---- */
   if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
   function syncFs() {
@@ -229,8 +266,10 @@
         b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on;
       });
       if (!found) return select(btns[0].getAttribute('aria-controls'));
-      /* 탭을 누르면 탭 줄까지 부드럽게, 주소로 처음 열 때는 바로 */
-      if (focusPanel) { window.scrollTo({ top: tabs.offsetTop - 64, behavior: smooth && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'smooth' : 'instant' }); }
+      /* 탭을 누르면 탭 줄까지 천천히, 주소로 처음 열 때는 바로 */
+      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
+      var head = tabs.previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
+      if (focusPanel) { if (smooth) PT.scrollToY(tabTop); else window.scrollTo({ top: tabTop, behavior: 'instant' }); }
     };
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true, true); });
@@ -239,8 +278,8 @@
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
-    var fromHash = function () { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id)); };
-    window.addEventListener('hashchange', fromHash); fromHash();
+    var fromHash = function (smooth) { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id), smooth === true); };
+    window.addEventListener('hashchange', function () { fromHash(true); }); fromHash();
   }
 
   /* ---- 같은 쪽 목차 (회사 소개): 지금 읽는 절을 목차에 표시 ---- */
