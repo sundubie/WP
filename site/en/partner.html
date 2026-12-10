@@ -21,8 +21,8 @@
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../css/tokens.css?v=55cd70c3">
-<link rel="stylesheet" href="../css/style.css?v=551e66c8">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script><script src="../js/data.js?v=54f4fff6" defer></script><script src="../js/main.js?v=9fa106b5" defer></script><script src="../js/partner.js?v=fb8d49cf" defer></script>
+<link rel="stylesheet" href="../css/style.css?v=c100650d">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script><script src="../js/data.js?v=54f4fff6" defer></script><script src="../js/main.js?v=9fa106b5" defer></script><script src="../js/partner.js?v=3aa59b66" defer></script>
 </head>
 <body data-page="partner">
 <a class="skip" href="#main">Skip to content</a>
@@ -105,16 +105,19 @@
 </div></div>
 
 <div class="wrap pmap" data-partners>
+  <div class="pmap__cta">
+    <p>Want to work with us?</p>
+    <a class="btn btn--action btn--sm" href="partner-inquiry.html">Partnership inquiry</a>
+  </div>
+  <div class="pmap__head">
+    <h2 class="sec__title"><span class="num">89</span> partner contractors</h2>
+    <div class="pmap__cols" aria-hidden="true"><span>No.</span><span>Company and address (Korean)</span><span>Phone</span></div>
+  </div>
   <div class="pmap__aside">
-    <div class="pmap__cta">
-      <p>Want to work with us?</p>
-      <a class="btn btn--action btn--sm" href="partner-inquiry.html">Partnership inquiry</a>
-    </div>
     <div class="pmap__canvas" id="partner-map" role="region" aria-label="Map of partner locations"></div>
     <p class="pmap__note">Pins show the district of each address. Click a pin or a row to highlight the other.</p>
   </div>
-  <div>
-    <h2 class="sec__title"><span class="num">89</span> partner contractors</h2>
+  <div class="pmap__list">
     <table class="ptable">
       <caption class="sr-only">Partner list: number, company and address, phone</caption>
       <thead><tr><th scope="col">No.</th><th scope="col">Company and address (Korean)</th><th scope="col">Phone</th></tr></thead>
