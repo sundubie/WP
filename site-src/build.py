@@ -7,6 +7,7 @@ site-src/ko/*.html, site-src/en/*.html 의 본문과 합쳐 site/ 아래에 완�
 
 실행: python3 site-src/build.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -325,6 +326,7 @@ def main():
             body = src.read_text(encoding="utf-8")
             if lang == "en":
                 body = body.replace('src="img/', 'src="../img/')
+                body = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ', '.join('../' + c if c.startswith('img/') else c for c in m.group(1).split(', ')) + '"', body)  # 영어판 srcset 경로도
             (out_dir / f"{page}.html").write_text(page_html(lang, page, body), encoding="utf-8")
             print("built", out_dir / f"{page}.html")
 
