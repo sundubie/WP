@@ -363,23 +363,23 @@ button { cursor: pointer; }
 .ptable thead th { position: sticky; top: var(--pt-header-h-small); background: var(--pt-navy-900); color: #fff; text-align: left; font-size: .9375rem; padding: var(--pt-s3); z-index: 2; }
 .ptable td { border-bottom: 1px solid var(--pt-line); padding: var(--pt-s3); vertical-align: top; }
 .ptable td:first-child { width: 3.5em; color: var(--pt-ink-sub); font-variant-numeric: tabular-nums; }
-.ptable td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ptable td:last-child { width: 48px; padding-top: 4px; padding-bottom: 4px; vertical-align: middle; }
-.pmap-link { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); background: #fff; color: var(--pt-navy-900); }
-.pmap-link svg { width: 20px; height: 20px; fill: currentColor; }
-.pmap-link:hover { border-color: var(--pt-navy-900); }
+.ptable td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ptable b { display: block; font-weight: 700; }
 .ptable small { display: block; color: var(--pt-ink-sub); font-size: .875rem; line-height: 1.5; margin-top: 2px; }
 .ptable tr { cursor: pointer; }
 .ptable tbody tr:hover, .ptable tbody tr.is-on { background: var(--pt-navy-050); }
 .leaflet-container { font-family: var(--pt-font); }
 .pmap__canvas .leaflet-tile-pane { filter: grayscale(1) brightness(1.06) contrast(.82); }
+/* 카카오맵 핀·이름표 (키가 있을 때) */
+.kmap-pin { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--pt-navy-900); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(24,28,97,.35); cursor: pointer; }
+.kmap-pin.is-on { width: 20px; height: 20px; background: var(--pt-action); }
+.kmap-tip { display: block; margin-bottom: 14px; padding: 6px 10px; background: var(--pt-navy-900); color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap; border-radius: var(--pt-radius-2); }
 .leaflet-tooltip.pt-tip { font-weight: 700; font-size: .875rem; border-radius: var(--pt-radius-2); }
 @media (max-width: 1023px) {
   .pmap { grid-template-columns: 1fr; }
   .pmap__aside { position: static; }
   .pmap__canvas { height: 360px; min-height: 0; }
-  .ptable td:nth-child(3) { white-space: normal; }
+  .ptable td:last-child { white-space: normal; }
 }
 
 /* ---------- 폼 ---------- */
