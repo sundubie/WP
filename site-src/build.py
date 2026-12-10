@@ -7,6 +7,7 @@ site-src/ko/*.html, site-src/en/*.html 의 본문과 합쳐 site/ 아래에 완�
 
 실행: python3 site-src/build.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -297,7 +298,8 @@ def page_html(lang: str, page: str, body: str) -> str:
 <link rel="alternate" hreflang="ko" href="{alt_ko}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{pre}css/tokens.css?v={ver("css/tokens.css")}">
 <link rel="stylesheet" href="{pre}css/style.css?v={ver("css/style.css")}">
 {scripts}
@@ -324,6 +326,7 @@ def main():
             body = src.read_text(encoding="utf-8")
             if lang == "en":
                 body = body.replace('src="img/', 'src="../img/')
+                body = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ', '.join('../' + c if c.startswith('img/') else c for c in m.group(1).split(', ')) + '"', body)  # 영어판 srcset 경로도
             (out_dir / f"{page}.html").write_text(page_html(lang, page, body), encoding="utf-8")
             print("built", out_dir / f"{page}.html")
 

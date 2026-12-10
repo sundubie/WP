@@ -228,12 +228,12 @@
     setPos();
   });
 
-  /* ---- 특허증: 누르면 창에서 크게 ---- */
+  /* ---- 특허증·인증서·상표등록증: 누르면 창에서 크게 ---- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cert]'); if (!b || !PT.openModal) return;
     var src = BASE + b.dataset.cert, title = b.dataset.certTitle || '';
     PT.openModal(title,
-      '<img class="modal__cert" src="' + esc(src) + '" alt="' + esc(title) + ' ' + (EN ? 'certificate' : '특허증') + '">',
+      '<img class="modal__cert" src="' + esc(src) + '" alt="' + esc(title) + '">',
       '<a class="link" href="' + esc(src) + '" target="_blank" rel="noopener">' + (EN ? 'Open full size' : '원본 크기로 보기') + '</a>');
   });
 
