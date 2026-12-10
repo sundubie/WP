@@ -297,7 +297,8 @@ def page_html(lang: str, page: str, body: str) -> str:
 <link rel="alternate" hreflang="ko" href="{alt_ko}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{pre}css/tokens.css?v={ver("css/tokens.css")}">
 <link rel="stylesheet" href="{pre}css/style.css?v={ver("css/style.css")}">
 {scripts}

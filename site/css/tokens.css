@@ -20,8 +20,8 @@
   --pt-success:  #157F3B;
   --pt-error:    #C62828;
 
-  /* 글자: Pretendard 한 가족, 본문 18px */
-  --pt-font: "Pretendard", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 글자: Pretendard 한 가족, 본문 18px. 가변 글꼴의 「필요한 글자만 받는 판」을 씀 (2026-12-10 로딩 개선) */
+  --pt-font: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --pt-fs-display: clamp(2.125rem, 1.2rem + 3.2vw, 3.25rem);
   --pt-fs-h1: clamp(1.875rem, 1.3rem + 1.8vw, 2.5rem);
   --pt-fs-h2: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
