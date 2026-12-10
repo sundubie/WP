@@ -761,6 +761,8 @@ html.rv-on .rv.is-in { opacity: 1; transform: none; }
 .process b { align-items: flex-start; }
 .process b::before { flex: none; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; background: var(--pt-navy-900); color: #fff; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .certs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.cert__tag { display: block; margin-bottom: 2px; font-size: .875rem; font-weight: 700; color: var(--pt-navy-700); } /* 특허·인증 탭: 어느 공법의 증서인지 */
+.cert--wide img { object-fit: contain; background: #fff; } /* 가로로 긴 증서는 자르지 않고 전부 */
 
 /* 루프가드를 고르는 이유: 네 칸이 같은 틀, 같은 크기 */
 .why__lead { margin: -8px 0 var(--pt-s4); color: var(--pt-ink-sub); }
@@ -843,6 +845,8 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
 }
 @media (max-width: 599px) {
   .why__g--w { display: none; }
+  .certs.certs--all { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .certs--all .cert > span { display: block; }
   .why__g--s { display: block; }
   .why__card { padding: 20px; }
   .why__delta { font-size: 1.5rem; }
