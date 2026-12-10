@@ -567,7 +567,7 @@ html[lang="en"] .lift__now { font-size: 2.25rem; }
 .lift a:hover { background: var(--pt-navy-700); color: #fff; }
 .lift a[aria-current] { background: #fff; color: var(--pt-navy-900); }
 
-/* 층 왼쪽 그림: 건물은 옅게, 그 층 부위(지붕·외벽·도로·주차장 바닥)만 두껍고 진하게. 땅속은 아래로 갈수록 어둡게(사용자 요청, 그림 안 SVG만) */
+/* 층 왼쪽 그림: 건물은 옅게, 그 층 부위(지붕·외벽·도로·주차장 바닥)만 두껍고 진하게. 땅속은 단색 회색, 지하주차장은 B1~B3 세 층 */
 .fl { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; scroll-margin-top: var(--pt-header-h-small); }
 .fl__spine { position: relative; }
 .fl__svg { position: absolute; top: 0; left: 0; width: 240px; height: 100%; display: block; }
