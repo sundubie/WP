@@ -765,6 +765,8 @@ html.rv-on .rv.is-in { opacity: 1; transform: none; }
 /* 루프가드를 고르는 이유: 네 칸이 같은 틀, 같은 크기 */
 .why__lead { margin: -8px 0 var(--pt-s4); color: var(--pt-ink-sub); }
 .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pt-s5); }
+.why--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 이유가 3가지인 공법 (2026-12-10) */
+.why--3 .why__delta { font-size: 1.375rem; }
 .why__card { display: flex; flex-direction: column; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-4); padding: var(--pt-s5) 28px; }
 .why__metric { font-size: .9375rem; color: var(--pt-ink-sub); }
 .why__head { margin-top: 6px; min-height: 2.8em; font-size: 1.25rem; line-height: 1.4; font-weight: 800; }
