@@ -12,11 +12,21 @@
   $('[data-region-sum]').innerHTML = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })
     .map(function (r) { return '<span class="tag">' + esc(EN ? (REG_EN[r] || r) : r) + ' ' + counts[r] + '</span>'; }).join('');
 
+  /* 카카오맵 검색 링크: 도로명 주소만 남긴다(쉼표·괄호 뒤 동·호수는 검색을 흐리게 한다) (2026-12-10) */
+  var kakao = function (p) {
+    var a = p.addr.split(',')[0].split('(')[0].trim();
+    /* 지번 주소(예: 하단동 1157-7 리버타운 301)는 번지 뒤 건물·호수를 뗀다 */
+    if (!/(로|길)\s*\d/.test(a)) { var m = a.match(/^.*?(동|리|가)\s*\d+(-\d+)?/); if (m) a = m[0]; }
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(a);
+  };
+  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+
   /* 목록: 업체당 2줄 (업체명 / 연한 색 주소) */
   var tbody = $('[data-ptable]');
   tbody.innerHTML = P.map(function (p, i) {
     return '<tr data-i="' + i + '" tabindex="0"><td>' + (i + 1) + '</td><td><b>' + esc(p.name) + '</b><small>' + esc(p.addr) + '</small></td>' +
-      '<td>' + (EN ? esc(p.phone) : '<a href="tel:' + p.phone.replace(/[^0-9]/g, '').slice(0, 11) + '" style="color:inherit">' + esc(p.phone) + '</a>') + '</td></tr>';
+      '<td>' + (EN ? esc(p.phone) : '<a href="tel:' + p.phone.replace(/[^0-9]/g, '').slice(0, 11) + '" style="color:inherit">' + esc(p.phone) + '</a>') + '</td>' +
+      '<td><a class="pmap-link" href="' + kakao(p) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name) + (EN ? ' on Kakao Map (new window)' : ' 카카오맵에서 보기 (새 창)') + '" title="' + (EN ? 'Kakao Map' : '카카오맵에서 보기') + '">' + PIN + '</a></td></tr>';
   }).join('');
 
   function mark(i, fromMap) {

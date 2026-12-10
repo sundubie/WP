@@ -363,7 +363,11 @@ button { cursor: pointer; }
 .ptable thead th { position: sticky; top: var(--pt-header-h-small); background: var(--pt-navy-900); color: #fff; text-align: left; font-size: .9375rem; padding: var(--pt-s3); z-index: 2; }
 .ptable td { border-bottom: 1px solid var(--pt-line); padding: var(--pt-s3); vertical-align: top; }
 .ptable td:first-child { width: 3.5em; color: var(--pt-ink-sub); font-variant-numeric: tabular-nums; }
-.ptable td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ptable td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ptable td:last-child { width: 48px; padding-top: 4px; padding-bottom: 4px; vertical-align: middle; }
+.pmap-link { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); background: #fff; color: var(--pt-navy-900); }
+.pmap-link svg { width: 20px; height: 20px; fill: currentColor; }
+.pmap-link:hover { border-color: var(--pt-navy-900); }
 .ptable b { display: block; font-weight: 700; }
 .ptable small { display: block; color: var(--pt-ink-sub); font-size: .875rem; line-height: 1.5; margin-top: 2px; }
 .ptable tr { cursor: pointer; }
@@ -375,7 +379,7 @@ button { cursor: pointer; }
   .pmap { grid-template-columns: 1fr; }
   .pmap__aside { position: static; }
   .pmap__canvas { height: 360px; min-height: 0; }
-  .ptable td:last-child { white-space: normal; }
+  .ptable td:nth-child(3) { white-space: normal; }
 }
 
 /* ---------- 폼 ---------- */
