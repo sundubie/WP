@@ -45,7 +45,7 @@ L = {
                        ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
         "addr": [("본사·기업부설연구소", "인천광역시 서해구 보도진로73번길 10"), ("제2공장", "인천광역시 서해구 백범로810번길 27-1"),
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
-        "fs": "글자 크게", "blog": "네이버 블로그",
+        "fs": "글자 크게", "fs_down": "글자 보통 크기로", "fs_group": "글자 크기", "fs_glyph": "가", "blog": "네이버 블로그", "blog_new": "네이버 블로그 (새 창)",
         "note": "이 사이트는 상명대학교 「웹프로그래밍 및 AI 에이전트 활용」 기말 프로젝트로 만든 리뉴얼 시안입니다. 내용과 사진의 출처는 pentech.kr과 옥상남TV이며, 문의 양식은 실제로 전송되지 않습니다.",
         "mbar_tel": "전화 상담",
     },
@@ -81,7 +81,7 @@ L = {
         "addr": [("Head office & R&D center", "10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Plant 2", "27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Phone (Korea only)", "1599-7041")],
-        "fs": "Larger text", "blog": "Naver blog (Korean)",
+        "fs": "Larger text", "fs_down": "Normal text size", "fs_group": "Text size", "fs_glyph": "A", "blog": "Naver blog (Korean)", "blog_new": "Naver blog in Korean (new window)",
         "note": "This site is a redesign prototype made for the Sangmyung University course “Web Programming and AI Agents”. Content and photos come from pentech.kr and RoofmanTV. Forms are not sent anywhere.",
         "mbar_tel": "",
     },
@@ -109,13 +109,32 @@ ICON = {
     "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>',
 }
 YT_CHANNEL = "https://www.youtube.com/@roofmanTV"
+# 링크를 카톡·디스코드 등에 붙였을 때 나오는 미리보기 그림: pentech.kr 공식 OG 이미지(흰 바탕에 로고 원본, 1200x630).
+# 미리보기는 절대 주소만 읽으므로 파비콘처럼 pentech.kr 파일을 그대로 가리킨다.
+OG_IMAGE = "https://www.pentech.kr/images/common/og_img_site.png"
+OG_SITE = {"ko": "(주)펜테크", "en": "Pentech"}
+OG_ALT = {"ko": "(주)펜테크 로고", "en": "Pentech logo"}
 
+
+def ver(rel: str) -> str:
+    """CSS·JS 주소 뒤 ?v=내용 해시 8자리. 고치면 주소가 바뀌어 미리보기·브라우저가 옛 파일을 쓰지 않는다 (2026-12-10)."""
+    import hashlib
+    return hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]
 
 def href(target: str, page: str) -> str:
     """메가메뉴 항목 주소: '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
     if target.endswith(".html") or ".html#" in target:
         return target
     return f"{page}.html{target}"
+
+
+def fs_pair(t: dict) -> str:
+    """글자 크기 [가-][가+] 두 버튼 (2026-12-10 사용자 요청). 지금 크기 쪽 버튼은 눌린 상태로 잠긴다(main.js)."""
+    g = t["fs_glyph"]
+    return (f'<div class="fs-pair" role="group" aria-label="{t["fs_group"]}">'
+            f'<button class="fs-btn" type="button" data-fs="md" aria-label="{t["fs_down"]}" title="{t["fs_down"]}">{g}<span aria-hidden="true">&minus;</span></button>'
+            f'<button class="fs-btn" type="button" data-fs="lg" aria-label="{t["fs"]}" title="{t["fs"]}">{g}<span aria-hidden="true">+</span></button>'
+            '</div>')
 
 
 def header(lang: str, page: str) -> str:
@@ -194,7 +213,7 @@ def header(lang: str, page: str) -> str:
     <div class="mnav__tools">
       <a class="btn btn--line btn--sm" href="{other_href}" hreflang="{t["other"]}">{ICON["globe"]} {t["other_label"]}</a>
       <a class="btn btn--line btn--sm" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>
-      <button class="btn btn--line btn--sm" type="button" data-fs-toggle>{t["fs"]}</button>
+      {fs_pair(t)}
     </div>
   </div>
 </div>
@@ -230,9 +249,9 @@ def footer(lang: str, page: str) -> str:
     </div>
     <div class="footer__info">{info}</div>
     <div class="footer__tools">
-      <button class="btn btn--line btn--sm" type="button" data-fs-toggle aria-pressed="false">{t["fs"]}</button>
-      <a class="btn btn--line btn--sm" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn btn--line btn--sm" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener">{t["blog"]}</a>
+      {fs_pair(t)}
+      <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="YouTube">{ICON["yt"]}</a>
+      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
     </div>
     <p class="footer__note">{t["note"]}</p>
     <p class="footer__note">© Pentech Co., Ltd.</p>
@@ -253,7 +272,7 @@ def page_html(lang: str, page: str, body: str) -> str:
     alt_ko = f'{"../" if lang == "en" else ""}{page}.html'
     alt_en = f'{"" if lang == "en" else "en/"}{page}.html'
     extra_js = {"cases": ["cases.js"], "contact": ["forms.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"]}.get(page, [])
-    scripts = "".join(f'<script src="{pre}js/{s}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
+    scripts = "".join(f'<script src="{pre}js/{s}?v={ver('js/' + s)}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
     if page == "partner":  # 지도: Leaflet 1.9.4 (cdnjs)
         scripts = ('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
                    '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>') + scripts
@@ -264,12 +283,23 @@ def page_html(lang: str, page: str, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{TITLES[lang][page]}</title>
 <meta name="description" content="{DESC[lang]}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{OG_SITE[lang]}">
+<meta property="og:locale" content="{"ko_KR" if lang == "ko" else "en_US"}">
+<meta property="og:title" content="{TITLES[lang][page]}">
+<meta property="og:description" content="{DESC[lang]}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{OG_ALT[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="alternate" hreflang="ko" href="{alt_ko}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="{pre}css/tokens.css">
-<link rel="stylesheet" href="{pre}css/style.css">
+<link rel="stylesheet" href="{pre}css/tokens.css?v={ver("css/tokens.css")}">
+<link rel="stylesheet" href="{pre}css/style.css?v={ver("css/style.css")}">
 {scripts}
 </head>
 <body data-page="{page}">

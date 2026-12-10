@@ -8,13 +8,17 @@
     method: { roofguard: 'Roof Guard', wallterguard: 'Wallter Guard', penterguard: 'Penter Guard', roadguard: 'Road Guard', polyurea: 'Polyurea' },
     count: function (c, v) { return c + ' projects, ' + v + ' videos'; }, photo: 'Project',
     empty: 'No projects match these filters yet. Remove a filter, or ask us directly.', reset: 'Clear filters', ask: 'Request a Quote',
-    ask2: 'Ask about this method', names: null
+    ask2: 'Ask about this method', names: null,
+    head: { case: 'Projects', video: 'Videos' }, unit: { case: '', video: '' }, more: { case: 'See all projects', video: 'See all videos' },
+    chosen: 'Filters', note: function (p) { return 'The form opens with “' + p + '” already selected.'; }
   } : {
     building: { apt: '아파트', house: '주택·펜션', public: '교회·학교·공공', biz: '상가·공장', etc: '기타' },
     method: { roofguard: '루프가드', wallterguard: '월터가드', penterguard: '펜터가드', roadguard: '로드가드', polyurea: '폴리우레아' },
     count: function (c, v) { return '사례 ' + c + '건 · 영상 ' + v + '편'; }, photo: '사진 사례',
     empty: '이 조건의 사례가 아직 없습니다. 조건을 하나 줄이거나 바로 문의해 보세요.', reset: '조건 초기화', ask: '시공 문의',
-    ask2: '이 공법으로 시공 문의'
+    ask2: '이 공법으로 시공 문의',
+    head: { case: '사진 사례', video: '영상' }, unit: { case: '건', video: '편' }, more: { case: '사진 사례 모두 보기', video: '영상 모두 보기' },
+    chosen: '고른 조건', note: function (p) { return '신청서에 「' + p + '」이 미리 골라져 있습니다.'; }
   };
   var CASES = (window.PT_CASES || []).map(function (c, i) { return { kind: 'case', i: i, part: c.part, building: c.building, method: c.method, name: (EN && c.en) || c.name, img: c.img }; });
   var VIDS = (window.PT_VIDEOS || []).map(function (v) { return { kind: 'video', id: v.id, part: v.topic, building: v.building, type: v.type, title: v.title, topic: v.topic }; });
@@ -49,7 +53,17 @@
     /* 사진 사례를 먼저, 같은 종류 안에서는 원래 순서 */
     list.sort(function (a, b) { return (a.kind === b.kind) ? 0 : (a.kind === 'case' ? -1 : 1); });
     var box = $('[data-results]');
-    box.innerHTML = list.length ? list.map(function (x) { return x.kind === 'case' ? caseCard(x) : PT.videoCard(PT_VIDEOS.filter(function (v) { return v.id === x.id; })[0]); }).join('')
+    var card = function (x) { return x.kind === 'case' ? caseCard(x) : PT.videoCard(PT_VIDEOS.filter(function (v) { return v.id === x.id; })[0]); };
+    /* 전체 보기에서는 사진 사례와 영상을 따로 묶고, 묶음마다 6개까지만 보인 뒤 '모두 보기' */
+    var group = function (kind, items) {
+      if (!items.length) return '';
+      var more = state.view === 'all' && items.length > 6;
+      return '<div class="cards__head"><h2>' + L.head[kind] + ' <span class="num">' + items.length + L.unit[kind] + '</span></h2>' +
+        (more ? '<button class="btn btn--line btn--sm" type="button" data-view="' + kind + '">' + L.more[kind] + '</button>' : '') + '</div>' +
+        (state.view === 'all' ? items.slice(0, 6) : items).map(card).join('');
+    };
+    var cs = list.filter(function (x) { return x.kind === 'case'; }), vs = list.filter(function (x) { return x.kind === 'video'; });
+    box.innerHTML = list.length ? group('case', cs) + group('video', vs)
       : '<div class="empty" style="grid-column:1/-1"><p>' + L.empty + '</p><button class="btn btn--line btn--sm" type="button" data-reset>' + L.reset + '</button><a class="btn btn--action btn--sm" href="contact.html#form">' + L.ask + '</a></div>';
     var nc = list.filter(function (x) { return x.kind === 'case'; }).length;
     $('[data-count-total]').textContent = L.count(nc, list.length - nc);
@@ -64,11 +78,13 @@
     var n = state.part.length + state.building.length + state.type.length;
     $$('[data-filter-n]').forEach(function (s) { s.textContent = n ? '(' + n + ')' : ''; });
     var names = { part: T.topic, building: L.building, type: T.type };
-    $('[data-chips]').innerHTML = ['part', 'building', 'type'].map(function (k) {
+    $('[data-chips]').innerHTML = (n ? '<span class="chips__label">' + L.chosen + '</span>' : '') + ['part', 'building', 'type'].map(function (k) {
       return state[k].map(function (v) { return '<button type="button" data-chip="' + k + ':' + v + '">' + esc(names[k][v]) + ' ×</button>'; }).join('');
     }).join('');
     var cta = $('[data-cases-cta]');
     if (cta) cta.href = 'contact.html' + (state.part.length === 1 ? '?' + (state.part[0] === 'ai' ? 'type=aireka' : 'part=' + state.part[0]) : '') + '#form';
+    var note = $('[data-cases-note]');
+    if (note) { note.hidden = state.part.length !== 1; note.textContent = state.part.length === 1 ? L.note(T.topic[state.part[0]]) : ''; }
     writeUrl();
   }
   root.addEventListener('change', function (e) {

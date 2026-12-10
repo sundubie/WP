@@ -27,12 +27,52 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   PT.$ = $; PT.$$ = $$; PT.esc = esc;
 
-  /* ---- 글자 크게 ---- */
-  if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
-  function syncFs() { $$('[data-fs-toggle]').forEach(function (b) { b.setAttribute('aria-pressed', html.classList.contains('fs-lg')); }); }
+  /* ---- 같은 쪽 안 이동: 순간이동 대신 천천히 스크롤 (2026-12-10 사용자 요청)
+     브라우저 기본 부드러운 스크롤은 빠르고, 컴퓨터의 '애니메이션 효과'가 꺼져 있으면 아예 건너뛰어서 직접 움직인다.
+     거리에 따라 0.8~1.5초, 처음과 끝이 느린 곡선. 사용자가 휠·터치·키를 쓰면 바로 멈춘다. ---- */
+  var scrollRun = 0;
+  PT.scrollToY = function (y) {
+    var from = window.pageYOffset, max = document.documentElement.scrollHeight - window.innerHeight;
+    var to = Math.max(0, Math.min(y, max)), dist = to - from;
+    if (Math.abs(dist) < 2) return;
+    var dur = Math.max(800, Math.min(1500, 500 + Math.abs(dist) * 0.35)), t0 = null, run = ++scrollRun;
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var stop = function () { scrollRun++; off(); };
+    var off = function () { ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.removeEventListener(ev, stop); }); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true }); });
+    (function step(now) {
+      if (run !== scrollRun) return;
+      if (t0 === null) t0 = now;
+      var k = Math.min(1, (now - t0) / dur);
+      window.scrollTo({ top: from + dist * ease(k), behavior: 'instant' });
+      if (k < 1) requestAnimationFrame(step); else off();
+    })(performance.now());
+  };
+  PT.scrollToEl = function (el) {
+    var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+    PT.scrollToY(el.getBoundingClientRect().top + window.pageYOffset - pad);
+  };
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-fs-toggle]'); if (!b) return;
-    html.classList.toggle('fs-lg'); store('pt-fs', html.classList.contains('fs-lg') ? 'lg' : 'md'); syncFs();
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip')) return;
+    var id = decodeURIComponent(a.getAttribute('href').slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    /* 기술공법 탭 패널은 탭 코드가 열고 탭 줄까지 천천히 올라간다 */
+    if (el.getAttribute('role') === 'tabpanel') window.dispatchEvent(new HashChangeEvent('hashchange'));
+    else PT.scrollToEl(el);
+  });
+
+  /* ---- 글자 크기 [가+][가-]: 지금 크기 쪽 버튼은 눌린 상태(더 누를 수 없음) ---- */
+  if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
+  function syncFs() {
+    var lg = html.classList.contains('fs-lg');
+    $$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.fs === 'lg') === lg); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-fs]'); if (!b) return;
+    html.classList.toggle('fs-lg', b.dataset.fs === 'lg'); store('pt-fs', b.dataset.fs); syncFs();
   });
 
   /* ---- 띠 배너 ---- */
@@ -163,29 +203,97 @@
       '<a class="btn btn--action btn--sm" href="contact.html?' + partToQuery(v.topic) + '#form">' + T.ask + '</a>');
   });
 
+  /* ---- 메인 건물 단면: 층 표시판(지금 층만 켬) + 시공 전후 비교선 ---- */
+  var lift = $('[data-lift]');
+  if (lift) {
+    var liftLinks = $$('[data-lift-link]', lift), liftNow = $('[data-lift-now]', lift);
+    var floorEls = liftLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var liftAt = -1;
+    var pickFloor = function () {
+      var line = window.innerHeight * 0.4, cur = 0;
+      floorEls.forEach(function (f, k) { if (f && f.getBoundingClientRect().top <= line) cur = k; });
+      if (cur === liftAt) return;
+      liftAt = cur;
+      liftLinks.forEach(function (a, k) { if (k === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+      if (liftNow) liftNow.textContent = liftLinks[cur].dataset.code;
+    };
+    window.addEventListener('scroll', pickFloor, { passive: true });
+    window.addEventListener('resize', pickFloor);
+    pickFloor();
+  }
+  $$('[data-ba]').forEach(function (box) {
+    var range = $('input', box);
+    var setPos = function () { box.style.setProperty('--pos', range.value + '%'); };
+    range.addEventListener('input', setPos);
+    setPos();
+  });
+
+  /* ---- 특허증: 누르면 창에서 크게 ---- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cert]'); if (!b || !PT.openModal) return;
+    var src = BASE + b.dataset.cert, title = b.dataset.certTitle || '';
+    PT.openModal(title,
+      '<img class="modal__cert" src="' + esc(src) + '" alt="' + esc(title) + ' ' + (EN ? 'certificate' : '특허증') + '">',
+      '<a class="link" href="' + esc(src) + '" target="_blank" rel="noopener">' + (EN ? 'Open full size' : '원본 크기로 보기') + '</a>');
+  });
+
+  /* ---- 스크롤 움직임: 화면에 들어오면 한 번만 부드럽게 올라온다. 움직임 줄이기 설정이면 하지 않는다 ---- */
+  var rvEls = $$('.rv, .fl');
+  if (rvEls.length && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    html.classList.add('rv-on');
+    var rvIo = new IntersectionObserver(function (entries) {
+      var k = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.classList.contains('rv')) el.style.transitionDelay = Math.min(k++, 4) * 90 + 'ms';
+        el.classList.add('is-in');
+        rvIo.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rvEls.forEach(function (el) { rvIo.observe(el); });
+  }
+
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
   var tabs = $('[data-tabs]');
   if (tabs) {
     var btns = $$('[role="tab"]', tabs);
     var panels = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
-    var select = function (id, focusPanel) {
+    var select = function (id, focusPanel, smooth) {
       var found = false;
       btns.forEach(function (b, i) {
         var on = b.getAttribute('aria-controls') === id; if (on) found = true;
         b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; panels[i].hidden = !on;
       });
       if (!found) return select(btns[0].getAttribute('aria-controls'));
-      if (focusPanel) { window.scrollTo({ top: tabs.offsetTop - 64, behavior: 'auto' }); }
+      /* 탭을 누르면 탭 줄까지 천천히, 주소로 처음 열 때는 바로 */
+      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
+      var head = tabs.previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
+      if (focusPanel) { if (smooth) PT.scrollToY(tabTop); else window.scrollTo({ top: tabTop, behavior: 'instant' }); }
     };
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true); });
+      b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true, true); });
       b.addEventListener('keydown', function (e) {
         var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
-    var fromHash = function () { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id)); };
-    window.addEventListener('hashchange', fromHash); fromHash();
+    var fromHash = function (smooth) { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id), smooth === true); };
+    window.addEventListener('hashchange', function () { fromHash(true); }); fromHash();
+  }
+
+  /* ---- 같은 쪽 목차 (회사 소개): 지금 읽는 절을 목차에 표시 ---- */
+  var anchors = $('[data-anchors]');
+  if (anchors && 'IntersectionObserver' in window) {
+    var aLinks = $$('a[href^="#"]', anchors);
+    var aSecs = aLinks.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); });
+    var aSeen = {};
+    var aMark = function (id) { aLinks.forEach(function (l) { if (l.getAttribute('href') === '#' + id) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); };
+    var aIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { aSeen[e.target.id] = e.isIntersecting; });
+      for (var i = 0; i < aSecs.length; i++) { if (aSecs[i] && aSeen[aSecs[i].id]) { aMark(aSecs[i].id); break; } }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    aSecs.forEach(function (sec) { if (sec) aIo.observe(sec); });
   }
 
   /* ---- 시즌 안내 사이드바 (메인): 접으면 세로 탭으로 남고, 오늘 하루 숨기면 사라진다 ---- */
@@ -197,7 +305,7 @@
     var inRange = s <= e2 ? (cur >= s && cur <= e2) : (cur >= s || cur <= e2);
     var tab = $('[data-popup-tab]', popup);
     var setOpen = function (on) { popup.classList.toggle('is-open', on); tab.setAttribute('aria-expanded', on); store('pt-popup-fold', on ? '' : today()); };
-    if (inRange) { popup.hidden = false; if (store('pt-popup-fold') === today() || window.innerWidth < 1024) setOpen(false); }
+    if (inRange) { popup.hidden = false; popup.classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); } /* 첫 화면 정보량을 줄이려고 처음에는 늘 접힌 탭으로 시작 */
     tab.addEventListener('click', function () { setOpen(true); var b = $('.btn', popup); if (b) b.focus(); });
     $('[data-popup-close]', popup).addEventListener('click', function () { setOpen(false); tab.focus(); });
     $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });

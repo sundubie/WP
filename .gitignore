@@ -5,3 +5,9 @@ obsidian/web/.obsidian/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# QA 도구 (pentech-pro-qa 스킬)
+node_modules/
+qa-out/
+package-lock.json
+package.json
