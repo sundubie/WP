@@ -20,22 +20,33 @@ L = {
         "brand": "(주)펜테크",
         "skip": "본문 바로가기",
         "nav": [
+            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 종류 = eyebrow(칸 머리말) · item(공법) · foot(증빙)
+            # · page(페이지) · label(작은 제목) · chip(필터, 건수는 data.js에서 셈) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
             ("technology", "기술공법", [
-                ("#roofguard", "루프가드", "지붕·옥상"), ("#wallterguard", "월터가드", "외벽"),
-                ("#penterguard", "펜터가드", "지하주차장"), ("#roadguard", "로드가드", "미끄럼방지"),
-                ("#polyurea", "폴리우레아", "방수재"), ("#aireka", "에어레카", "AI 균열 진단"),
-                ("#patent", "특허·인증", "")]),
+                ("eyebrow", "", "공법 6가지 · 공법마다 설명", ""),
+                ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
+                ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
+                ("item", "#polyurea", "폴리우레아", "방수재"), ("item", "#aireka", "에어레카", "AI 균열 진단"),
+                ("foot", "#patent", "특허·인증 원본 보기", "")]),
             ("cases", "시공 사례", [
-                ("", "전체 사례", ""), ("?part=roof", "지붕·옥상", ""), ("?part=wall", "외벽", ""),
-                ("?part=floor", "바닥·주차장", ""), ("?view=video", "영상으로 보기", "")]),
+                ("eyebrow", "", "한 페이지에서 골라 보기", ""),
+                ("page", "", "전체 사례 보기", ""),
+                ("label", "", "부위로 바로 찾기", ""),
+                ("chip", "?part=roof", "지붕·옥상", "roof"), ("chip", "?part=wall", "외벽", "wall"),
+                ("chip", "?part=floor", "바닥·주차장", "floor"),
+                ("label", "", "보는 방식", ""),
+                ("view", "?view=video", "영상으로 보기", "")]),
             ("about", "회사 소개", [
-                ("#ceo", "CEO 인사말", ""), ("#company", "회사 소개", ""), ("#history", "연혁", ""),
-                ("#vision", "회사비전·ESG", ""), ("partner.html#list", "협력기업", ""),
-                ("partner-inquiry.html", "협약 문의", "")]),
+                ("eyebrow", "", "페이지 2개", ""),
+                ("page", "", "회사 소개", ""),
+                ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
+                ("toc", "#vision", "회사비전·ESG", ""),
+                ("page", "partner.html#list", "협력기업", "partners"),
+                ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
         ],
         "cta": "시공 문의", "search": "검색", "yt": "옥상남TV 유튜브 채널 (새 창)", "menu": "메뉴", "close": "닫기",
         "lang_title": "English",
-        "mega_blank": "전체 메뉴",
+        "mega_blank": "전체 메뉴", "partners_n": "전국 {n}곳",
         "side_title": "상담 전화", "side_text": "현장에 맞는 정확한 상담으로 최적의 시공 해법을 제안합니다.",
         "pv_title": "옥상남TV 추천 영상", "pv_channel": "옥상남TV 채널 가기", "new": "새창",
         "strip_text": "<strong>에어레카 프로젝트 50</strong> 2027년 외벽 보수·재도장 계획 단지 50곳에 AI 균열 진단 1차 무료",
@@ -56,21 +67,30 @@ L = {
         "skip": "Skip to content",
         "nav": [
             ("technology", "Technology", [
-                ("#roofguard", "Roof Guard", "Roofs"), ("#wallterguard", "Wallter Guard", "Walls"),
-                ("#penterguard", "Penter Guard", "Parking"), ("#roadguard", "Road Guard", "Anti-slip"),
-                ("#polyurea", "Polyurea", "Coating"), ("#aireka", "AIREKA", "AI crack check"),
-                ("#patent", "Patents", "")]),
+                ("eyebrow", "", "6 methods, each explained", ""),
+                ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
+                ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
+                ("item", "#polyurea", "Polyurea", "Coating"), ("item", "#aireka", "AIREKA", "AI crack check"),
+                ("foot", "#patent", "See patent certificates", "")]),
             ("cases", "Projects", [
-                ("", "All projects", ""), ("?part=roof", "Roofs", ""), ("?part=wall", "Walls", ""),
-                ("?part=floor", "Floors & parking", ""), ("?view=video", "Videos", "")]),
+                ("eyebrow", "", "Filter on one page", ""),
+                ("page", "", "All projects", ""),
+                ("label", "", "Find by area", ""),
+                ("chip", "?part=roof", "Roofs", "roof"), ("chip", "?part=wall", "Walls", "wall"),
+                ("chip", "?part=floor", "Floors & parking", "floor"),
+                ("label", "", "View as", ""),
+                ("view", "?view=video", "Videos", "")]),
             ("about", "About", [
-                ("#ceo", "CEO message", ""), ("#company", "Company", ""), ("#history", "History", ""),
-                ("#vision", "Vision & ESG", ""), ("partner.html#list", "Partners", ""),
-                ("partner-inquiry.html", "Partnership inquiry", "")]),
+                ("eyebrow", "", "2 pages", ""),
+                ("page", "", "About", ""),
+                ("toc", "#ceo", "CEO message", ""), ("toc", "#company", "Company", ""), ("toc", "#history", "History", ""),
+                ("toc", "#vision", "Vision & ESG", ""),
+                ("page", "partner.html#list", "Partners", "partners"),
+                ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
         ],
         "cta": "Request a Quote", "search": "Search", "yt": "RoofmanTV YouTube channel (new window)", "menu": "Menu", "close": "Close",
         "lang_title": "한국어",
-        "mega_blank": "All menus",
+        "mega_blank": "All menus", "partners_n": "{n} nationwide",
         "side_title": "Talk to us", "side_text": "Tell us about the building and the problem. We reply with an inspection plan and a repair proposal.",
         "pv_title": "RoofmanTV picks", "pv_channel": "Open RoofmanTV channel", "new": "New tab",
         "strip_text": "<strong>AIREKA Project 50</strong> Free first AI crack inspection for 50 complexes repainting in 2027",
@@ -123,8 +143,64 @@ def ver(rel: str) -> str:
     # 줄바꿈(CRLF/LF)을 통일한 뒤 계산: Windows·리눅스 어디서 빌드해도 같은 해시 (2026-12-11)
     return hashlib.md5((OUT / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
+def data_counts() -> dict:
+    """메뉴 칩 건수: data.js의 사진 사례(part) + 영상(topic)을 부위별로, 협력기업 수 (2026-12-11)."""
+    import json
+    js = (OUT / "js" / "data.js").read_text(encoding="utf-8")
+    arr = lambda name: json.loads(re.search(r"window\." + name + r" = (\[.*?\]);\s*$", js, re.M).group(1))
+    n: dict = {}
+    for c in arr("PT_CASES"):
+        n[c["part"]] = n.get(c["part"], 0) + 1
+    for v in arr("PT_VIDEOS"):
+        n[v["topic"]] = n.get(v["topic"], 0) + 1
+    n["partners"] = len(arr("PT_PARTNERS"))
+    return n
+
+
+ICON_CERT = ('<svg class="mega__ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="9" rx="1"/>'
+             '<path d="M4 5h8M4 8h5"/><circle cx="11" cy="11.5" r="2.2"/></svg>')
+ICON_PLAY = '<svg class="mega__ico mega__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'
+
+
+def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False) -> str:
+    """메가메뉴 한 칸·모바일 메뉴 한 묶음의 속. 같은 종류가 이어지면 한 덩어리(목록·칩 줄·목차)로 묶는다."""
+    out, i = "", 0
+    while i < len(items):
+        kind, tgt, name, extra = items[i]
+        if kind in ("item", "chip", "toc"):
+            run = []
+            while i < len(items) and items[i][0] == kind:
+                run.append(items[i]); i += 1
+            if kind == "item":
+                lis = "".join(f'<li><a href="{href(g, key)}">{n}<i>{x}</i></a></li>' for _, g, n, x in run)
+                out += f'<ul class="mega__list">{lis}</ul>'
+            elif kind == "chip":
+                lis = "".join(f'<li><a class="mega__chip" href="{href(g, key)}">{n}<span class="num">{counts.get(x, "")}</span></a></li>' for _, g, n, x in run)
+                out += f'<ul class="mega__chips">{lis}</ul>'
+            else:
+                lis = "".join(f'<li><a href="{href(g, key)}">{n}</a></li>' for _, g, n, _x in run)
+                out += f'<ul class="mega__toc">{lis}</ul>'
+            continue
+        if kind == "eyebrow":
+            if not mobile:
+                out += f'<p class="mega__eyebrow">{name}</p>'
+        elif kind == "label":
+            out += f'<p class="mega__label">{name}</p>'
+        elif kind == "page":
+            sub = f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners" else ""
+            out += f'<a class="mega__page" href="{href(tgt, key)}">{name}{sub}</a>'
+        elif kind == "foot":
+            out += f'<a class="mega__foot" href="{href(tgt, key)}">{ICON_CERT}{name}</a>'
+        elif kind == "view":
+            out += f'<a class="mega__view" href="{href(tgt, key)}" data-preview="videos">{ICON_PLAY}{name}</a>'
+        elif kind == "btn":
+            out += f'<a class="mega__btn" href="{href(tgt, key)}">{name}</a>'
+        i += 1
+    return out
+
+
 def href(target: str, page: str) -> str:
-    """메가메뉴 항목 주소: '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
+    """메가메뉴 항목 주소: ''은 그 페이지, '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
     if target.endswith(".html") or ".html#" in target:
         return target
     return f"{page}.html{target}"
@@ -146,13 +222,10 @@ def header(lang: str, page: str) -> str:
         f'<a class="gnb__link{" is-current" if key == page or (page.startswith("partner") and key == "about") else ""}" '
         f'href="{key}.html" data-col="{i}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
         for i, (key, label, _) in enumerate(t["nav"]))
-    cols = ""
-    for i, (key, label, items) in enumerate(t["nav"]):
-        links = ""
-        for tgt, name, sub in items:
-            extra = ' data-preview="videos"' if "view=video" in tgt else ""
-            links += f'<li><a href="{href(tgt, key)}"{extra}>{name}{f"<i>{sub}</i>" if sub else ""}</a></li>'
-        cols += f'<ul class="mega__col" data-col="{i}" aria-label="{label}">{links}</ul>'
+    counts = data_counts()
+    cols = "".join(
+        f'<div class="mega__col" data-col="{i}" role="group" aria-label="{label}">{menu_body(t, key, items, counts)}</div>'
+        for i, (key, label, items) in enumerate(t["nav"]))
     side = f'''<div class="mega__side">
       <div data-side="default">
         <h3>{t["side_title"]}</h3>
@@ -178,10 +251,10 @@ def header(lang: str, page: str) -> str:
     </div>
   </div>
 </div>'''
-    mnav_groups = ""
-    for key, label, items in t["nav"]:
-        lis = "".join(f'<li><a href="{href(tgt, key)}">{name}</a></li>' for tgt, name, _ in items)
-        mnav_groups += f'<div class="mnav__group"><a href="{key}.html">{label}</a><ul>{lis}</ul></div>'
+    # 모바일 메뉴도 같은 구조 (묶음 제목은 글자만, 페이지로 가는 링크는 속에 있음)
+    mnav_groups = "".join(
+        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}<span>{items[0][2]}</span></p>{menu_body(t, key, items, counts, mobile=True)}</div>'
+        for key, label, items in t["nav"])
     words = "".join(f'<button type="button" data-q="{w}">{w}</button>' for w in t["search_words"])
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 {strip}
