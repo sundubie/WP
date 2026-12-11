@@ -120,7 +120,8 @@ OG_ALT = {"ko": "(주)펜테크 로고", "en": "Pentech logo"}
 def ver(rel: str) -> str:
     """CSS·JS 주소 뒤 ?v=내용 해시 8자리. 고치면 주소가 바뀌어 미리보기·브라우저가 옛 파일을 쓰지 않는다 (2026-12-10)."""
     import hashlib
-    return hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]
+    # 줄바꿈(CRLF/LF)을 통일한 뒤 계산: Windows·리눅스 어디서 빌드해도 같은 해시 (2026-12-11)
+    return hashlib.md5((OUT / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 def href(target: str, page: str) -> str:
     """메가메뉴 항목 주소: '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
