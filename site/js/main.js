@@ -333,7 +333,7 @@
       ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 프로젝트 50'],
       ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
-      ['faq.html', '자주 묻는 질문', '질문 비용 기간 보증 용어'], ['faq.html#gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
+      ['faq.html', '자주 묻는 질문', '질문 비용 기간 보증 용어'], ['faq.html?cat=gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
       ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
       ['docs.html', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
     ];

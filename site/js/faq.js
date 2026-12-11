@@ -1,5 +1,6 @@
 /* 자주 묻는 질문 (2026-12-11 새 시안 이식)
-   - faq.html: 문제 위치별 묶음 + 질문 검색 + 방수 용어 풀이. 조건은 주소(?cat=roof, ?q=냄새)에 남긴다.
+   - faq.html: 문제 위치별 묶음 + 질문 검색. 방수 용어 풀이는 왼쪽 탭 하나(?cat=gloss, 2026-12-11 사용자 요청: 아래 고정 칸 대신).
+     조건은 주소(?cat=roof, ?q=냄새)에 남긴다.
    - contact.html: 상담 전에 많이 묻는 질문 5가지 (비용·생활·보증·통행·냄새)
    질문·답은 pentech.kr 자주 묻는 질문 원문(data.js PT_FAQ). 비용·기간·보증 4개는 새 시안에서 옮겼고 ○ 값은 펜테크 확인이 필요하다. */
 (function () {
@@ -14,10 +15,10 @@
   var TOTAL = GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0);
   var L = EN ? {
     all: 'All', search: 'Search questions', ph: 'e.g. odor, winter, slope, warranty', count: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' questions'; },
-    none: 'No question matches. Call us at ', unit: '', isNew: 'New', glossT: 'Waterproofing terms', glossS: 'Term explanations that were mixed into the question list, gathered in one place.'
+    none: 'No question matches. Call us at ', unit: '', isNew: 'New', glossT: 'Waterproofing terms', terms: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' terms'; }
   } : {
     all: '전체', search: '질문 검색', ph: '예: 냄새, 겨울, 경사, 보증', count: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + n + '개 질문'; },
-    none: '찾는 질문이 없습니다. 전화로 물어보세요: ', unit: '개', isNew: '신설', glossT: '방수 용어 풀이', glossS: '질문 목록에 섞여 있던 용어 설명을 따로 모았습니다.'
+    none: '찾는 질문이 없습니다. 전화로 물어보세요: ', unit: '개', isNew: '신설', glossT: '방수 용어 풀이', terms: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + '용어 ' + n + '개'; }
   };
   /* 원문 답에 붙어 있는 회사 주소 꼬리를 떼고, " - " 목록은 줄을 바꾼다 */
   function cleanA(a) { var i = a.indexOf('본사 & 기업부설연구소'); if (i > 0) a = a.slice(0, i); return esc(a.trim()).replace(/ - /g, '\n- '); }
@@ -38,31 +39,49 @@
   var root = $('[data-faqp]');
   if (!root) return;
   var qs = new URLSearchParams(location.search);
-  var st = { cat: qs.get('cat') || '', q: qs.get('q') || '' };
-  if (st.cat && !GROUPS.some(function (g) { return g.key === st.cat; })) st.cat = '';
+  /* 방수 용어 풀이: 원문 '용어' 질문 3개의 " - 용어 : 설명"을 표로 (한국어판만) */
+  var TERMS = [];
+  (EN ? [] : (window.PT_FAQ_GLOSS || [])).forEach(function (i) {
+    (FAQ[i].a.split(/(?:^|\s)- /)).forEach(function (seg) {
+      var m = seg.match(/^(.+?)\s:\s([\s\S]+)$/); if (!m) return;
+      var d = m[2], j = d.indexOf('본사 & 기업부설연구소'); if (j > 0) d = d.slice(0, j);
+      TERMS.push([m[1].trim(), d.trim()]);
+    });
+  });
+  var st = { cat: qs.get('cat') || (location.hash === '#gloss' ? 'gloss' : ''), q: qs.get('q') || '' };
+  if (st.cat && !(st.cat === 'gloss' && TERMS.length) && !GROUPS.some(function (g) { return g.key === st.cat; })) st.cat = '';
   var cats = $('[data-faq-cats]'), input = $('[data-faq-q]'), out = $('[data-faq-out]'), cnt = $('[data-faq-count]');
   cats.innerHTML = '<button type="button" data-cat="">' + L.all + ' <small>' + TOTAL + '</small></button>' + GROUPS.map(function (g) {
     return '<button type="button" data-cat="' + g.key + '">' + esc(g.name) + ' <small>' + g.items.length + '</small></button>';
-  }).join('');
+  }).join('') + (TERMS.length ? '<button type="button" data-cat="gloss">' + L.glossT + ' <small>' + TERMS.length + '</small></button>' : '');
   input.value = st.q;
 
   function writeUrl() {
     var p = new URLSearchParams();
     if (st.cat) p.set('cat', st.cat); if (st.q.trim()) p.set('q', st.q.trim());
-    var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
+  function hit(text, t) { return !t || t.split(/\s+/).every(function (w) { return text.toLowerCase().indexOf(w) > -1; }); }
   function render() {
     var t = st.q.trim().toLowerCase(), n = 0, h = '';
+    $$('button', cats).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === st.cat); });
+    if (st.cat === 'gloss') {
+      var terms = TERMS.filter(function (x) { return hit(x[0] + ' ' + x[1], t); });
+      out.innerHTML = terms.length ? '<section class="fq-grp gloss"><h2>' + L.glossT + ' <small>' + terms.length + L.unit + '</small></h2><dl>' +
+        terms.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></section>'
+        : '<p class="fq-empty">' + L.none + '<a class="link num" href="tel:15997041">1599-7041</a></p>';
+      cnt.textContent = L.terms(terms.length, st.q.trim());
+      writeUrl(); return;
+    }
     GROUPS.forEach(function (g) {
       if (st.cat && st.cat !== g.key) return;
-      var items = g.items.filter(function (f) { return !t || t.split(/\s+/).every(function (w) { return plain(f).toLowerCase().indexOf(w) > -1; }); });
+      var items = g.items.filter(function (f) { return hit(plain(f), t); });
       n += items.length;
       if (items.length) h += '<section class="fq-grp" id="cat-' + g.key + '"><h2>' + esc(g.name) + (g.key === 'cost' ? ' <span class="badge-new">' + L.isNew + '</span>' : '') +
         ' <small>' + items.length + L.unit + '</small></h2>' + items.map(function (f) { return item(f, !!t); }).join('') + '</section>';
     });
     out.innerHTML = h || '<p class="fq-empty">' + L.none + '<a class="link num" href="tel:15997041">1599-7041</a></p>';
     cnt.textContent = L.count(n, st.q.trim());
-    $$('button', cats).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === st.cat); });
     writeUrl();
   }
   cats.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.cat; render(); });
@@ -70,18 +89,4 @@
   $('[data-faq-form]').addEventListener('submit', function (e) { e.preventDefault(); });
   render();
 
-  /* 방수 용어 풀이: 원문 '용어' 질문 3개의 " - 용어 : 설명"을 표로 */
-  var gbox = $('[data-gloss]');
-  var GL = EN ? [] : (window.PT_FAQ_GLOSS || []);
-  if (gbox && GL.length) {
-    var terms = [];
-    GL.forEach(function (i) {
-      (FAQ[i].a.split(/(?:^|\s)- /)).forEach(function (seg) {
-        var m = seg.match(/^(.+?)\s:\s([\s\S]+)$/); if (!m) return;
-        var d = m[2], j = d.indexOf('본사 & 기업부설연구소'); if (j > 0) d = d.slice(0, j);
-        terms.push([m[1].trim(), d.trim()]);
-      });
-    });
-    gbox.innerHTML = '<h2>' + L.glossT + '</h2><p>' + L.glossS + '</p><dl>' + terms.map(function (t) { return '<div><dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd></div>'; }).join('') + '</dl>';
-  } else if (gbox) gbox.hidden = true;
 })();

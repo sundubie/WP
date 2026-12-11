@@ -27,13 +27,13 @@ L = {
                 ("toc", "#vision", "회사비전·ESG", ""),
                 ("page", "partner.html#list", "협력기업", "partners"),
                 ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
-            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 칸 머리말(eyebrow)은 사용자 요청으로 뺌. 종류 = item(공법) · foot(증빙)
+            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 칸 머리말(eyebrow)은 사용자 요청으로 뺌. 종류 = item(공법, 특허·인증도 같은 목록 2026-12-11) · foot(지금 안 씀)
             # · page(페이지) · label(작은 제목) · chip(필터, 건수는 data.js에서 셈) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
             ("technology", "기술공법", [
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
                 ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
                 ("item", "#polyurea", "폴리우레아", "방수재"), ("item", "#aireka", "에어레카", "AI 균열 진단"),
-                ("foot", "#patent", "특허·인증 원본 보기", "")]),
+                ("item", "#patent", "특허·인증", "원본 보기")]),
             ("cases", "시공 사례", [
                 ("page", "", "전체 사례 보기", ""),
                 ("label", "", "부위로 바로 찾기", ""),
@@ -47,7 +47,7 @@ L = {
                 ("chip", "?cat=cost", "비용·기간·보증", "faq:cost"), ("chip", "?cat=roof", "지붕·옥상", "faq:roof"),
                 ("chip", "?cat=wall", "외벽", "faq:wall"), ("chip", "?cat=parking", "지하주차장", "faq:parking"),
                 ("chip", "?cat=road", "도로·바닥", "faq:road"), ("chip", "?cat=mat", "방수재", "faq:mat"),
-                ("foot", "#gloss", "방수 용어 풀이", "")]),
+                ("chip", "?cat=gloss", "방수 용어 풀이", "gloss")]),
             ("docs", "시방서·자료", [
                 ("page", "", "자료 전체 보기", ""),
                 ("toc", "#roofguard-spec", "루프가드 시방서", ""), ("toc", "#penterguard-spec", "펜터가드 시방서", ""),
@@ -86,7 +86,7 @@ L = {
                 ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
                 ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
                 ("item", "#polyurea", "Polyurea", "Coating"), ("item", "#aireka", "AIREKA", "AI crack check"),
-                ("foot", "#patent", "See patent certificates", "")]),
+                ("item", "#patent", "Patents", "Certificates")]),
             ("cases", "Projects", [
                 ("page", "", "All projects", ""),
                 ("label", "", "Find by area", ""),
@@ -182,6 +182,9 @@ def data_counts() -> dict:
         for key, _name, idx in arr("PT_FAQ_GROUPS" + sfx):
             n[f"faq:{key}:{lang}"] = cost if key == "cost" else len(idx)
         n[f"faq:{lang}"] = sum(v for k, v in n.items() if k.startswith("faq:") and k.endswith(":" + lang) and k.count(":") == 2)
+    # 방수 용어 풀이 탭의 용어 수 (faq.js와 같은 방법: 원문 '용어' 질문 답의 " - 용어 : 설명")
+    faq = arr("PT_FAQ")
+    n["gloss:ko"] = sum(1 for i in arr("PT_FAQ_GLOSS") for seg in re.split(r"(?:^|\s)- ", faq[i]["a"]) if re.match(r"^(.+?)\s:\s", seg))
     return n
 
 
