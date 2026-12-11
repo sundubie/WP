@@ -1,5 +1,5 @@
 /* 펜테크 리뉴얼 공통 스크립트
-   띠 배너, 헤더(메가메뉴), 모바일 메뉴, 검색, 글자 크기, 탭, 영상 카드·창, 시즌 팝업, FAQ */
+   띠 배너, 헤더(메가메뉴), 모바일 메뉴, 검색, 글자 크기, 탭, 영상 카드·창, 시즌 팝업 (자주 묻는 질문은 faq.js) */
 (function () {
   'use strict';
   var html = document.documentElement;
@@ -64,23 +64,21 @@
     else PT.scrollToEl(el);
   });
 
-  /* ---- 글자 크기 [가+][가-]: 지금 크기 쪽 버튼은 눌린 상태(더 누를 수 없음) ---- */
-  if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
-  function syncFs() {
-    var lg = html.classList.contains('fs-lg');
-    $$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.fs === 'lg') === lg); });
-  }
+  /* ---- 글자 크기 3단계 [가][가][가] (공3, 2026-12-11): 0 보통 · 1 크게 · 2 아주 크게. 고른 단계는 페이지를 옮겨도 유지 ---- */
+  var fsNow = store('pt-fs'); fsNow = fsNow === 'lg' ? '1' : (/^[012]$/.test(fsNow || '') ? fsNow : '0'); /* 예전 2단계 값(lg)은 '크게'로 */
+  function syncFs() { PT.$$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.fs === html.getAttribute('data-fs')); }); }
+  html.setAttribute('data-fs', fsNow);
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-fs]'); if (!b) return;
-    html.classList.toggle('fs-lg', b.dataset.fs === 'lg'); store('pt-fs', b.dataset.fs); syncFs();
+    store('pt-fs', b.dataset.fs); html.setAttribute('data-fs', b.dataset.fs); syncFs();
   });
 
   /* ---- 띠 배너 ---- */
   var strip = $('[data-strip]');
   if (strip) {
     if (store('pt-strip-hide') === today()) strip.hidden = true;
-    $('[data-strip-close]', strip).addEventListener('click', function () { strip.hidden = true; });
-    $('[data-strip-today]', strip).addEventListener('click', function () { store('pt-strip-hide', today()); strip.hidden = true; });
+    /* 닫으면 오늘은 다른 페이지에서도 다시 나오지 않는다 */
+    $('[data-strip-close]', strip).addEventListener('click', function () { store('pt-strip-hide', today()); strip.hidden = true; });
   }
 
   /* ---- 헤더: 스크롤 시 높이 줄이기 ---- */
@@ -311,26 +309,6 @@
     $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });
   }
 
-  /* ---- FAQ (시공 문의) ---- */
-  var faqBox = $('[data-faq]');
-  var FAQ = EN ? window.PT_FAQ_EN : window.PT_FAQ;
-  if (faqBox && FAQ) {
-    var pins = EN ? [] : ['겨울', '냄새', '통행', '폐기물', '개인주택'];
-    var cats = [T.all].concat(FAQ.map(function (f) { return f.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
-    var catBox = $('[data-faq-cats]'), list = $('[data-faq-list]');
-    var render = function (cat) {
-      var items = FAQ.slice();
-      if (cat === T.all) {
-        items.sort(function (a, b) { var pa = pins.some(function (p) { return a.q.indexOf(p) > -1; }) ? 0 : 1, pb = pins.some(function (p) { return b.q.indexOf(p) > -1; }) ? 0 : 1; return pa - pb; });
-      } else items = items.filter(function (f) { return f.cat === cat; });
-      list.innerHTML = items.map(function (f) { return '<details class="qa"><summary>' + esc(f.q) + ' <small>' + esc(f.cat) + '</small></summary><p>' + esc(f.a) + '</p></details>'; }).join('');
-      $$('button', catBox).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat); });
-    };
-    catBox.innerHTML = cats.map(function (c) { return '<button type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
-    catBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) render(b.dataset.cat); });
-    render(T.all);
-  }
-
   /* ---- 검색 ---- */
   var sBox = $('[data-search]');
   if (sBox) {
@@ -344,6 +322,7 @@
       ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection project 50'],
       ['technology.html#patent', 'Patents & certifications', 'patent certification'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
+      ['faq.html', 'FAQ', 'faq questions cost warranty'], ['docs.html', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
       ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
     ] : [
       ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
@@ -354,8 +333,9 @@
       ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 프로젝트 50'],
       ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
+      ['faq.html', '자주 묻는 질문', '질문 비용 기간 보증 용어'], ['faq.html#gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
       ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
-      ['contact.html#docs', '자료 내려받기 (카탈로그·제안서·시방서)', '자료 다운로드 카탈로그 시방서 제안서']
+      ['docs.html', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
     ];
     var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };
     var close = function () { sBox.hidden = true; document.body.style.overflow = ''; if (sOpenBtn) sOpenBtn.focus(); };
@@ -373,8 +353,9 @@
       var vd = (window.PT_VIDEOS || []).filter(function (v) { return hit(v.title + ' ' + T.topic[v.topic]); }).slice(0, 6)
         .map(function (v) { return ['cases.html?view=video', v.title, T.topic[v.topic] + ' / ' + T.type[v.type], v.id]; });
       if (vd.length) groups.push([T.groups.video, vd]);
-      var fq = ((EN ? window.PT_FAQ_EN : window.PT_FAQ) || []).filter(function (f) { return hit(f.q + ' ' + f.a + ' ' + f.cat); }).slice(0, 5)
-        .map(function (f) { return ['contact.html#faq', f.q, f.cat]; });
+      var fq = ((EN ? window.PT_FAQ_EN : window.PT_FAQ) || []).concat((EN ? window.PT_FAQ_COST_EN : window.PT_FAQ_COST) || [])
+        .filter(function (f) { return hit(f.q + ' ' + f.a.replace(/<[^>]+>/g, '') + ' ' + (f.cat || '')); }).slice(0, 5)
+        .map(function (f) { return ['faq.html?q=' + encodeURIComponent(f.q), f.q, f.cat || '']; });
       if (fq.length) groups.push([T.groups.faq, fq]);
       out.innerHTML = groups.length ? groups.map(function (g) {
         return '<div><h3>' + g[0] + ' (' + g[1].length + ')</h3><ul>' + g[1].map(function (r) {

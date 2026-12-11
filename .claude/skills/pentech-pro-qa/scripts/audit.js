@@ -8,7 +8,7 @@ const path = require('path');
 
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 const OUT = path.resolve(process.argv[3] || 'qa-out');
-const PAGES = ['index', 'technology', 'cases', 'about', 'partner', 'partner-inquiry', 'contact'];
+const PAGES = ['index', 'technology', 'cases', 'about', 'partner', 'partner-inquiry', 'contact', 'faq', 'docs'];
 const ALL = [...PAGES.map(p => p + '.html'), ...PAGES.map(p => 'en/' + p + '.html')];
 const WIDTHS = [1440, 1280, 390, 360];
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
@@ -64,6 +64,8 @@ function inspect() {
   // 장식 애니메이션 (사용자 조작 없이 도는 것)
   if (document.getAnimations) document.getAnimations().forEach(a => {
     const t = a.effect && a.effect.target;
+    // 예외 하나: 메인 사진 위 번호의 맥동 테두리(pt-pulse). 2026-12-11 사용자가 「계속 맥동」을 골라 CLAUDE.md 규칙 5에 예외로 적음
+    if (a.animationName === 'pt-pulse') return;
     if (a.playState === 'running' && (a.effect.getTiming().iterations === Infinity)) push(out.rules, 'infinite-animation', t);
   });
   document.querySelectorAll('video[autoplay], iframe[src*="autoplay=1"]').forEach(el => push(out.rules, 'autoplay-media', el));

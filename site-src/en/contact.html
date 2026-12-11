@@ -1,15 +1,16 @@
 <div class="phead"><div class="wrap">
   <p class="phead__crumb"><a href="index.html">Home</a> &gt; Request a Quote</p>
   <h1>Request a Quote</h1>
-  <p>Tell us about the building and the problem. Five fields are required.</p>
+  <p>Four short steps. Only four fields are required, and you can leave anything you don’t know blank.</p>
 </div></div>
 
 <div class="wrap form-layout">
   <div id="form">
     <form class="consult" data-consult novalidate>
+      <div class="prog" aria-live="polite"><div class="prog__bar" aria-hidden="true"><i data-prog-fill style="width:25%"></i></div><b data-prog-text>Step 1 of 4</b></div>
       <input type="hidden" name="method" value="">
       <section class="fstep is-open" data-step="1">
-        <div class="fstep__head"><span class="fstep__no">1</span><h2>What do you need?</h2><span class="fstep__sum" data-sum></span><button class="fstep__edit" type="button" data-edit hidden>Edit</button></div>
+        <div class="fstep__head"><span class="fstep__no">1</span><h2>What do you need?</h2></div>
         <div class="fstep__body">
           <fieldset class="q" data-required="type"><legend>Inquiry</legend><div class="choice">
             <label><input type="radio" name="type" value="construct" checked>Repair quote</label><label><input type="radio" name="type" value="aireka">AIREKA AI inspection</label><label><input type="radio" name="type" value="project50">AIREKA Project 50</label><label><input type="radio" name="type" value="etc">Other</label>
@@ -24,9 +25,9 @@
         </div>
       </section>
       <section class="fstep" data-step="2">
-        <div class="fstep__head"><span class="fstep__no">2</span><h2>What kind of building?</h2><span class="fstep__sum" data-sum></span><button class="fstep__edit" type="button" data-edit hidden>Edit</button></div>
+        <div class="fstep__head"><span class="fstep__no">2</span><h2>What kind of building?</h2></div>
         <div class="fstep__body">
-          <fieldset class="q" data-required="building"><legend>Building type<span class="req">required</span></legend><div class="choice">
+          <fieldset class="q"><legend>Building type<span class="opt">optional</span></legend><div class="choice">
             <label><input type="radio" name="building" value="apartment">Apartment</label><label><input type="radio" name="building" value="house">House</label><label><input type="radio" name="building" value="church-school">Church or school</label><label><input type="radio" name="building" value="commercial">Shop, factory, warehouse</label><label><input type="radio" name="building" value="public">Public facility</label>
           </div></fieldset>
           <div class="grid2">
@@ -37,7 +38,7 @@
         </div>
       </section>
       <section class="fstep" data-step="3">
-        <div class="fstep__head"><span class="fstep__no">3</span><h2>How can we reach you?</h2><span class="fstep__sum" data-sum></span><button class="fstep__edit" type="button" data-edit hidden>Edit</button></div>
+        <div class="fstep__head"><span class="fstep__no">3</span><h2>How can we reach you?</h2></div>
         <div class="fstep__body">
           <div class="grid2">
             <div class="q"><label for="name">Name<span class="req">required</span></label><input class="field" id="name" name="name" autocomplete="name" placeholder="Jane Doe" data-required="name"></div>
@@ -47,7 +48,7 @@
           </div>
           <div class="q"><label for="msg">Message<span class="opt">optional</span></label><textarea class="field" id="msg" name="msg" placeholder="e.g. Water stains appear on the top-floor ceiling when it rains."></textarea></div>
           <div class="q consent" data-required="agree"><p>We collect your name and email (and optional details) only to reply to this request, and delete them afterwards.</p><label class="check"><input type="checkbox" name="agree" value="yes">I agree to this use of my information (required)</label></div>
-          <div class="fnav"><button class="btn btn--line" type="button" data-prev>Back</button><button class="btn btn--action" type="button" data-next>Review</button></div>
+          <div class="fnav"><button class="btn btn--line" type="button" data-prev>Back</button><button class="btn btn--action" type="button" data-next>Next</button></div>
         </div>
       </section>
       <section class="fstep" data-step="4">
@@ -62,17 +63,18 @@
     </div>
   </div>
   <aside class="aside" aria-label="Contact information">
-    <div class="box box--navy"><h2>Phone (Korea only)</h2><span class="box__tel num">1599-7041</span><p>From outside Korea, please use the form.</p></div>
-    <div class="box"><h2>What happens next</h2><ol class="flow"><li>Send a request</li><li>We contact you</li><li>Site inspection</li><li>Repair proposal</li></ol></div>
+    <div class="box box--navy"><h2>Phone (Korea only)</h2><span class="box__tel num">1599-7041</span><p>From outside Korea, please use the form.<br>Hours <span class="tbd" title="To be confirmed by Pentech">weekdays ○–○</span></p></div>
+    <div class="box"><h2>What happens next</h2><ol class="flow"><li><span>Send a request<small>Form or phone</small></span></li><li><span>We contact you<small>Within <span class="tbd" title="To be confirmed by Pentech">○</span> business days</small></span></li><li><span>Site inspection<small>Visit and drone photos</small></span></li><li><span>Repair proposal<small>Method, quote, schedule</small></span></li></ol></div>
     <div class="box" id="docs"><h2>Documents (Korean)</h2><ul class="docs">
-      <li><a href="https://www.pentech.kr/kor/contact/catalog.html" target="_blank" rel="noopener">Pentech catalog <span class="tag tag--new">New tab</span></a></li>
-      <li><a href="https://www.pentech.kr/kor/contact/proposal.html" target="_blank" rel="noopener">Roof Guard proposal <span class="tag tag--new">New tab</span></a></li>
-      <li><a href="https://www.pentech.kr/kor/contact/download.html" target="_blank" rel="noopener">Specifications <span class="tag tag--new">New tab</span></a></li>
+      <li><a href="docs.html#roofguard-spec"><span>Roof Guard specification<small>PDF file, 786KB</small></span></a></li>
+      <li><a href="docs.html#penterguard-spec"><span>Penter Guard specification<small>No file on pentech.kr yet</small></span></a></li>
+      <li><a href="docs.html#catalog"><span>Pentech catalog<small>No file on pentech.kr yet</small></span></a></li>
+      <li><a href="docs.html#proposal"><span>Roof Guard proposal<small>No file on pentech.kr yet</small></span></a></li>
     </ul></div>
   </aside>
 </div>
 
-<section class="sec sec--gray" id="faq" aria-labelledby="faq-title"><div class="wrap">
-  <div class="sec__head"><div><h2 class="sec__title" id="faq-title">Frequently asked questions</h2></div></div>
-  <div class="faq" data-faq><div class="faq__cats" role="group" aria-label="Categories" data-faq-cats></div><div data-faq-list></div></div>
+<section class="sec sec--gray ffaq" id="faq" aria-labelledby="faq-title"><div class="wrap">
+  <div class="sec__head"><div><h2 class="sec__title" id="faq-title">Five questions people ask first</h2><p class="sec__lead">Cost, time and warranty come first.</p></div><a class="link" href="faq.html">See all questions (<span data-faq-total>11</span>)</a></div>
+  <div data-cfaq></div>
 </div></section>

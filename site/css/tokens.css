@@ -46,8 +46,10 @@
 
   /* 크기 */
   --pt-strip-h: 64px;
-  --pt-header-h: 80px;
-  --pt-header-h-small: 64px;
+  /* 헤더 = 위 줄(글자 크기·전화, 2026-12-11) 40px + 아래 줄(로고·메뉴) 80px, 스크롤하면 아래 줄만 64px로 */
+  --pt-hbar-h: 40px;
+  --pt-header-h: 120px;
+  --pt-header-h-small: 104px;
   --pt-btn-h: 56px;
   --pt-btn-h-sm: 48px;
   --pt-tap: 48px;
@@ -55,7 +57,7 @@
   /* 헤더 열 폭: 1024px(최소)~1280px(최대) 사이에서 화면 폭에 따라 줄어든다.
      메가메뉴 열도 같은 값을 써서 메뉴 글자와 하위 메뉴가 세로로 맞는다. */
   --pt-logo-col: clamp(176px, 31.25vw - 144px, 260px);
-  --pt-gnb-col: clamp(128px, 28.125vw - 160px, 200px);
+  --pt-gnb-col: clamp(120px, 10.9vw + 14px, 154px); /* 메뉴 5개 (2026-12-11) */
   --pt-gnb-fs: clamp(1.0625rem, .6rem + .75vw, 1.1875rem);
 
   /* 움직임: 사용자가 누르거나 올렸을 때만 */
@@ -67,7 +69,7 @@
 }
 
 @media (max-width: 1023px) {
-  :root { --pt-strip-h: 52px; --pt-header-h: 64px; --pt-btn-h: 52px; }
+  :root { --pt-strip-h: 52px; --pt-hbar-h: 0px; --pt-header-h: 64px; --pt-header-h-small: 64px; --pt-btn-h: 52px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
