@@ -20,16 +20,14 @@ L = {
         "brand": "(주)펜테크",
         "skip": "본문 바로가기",
         "nav": [
-            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 종류 = eyebrow(칸 머리말) · item(공법) · foot(증빙)
+            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 칸 머리말(eyebrow)은 사용자 요청으로 뺌. 종류 = item(공법) · foot(증빙)
             # · page(페이지) · label(작은 제목) · chip(필터, 건수는 data.js에서 셈) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
             ("technology", "기술공법", [
-                ("eyebrow", "", "공법 6가지 · 공법마다 설명", ""),
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
                 ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
                 ("item", "#polyurea", "폴리우레아", "방수재"), ("item", "#aireka", "에어레카", "AI 균열 진단"),
                 ("foot", "#patent", "특허·인증 원본 보기", "")]),
             ("cases", "시공 사례", [
-                ("eyebrow", "", "한 페이지에서 골라 보기", ""),
                 ("page", "", "전체 사례 보기", ""),
                 ("label", "", "부위로 바로 찾기", ""),
                 ("chip", "?part=roof", "지붕·옥상", "roof"), ("chip", "?part=wall", "외벽", "wall"),
@@ -37,7 +35,6 @@ L = {
                 ("label", "", "보는 방식", ""),
                 ("view", "?view=video", "영상으로 보기", "")]),
             ("about", "회사 소개", [
-                ("eyebrow", "", "페이지 2개", ""),
                 ("page", "", "회사 소개", ""),
                 ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
                 ("toc", "#vision", "회사비전·ESG", ""),
@@ -67,13 +64,11 @@ L = {
         "skip": "Skip to content",
         "nav": [
             ("technology", "Technology", [
-                ("eyebrow", "", "6 methods, each explained", ""),
                 ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
                 ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
                 ("item", "#polyurea", "Polyurea", "Coating"), ("item", "#aireka", "AIREKA", "AI crack check"),
                 ("foot", "#patent", "See patent certificates", "")]),
             ("cases", "Projects", [
-                ("eyebrow", "", "Filter on one page", ""),
                 ("page", "", "All projects", ""),
                 ("label", "", "Find by area", ""),
                 ("chip", "?part=roof", "Roofs", "roof"), ("chip", "?part=wall", "Walls", "wall"),
@@ -81,7 +76,6 @@ L = {
                 ("label", "", "View as", ""),
                 ("view", "?view=video", "Videos", "")]),
             ("about", "About", [
-                ("eyebrow", "", "2 pages", ""),
                 ("page", "", "About", ""),
                 ("toc", "#ceo", "CEO message", ""), ("toc", "#company", "Company", ""), ("toc", "#history", "History", ""),
                 ("toc", "#vision", "Vision & ESG", ""),
@@ -181,10 +175,7 @@ def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False
                 lis = "".join(f'<li><a href="{href(g, key)}">{n}</a></li>' for _, g, n, _x in run)
                 out += f'<ul class="mega__toc">{lis}</ul>'
             continue
-        if kind == "eyebrow":
-            if not mobile:
-                out += f'<p class="mega__eyebrow">{name}</p>'
-        elif kind == "label":
+        if kind == "label":
             out += f'<p class="mega__label">{name}</p>'
         elif kind == "page":
             sub = f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners" else ""
@@ -253,7 +244,7 @@ def header(lang: str, page: str) -> str:
 </div>'''
     # 모바일 메뉴도 같은 구조 (묶음 제목은 글자만, 페이지로 가는 링크는 속에 있음)
     mnav_groups = "".join(
-        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}<span>{items[0][2]}</span></p>{menu_body(t, key, items, counts, mobile=True)}</div>'
+        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}</p>{menu_body(t, key, items, counts, mobile=True)}</div>'
         for key, label, items in t["nav"])
     words = "".join(f'<button type="button" data-q="{w}">{w}</button>' for w in t["search_words"])
     return f'''<a class="skip" href="#main">{t["skip"]}</a>

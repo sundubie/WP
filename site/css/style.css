@@ -101,7 +101,7 @@ button { cursor: pointer; }
 .mega__col a:hover, .mega__col a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; box-shadow: none; }
 /* 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 공법은 목록, 사례는 필터 칩, 회사 소개는 세로선 목차 + 다른 페이지 */
 .mega__col { --mx: clamp(.75rem, -.5rem + 2vw, 1.25rem); }
-.mega__eyebrow, .mega__label { padding: 0 var(--mx) 6px; font-size: .875rem; font-weight: 400; line-height: 1.4; color: rgba(255,255,255,.68); }
+.mega__label { padding: 0 var(--mx) 6px; font-size: .875rem; font-weight: 400; line-height: 1.4; color: rgba(255,255,255,.68); }
 .mega__label { padding-top: 14px; }
 .mega__col a.mega__page { font-size: 1.125rem; font-weight: 800; }
 .mega__col a.mega__foot { margin: 12px var(--mx) 0; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.18); align-items: center; font-size: .9375rem; font-weight: 400; color: rgba(255,255,255,.85); }
