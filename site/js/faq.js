@@ -1,8 +1,8 @@
 /* 자주 묻는 질문 (2026-12-11 새 시안 이식)
    - faq.html: 문제 위치별 묶음 + 질문 검색. 방수 용어 풀이는 왼쪽 탭 하나(?cat=gloss, 2026-12-11 사용자 요청: 아래 고정 칸 대신).
      조건은 주소(?cat=roof, ?q=냄새)에 남긴다.
-   - contact.html: 상담 전에 많이 묻는 질문 5가지 (비용·생활·보증·통행·냄새)
-   질문·답은 pentech.kr 자주 묻는 질문 원문(data.js PT_FAQ). 비용·기간·보증 4개는 새 시안에서 옮겼고 ○ 값은 펜테크 확인이 필요하다. */
+   - contact.html: 상담 전에 많이 묻는 질문 5가지 (비용·생활·수명·통행·냄새)
+   질문·답은 pentech.kr 자주 묻는 질문 원문(data.js PT_FAQ). 비용·기간 4개는 새 시안에서 옮겼고, 펜테크 확인이 필요한 값(○)은 2026-12-12 사용자 요청으로 지웠다. */
 (function () {
   'use strict';
   if (!window.PT) return;
@@ -14,10 +14,10 @@
   });
   var TOTAL = GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0);
   var L = EN ? {
-    all: 'All', search: 'Search questions', ph: 'e.g. odor, winter, slope, warranty', count: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' questions'; },
+    all: 'All', search: 'Search questions', ph: 'e.g. odor, winter, slope, traffic', count: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' questions'; },
     none: 'No question matches. Call us at ', unit: '', isNew: 'New', glossT: 'Waterproofing terms', terms: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' terms'; }
   } : {
-    all: '전체', search: '질문 검색', ph: '예: 냄새, 겨울, 경사, 보증', count: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + n + '개 질문'; },
+    all: '전체', search: '질문 검색', ph: '예: 냄새, 겨울, 경사, 통행', count: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + n + '개 질문'; },
     none: '찾는 질문이 없습니다. 전화로 물어보세요: ', unit: '개', isNew: '신설', glossT: '방수 용어 풀이', terms: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + '용어 ' + n + '개'; }
   };
   /* 원문 답에 붙어 있는 회사 주소 꼬리를 떼고, " - " 목록은 줄을 바꾼다 */
