@@ -28,7 +28,7 @@ L = {
                 ("page", "partner.html#list", "협력기업", "partners"),
                 ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
             # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 칸 머리말(eyebrow)은 사용자 요청으로 뺌. 종류 = item(공법, 특허·인증도 같은 목록 2026-12-11) · foot(지금 안 씀)
-            # · page(페이지) · label(작은 제목) · chip(필터, 건수는 data.js에서 셈) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
+            # · page(페이지) · label(작은 제목) · chip(필터, 지금 안 씀: 2026-12-12 안 3으로 메가메뉴 바로가기를 뺌) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
             ("technology", "기술공법", [
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
                 ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
@@ -36,18 +36,10 @@ L = {
                 ("item", "#patent", "특허·인증", "원본 보기")]),
             ("cases", "시공 사례", [
                 ("page", "", "전체 사례 보기", ""),
-                ("label", "", "부위로 바로 찾기", ""),
-                ("chip", "?part=roof", "지붕·옥상", "roof"), ("chip", "?part=wall", "외벽", "wall"),
-                ("chip", "?part=floor", "바닥·주차장", "floor"),
-                ("label", "", "보는 방식", ""),
                 ("view", "?view=video", "영상으로 보기", "")]),
             ("faq", "자주 묻는 질문", [
                 ("page", "", "질문 전체 보기", "faq"),
-                ("label", "", "문제 위치로 찾기", ""),
-                ("chip", "?cat=cost", "비용·기간·보증", "faq:cost"), ("chip", "?cat=roof", "지붕·옥상", "faq:roof"),
-                ("chip", "?cat=wall", "외벽", "faq:wall"), ("chip", "?cat=parking", "지하주차장", "faq:parking"),
-                ("chip", "?cat=road", "도로·바닥", "faq:road"), ("chip", "?cat=mat", "방수재", "faq:mat"),
-                ("chip", "?cat=gloss", "방수 용어 풀이", "gloss")]),
+                ("page", "?cat=gloss", "방수 용어 풀이", "gloss")]),
             ("docs", "시방서·자료", [
                 ("page", "", "자료 전체 보기", ""),
                 ("toc", "#roofguard-spec", "루프가드 시방서", ""), ("toc", "#penterguard-spec", "펜터가드 시방서", ""),
@@ -89,17 +81,9 @@ L = {
                 ("item", "#patent", "Patents", "Certificates")]),
             ("cases", "Projects", [
                 ("page", "", "All projects", ""),
-                ("label", "", "Find by area", ""),
-                ("chip", "?part=roof", "Roofs", "roof"), ("chip", "?part=wall", "Walls", "wall"),
-                ("chip", "?part=floor", "Floors & parking", "floor"),
-                ("label", "", "View as", ""),
                 ("view", "?view=video", "Videos", "")]),
             ("faq", "FAQ", [
-                ("page", "", "All questions", "faq"),
-                ("label", "", "Find by area", ""),
-                ("chip", "?cat=cost", "Cost & warranty", "faq:cost"), ("chip", "?cat=roof", "Roofs", "faq:roof"),
-                ("chip", "?cat=wall", "Walls", "faq:wall"), ("chip", "?cat=parking", "Parking", "faq:parking"),
-                ("chip", "?cat=mat", "Coating", "faq:mat")]),
+                ("page", "", "All questions", "faq")]),
             ("docs", "Specs", [
                 ("page", "", "All documents", ""),
                 ("toc", "#roofguard-spec", "Roof Guard spec", ""), ("toc", "#penterguard-spec", "Penter Guard spec", ""),
@@ -217,7 +201,7 @@ def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False
             out += f'<p class="mega__label">{name}</p>'
         elif kind == "page":
             sub = (f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners"
-                   else f'<i class="num">{t["faq_n"].format(n=cnt("faq"))}</i>' if extra == "faq" else "")
+                   else f'<i class="num">{t["faq_n"].format(n=cnt(extra))}</i>' if extra in ("faq", "gloss") else "")
             out += f'<a class="mega__page" href="{href(tgt, key)}">{name}{sub}</a>'
         elif kind == "foot":
             out += f'<a class="mega__foot" href="{href(tgt, key)}">{ICON_CERT}{name}</a>'
