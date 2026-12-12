@@ -1035,3 +1035,27 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
   .dview { display: none; } /* 휴대폰 브라우저는 쪽 안 PDF를 잘 못 보여 줘 버튼으로 연다 */
 }
 .review__none { color: var(--pt-ink-sub); font-weight: 400; }
+
+/* 기술공법·회사 소개: 왼쪽 세로 목록 (2026-12-12 사용자 요청, 자주 묻는 질문 쪽 탭과 같은 모양).
+   마크업: .wrap.sl > [.tabs] + .sl__body > [패널·절]. 1023px 이하는 예전처럼 위쪽 가로 탭 */
+@media (min-width: 1024px) {
+  .sl { display: grid; grid-template-columns: clamp(200px, 12vw + 40px, 240px) minmax(0, 1fr); column-gap: clamp(var(--pt-s5), 3vw, var(--pt-s6)); align-items: start; }
+  .sl .process { grid-template-columns: repeat(auto-fit, minmax(124px, 1fr)); } /* 본문이 좁아져도 공정 6칸이 한 줄에 */
+  .sl > .tabs { position: sticky; top: calc(var(--pt-header-h-small) + 16px); z-index: 1; margin-top: var(--pt-s7); background: none; border: 0; }
+  .sl .tabs__list { flex-direction: column; gap: 4px; overflow: visible; }
+  .sl .tabs__btn { flex-direction: row; justify-content: space-between; align-items: center; gap: var(--pt-s2); min-height: 44px; padding: 0 var(--pt-s3); border: 0; border-left: 3px solid transparent; font-size: 1rem; font-weight: 600; text-align: left; white-space: normal; }
+  .sl .tabs__btn small { margin: 0; font-size: .875rem; font-weight: 500; color: var(--pt-ink-sub); text-align: right; }
+  .sl .tabs__btn[aria-selected="true"], .sl a.tabs__btn[aria-current="true"] { border-left-color: var(--pt-navy-900); border-bottom-color: transparent; background: var(--pt-navy-050); color: var(--pt-navy-900); font-weight: 800; }
+  .sl a.tabs__btn { justify-content: flex-start; }
+  /* 본문 안의 .wrap은 이미 바깥 .wrap 안에 있으므로 폭·여백을 풀어 준다 */
+  .sl__body .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+  .sl__body .end-band__in { padding-left: var(--pt-s6); padding-right: var(--pt-s6); }
+}
+@media (max-width: 1023px) {
+  /* 가로 탭 줄은 화면 끝까지 */
+  .sl > .tabs { margin: 0 calc(-1 * var(--pt-gutter)); }
+  .sl .tabs__list { padding: 0 var(--pt-gutter); }
+  .sl__body .wrap { padding-left: 0; padding-right: 0; }
+  .sl__body .end-band { margin-left: calc(-1 * var(--pt-gutter)); margin-right: calc(-1 * var(--pt-gutter)); }
+  .sl__body .end-band__in { padding-left: var(--pt-gutter); padding-right: var(--pt-gutter); }
+}

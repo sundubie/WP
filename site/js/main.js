@@ -250,14 +250,14 @@
       });
       if (!found) return select(btns[0].getAttribute('aria-controls'));
       /* 탭을 누르면 탭 줄까지 천천히, 주소로 처음 열 때는 바로 */
-      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
-      var head = tabs.previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
+      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 탭+본문 묶음(.sl) 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
+      var head = (tabs.closest('.sl') || tabs).previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
       if (focusPanel) { if (smooth) PT.scrollToY(tabTop); else window.scrollTo({ top: tabTop, behavior: 'instant' }); }
     };
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true, true); });
       b.addEventListener('keydown', function (e) {
-        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+        var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault();
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
