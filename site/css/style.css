@@ -1019,10 +1019,13 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
 
 
 /* 시방서·자료 */
-.dlist { display: grid; gap: var(--pt-s5); padding-top: var(--pt-s6); padding-bottom: var(--pt-section); }
+.dlist { display: grid; gap: var(--pt-s5); }
+.fq-docs > h2 { font-size: 1.375rem; font-weight: 800; color: var(--pt-navy-900); }
+.fq-docs__lead { margin: var(--pt-s2) 0 var(--pt-s5); color: var(--pt-ink-sub); }
+.fq-docs .src { margin-top: var(--pt-s4); }
 .dcard { border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); padding: var(--pt-s5); scroll-margin-top: calc(var(--pt-header-h-small) + 16px); }
 .dcard__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--pt-s2) var(--pt-s4); }
-.dcard__head h2 { font-size: 1.375rem; font-weight: 800; color: var(--pt-navy-900); }
+.dcard__head h3 { font-size: 1.375rem; font-weight: 800; color: var(--pt-navy-900); }
 .dcard__head .tag { font-size: .875rem; }
 .dcard__title { margin-top: var(--pt-s2); font-weight: 700; }
 .dcard__meta { color: var(--pt-ink-sub); font-size: .9375rem; }

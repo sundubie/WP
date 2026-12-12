@@ -8,7 +8,7 @@ const path = require('path');
 
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 const OUT = path.resolve(process.argv[3] || 'qa-out');
-const PAGES = ['index', 'technology', 'cases', 'about', 'partner', 'partner-inquiry', 'contact', 'faq', 'docs'];
+const PAGES = ['index', 'technology', 'cases', 'about', 'partner', 'partner-inquiry', 'contact', 'faq'];
 const ALL = [...PAGES.map(p => p + '.html'), ...PAGES.map(p => 'en/' + p + '.html')];
 const WIDTHS = [1440, 1280, 390, 360];
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });

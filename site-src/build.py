@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "site"
-PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact", "faq", "docs"]
+PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact", "faq"]
 
 L = {
     "ko": {
@@ -20,13 +20,12 @@ L = {
         "brand": "(주)펜테크",
         "skip": "본문 바로가기",
         "nav": [
-            # 대단원 순서 회사 소개 / 기술공법 / 시공 사례 / 자주 묻는 질문 / 시방서·자료 (2026-12-11 사용자 결정)
+            # 대단원 순서 회사 소개 / 기술공법 / 시공 사례 / 자주 묻는 질문 / 협력기업 (2026-12-12 사용자 결정:
+            # 시방서·자료는 자주 묻는 질문 쪽 왼쪽 탭으로 합치고, 협력기업을 회사 소개에서 꺼냄)
             ("about", "회사 소개", [
                 ("page", "", "회사 소개", ""),
                 ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
-                ("toc", "#vision", "회사비전·ESG", ""),
-                ("page", "partner.html", "협력기업", "partners"),
-                ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
+                ("toc", "#vision", "회사비전·ESG", "")]),
             # 메가메뉴 (2026-12-11 안 1 → 2026-12-12 안 3): 칸에는 쪽 구조만. 종류 = page(페이지, 덧말 partners/faq/gloss면 숫자)
             # · item(공법 목록) · toc(같은 쪽 목차) · view(영상 보기) · btn(신청서). 부위·위치 바로가기는 각 쪽 왼쪽 필터·탭에서만
             ("technology", "기술공법", [
@@ -39,11 +38,11 @@ L = {
                 ("view", "?view=video", "영상으로 보기", "")]),
             ("faq", "자주 묻는 질문", [
                 ("page", "", "질문 전체 보기", "faq"),
-                ("page", "?cat=gloss", "방수 용어 풀이", "gloss")]),
-            ("docs", "시방서·자료", [
-                ("page", "", "자료 전체 보기", ""),
-                ("toc", "#roofguard-spec", "루프가드 시방서", ""), ("toc", "#penterguard-spec", "펜터가드 시방서", ""),
-                ("toc", "#catalog", "펜테크 카탈로그", ""), ("toc", "#proposal", "루프가드 홍보 제안서", "")]),
+                ("page", "?cat=gloss", "방수 용어 풀이", "gloss"),
+                ("page", "?cat=docs", "시방서·자료", "")]),
+            ("partner", "협력기업", [
+                ("page", "", "협력기업 찾기", "partners"),
+                ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
         ],
         "cta": "시공 문의", "search": "검색", "yt": "옥상남TV 유튜브 채널 (새 창)", "menu": "메뉴", "close": "닫기",
         "lang_title": "English",
@@ -55,7 +54,7 @@ L = {
         "search_label": "사이트 검색", "search_ph": "예: 옥상 누수, 외벽 균열, 지하주차장",
         "search_hint": "많이 찾는 말", "search_words": ["옥상 누수", "외벽 균열", "지하주차장", "재도장", "에어레카", "특허"],
         "footer_nav": [("about.html", "회사 소개"), ("technology.html", "기술공법"), ("cases.html", "시공 사례"),
-                       ("faq.html", "자주 묻는 질문"), ("docs.html", "시방서·자료"), ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
+                       ("faq.html", "자주 묻는 질문"), ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
         "addr": [("본사·기업부설연구소", "인천광역시 서해구 보도진로73번길 10"), ("제2공장", "인천광역시 서해구 백범로810번길 27-1"),
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
         "fs_group": "글자 크기", "fs_names": ["글자 보통", "글자 크게", "글자 아주 크게"], "fs_glyph": "가",
@@ -71,9 +70,7 @@ L = {
             ("about", "About", [
                 ("page", "", "About", ""),
                 ("toc", "#ceo", "CEO message", ""), ("toc", "#company", "Company", ""), ("toc", "#history", "History", ""),
-                ("toc", "#vision", "Vision & ESG", ""),
-                ("page", "partner.html", "Partners", "partners"),
-                ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
+                ("toc", "#vision", "Vision & ESG", "")]),
             ("technology", "Technology", [
                 ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
                 ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
@@ -83,11 +80,11 @@ L = {
                 ("page", "", "All projects", ""),
                 ("view", "?view=video", "Videos", "")]),
             ("faq", "FAQ", [
-                ("page", "", "All questions", "faq")]),
-            ("docs", "Specs", [
-                ("page", "", "All documents", ""),
-                ("toc", "#roofguard-spec", "Roof Guard spec", ""), ("toc", "#penterguard-spec", "Penter Guard spec", ""),
-                ("toc", "#catalog", "Catalog", ""), ("toc", "#proposal", "Roof Guard proposal", "")]),
+                ("page", "", "All questions", "faq"),
+                ("page", "?cat=docs", "Specs & documents", "")]),
+            ("partner", "Partners", [
+                ("page", "", "Find a partner", "partners"),
+                ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
         ],
         "cta": "Request a Quote", "search": "Search", "yt": "RoofmanTV YouTube channel (new window)", "menu": "Menu", "close": "Close",
         "lang_title": "한국어",
@@ -99,7 +96,7 @@ L = {
         "search_label": "Search this site", "search_ph": "e.g. roof leak, wall cracks, parking garage",
         "search_hint": "Popular", "search_words": ["roof leak", "wall cracks", "parking", "repainting", "AIREKA", "patent"],
         "footer_nav": [("about.html", "About"), ("technology.html", "Technology"), ("cases.html", "Projects"),
-                       ("faq.html", "FAQ"), ("docs.html", "Specs"), ("partner.html", "Partners"), ("contact.html", "Request a Quote")],
+                       ("faq.html", "FAQ"), ("partner.html", "Partners"), ("contact.html", "Request a Quote")],
         "addr": [("Head office & R&D center", "10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Plant 2", "27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Phone (Korea only)", "1599-7041")],
@@ -114,11 +111,11 @@ TITLES = {
     "ko": {"index": "(주)펜테크 | 지붕·외벽·바닥 방수와 AI 균열 진단",
            "technology": "기술공법 | (주)펜테크", "cases": "시공 사례 | (주)펜테크", "about": "회사 소개 | (주)펜테크",
            "partner": "협력기업 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크",
-           "faq": "자주 묻는 질문 | (주)펜테크", "docs": "시방서·자료 | (주)펜테크"},
+           "faq": "자주 묻는 질문 | (주)펜테크"},
     "en": {"index": "Pentech | Waterproofing for roofs, walls and floors, plus AI crack inspection",
            "technology": "Technology | Pentech", "cases": "Projects | Pentech", "about": "About | Pentech",
            "partner": "Partners | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech",
-           "faq": "FAQ | Pentech", "docs": "Specifications & documents | Pentech"},
+           "faq": "FAQ | Pentech"},
 }
 DESC = {
     "ko": "옥상·지붕, 외벽, 지하주차장 바닥의 누수와 균열을 특허 공법으로 고치고, 드론·AI 진단 에어레카로 균열을 데이터로 관리하는 건물 보수 전문 기업 (주)펜테크.",
@@ -219,7 +216,7 @@ def header(lang: str, page: str) -> str:
     t = L[lang]
     other_href = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
     gnb = "".join(
-        f'<a class="gnb__link{" is-current" if key == page or (page.startswith("partner") and key == "about") else ""}" '
+        f'<a class="gnb__link{" is-current" if key == page or (page == "partner-inquiry" and key == "partner") else ""}" '
         f'href="{key}.html" data-col="{i}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
         for i, (key, label, _) in enumerate(t["nav"]))
     counts = data_counts()

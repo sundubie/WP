@@ -8,14 +8,14 @@
 
 ```
 site/                 배포하는 결과물 (정적 HTML)
-  index.html …        국문 9쪽: index, technology, cases, about, partner, partner-inquiry, contact, faq, docs
-  en/                 영문 9쪽 (같은 이름)
+  index.html …        국문 8쪽: index, technology, cases, about, partner, partner-inquiry, contact, faq (시방서·자료는 faq의 탭)
+  en/                 영문 8쪽 (같은 이름)
   css/tokens.css      디자인 토큰 (색·글자·간격·모서리). 값은 여기서만 바꾼다
   css/style.css       컴포넌트 스타일
   js/data.js          영상 45편, 시공 사례 30건, 협력기업 89곳, FAQ (pentech.kr·옥상남TV에서 수집)
   js/main.js          띠 배너, 메가메뉴, 모바일 메뉴, 검색, 글자 크기 3단계, 탭·목차, 영상 창, 시즌 사이드 팝업
   js/cases.js         시공 사례 사이드 필터(공법·건물·영상 유형)
-  js/faq.js           자주 묻는 질문 쪽(탭·검색·용어 풀이) + 시공 문의 쪽 질문 5가지
+  js/faq.js           자주 묻는 질문 쪽(탭·검색·용어 풀이·시방서·자료) + 시공 문의 쪽 질문 5가지
   js/forms.js         시공 문의 4단계 신청서, 협약 문의서 (서버로 보내지 않음)
   js/partner.js       협력기업 지도(Leaflet, 핀 89개) + 목록 표
   files/              루프가드 시방서 PDF

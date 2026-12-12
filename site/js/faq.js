@@ -1,6 +1,8 @@
 /* 자주 묻는 질문 (2026-12-11 새 시안 이식)
    - faq.html: 문제 위치별 묶음 + 질문 검색. 방수 용어 풀이는 왼쪽 탭 하나(?cat=gloss, 2026-12-11 사용자 요청: 아래 고정 칸 대신).
      조건은 주소(?cat=roof, ?q=냄새)에 남긴다.
+     시방서·자료도 왼쪽 탭 하나(?cat=docs, 2026-12-12 사용자 요청: 따로 있던 시방서·자료 쪽을 합침). 내용은 faq.html에 있는 [data-faq-docs]를
+     보였다 숨겼다 하고, 이 탭에서는 질문 검색 칸을 숨긴다. faq.html?cat=docs#roofguard-spec처럼 자료 위치로 바로 열 수 있다(#만 와도 됨).
    - contact.html: 상담 전에 많이 묻는 질문 5가지 (비용·생활·수명·통행·냄새)
    질문·답은 pentech.kr 자주 묻는 질문 원문(data.js PT_FAQ). 비용·기간 4개는 새 시안에서 옮겼고, 펜테크 확인이 필요한 값(○)은 2026-12-12 사용자 요청으로 지웠다. */
 (function () {
@@ -15,10 +17,10 @@
   var TOTAL = GROUPS.reduce(function (s, g) { return s + g.items.length; }, 0);
   var L = EN ? {
     all: 'All', search: 'Search questions', ph: 'e.g. odor, winter, slope, traffic', count: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' questions'; },
-    none: 'No question matches. Call us at ', unit: '', isNew: 'New', glossT: 'Waterproofing terms', terms: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' terms'; }
+    none: 'No question matches. Call us at ', unit: '', isNew: 'New', glossT: 'Waterproofing terms', docsT: 'Specs & documents', terms: function (n, t) { return (t ? '“' + t + '”: ' : '') + n + ' terms'; }
   } : {
     all: '전체', search: '질문 검색', ph: '예: 냄새, 겨울, 경사, 통행', count: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + n + '개 질문'; },
-    none: '찾는 질문이 없습니다. 전화로 물어보세요: ', unit: '개', isNew: '신설', glossT: '방수 용어 풀이', terms: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + '용어 ' + n + '개'; }
+    none: '찾는 질문이 없습니다. 전화로 물어보세요: ', unit: '개', isNew: '신설', glossT: '방수 용어 풀이', docsT: '시방서·자료', terms: function (n, t) { return (t ? '「' + t + '」 검색 결과 ' : '') + '용어 ' + n + '개'; }
   };
   /* 원문 답에 붙어 있는 회사 주소 꼬리를 떼고, " - " 목록은 줄을 바꾼다 */
   function cleanA(a) { var i = a.indexOf('본사 & 기업부설연구소'); if (i > 0) a = a.slice(0, i); return esc(a.trim()).replace(/ - /g, '\n- '); }
@@ -48,23 +50,32 @@
       TERMS.push([m[1].trim(), d.trim()]);
     });
   });
-  var st = { cat: qs.get('cat') || (location.hash === '#gloss' ? 'gloss' : ''), q: qs.get('q') || '' };
-  if (st.cat && !(st.cat === 'gloss' && TERMS.length) && !GROUPS.some(function (g) { return g.key === st.cat; })) st.cat = '';
+  var docs = $('[data-faq-docs]'), docCards = docs ? $$('.dcard', docs) : [];
+  var hashId = location.hash.slice(1), hashDoc = null;
+  docCards.forEach(function (c) { if (c.id === hashId) hashDoc = c; });
+  var st = { cat: hashDoc ? 'docs' : qs.get('cat') || (location.hash === '#gloss' ? 'gloss' : ''), q: qs.get('q') || '' };
+  if (st.cat && !(st.cat === 'gloss' && TERMS.length) && !(st.cat === 'docs' && docs) && !GROUPS.some(function (g) { return g.key === st.cat; })) st.cat = '';
   var cats = $('[data-faq-cats]'), input = $('[data-faq-q]'), out = $('[data-faq-out]'), cnt = $('[data-faq-count]');
+  var form = $('[data-faq-form]'), srcNote = $('[data-faq-src]');
   cats.innerHTML = '<button type="button" data-cat="">' + L.all + ' <small>' + TOTAL + '</small></button>' + GROUPS.map(function (g) {
     return '<button type="button" data-cat="' + g.key + '">' + esc(g.name) + ' <small>' + g.items.length + '</small></button>';
-  }).join('') + (TERMS.length ? '<button type="button" data-cat="gloss">' + L.glossT + ' <small>' + TERMS.length + '</small></button>' : '');
+  }).join('') + (TERMS.length ? '<button type="button" data-cat="gloss">' + L.glossT + ' <small>' + TERMS.length + '</small></button>' : '') +
+    (docs ? '<button type="button" data-cat="docs">' + L.docsT + ' <small>' + docCards.length + '</small></button>' : '');
   input.value = st.q;
 
   function writeUrl() {
     var p = new URLSearchParams();
-    if (st.cat) p.set('cat', st.cat); if (st.q.trim()) p.set('q', st.q.trim());
-    var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+    if (st.cat) p.set('cat', st.cat); if (st.q.trim() && st.cat !== 'docs') p.set('q', st.q.trim());
+    var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + (st.cat === 'docs' && hashDoc ? '#' + hashDoc.id : ''));
   }
   function hit(text, t) { return !t || t.split(/\s+/).every(function (w) { return text.toLowerCase().indexOf(w) > -1; }); }
   function render() {
     var t = st.q.trim().toLowerCase(), n = 0, h = '';
     $$('button', cats).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === st.cat); });
+    var isDocs = st.cat === 'docs';
+    if (docs) docs.hidden = !isDocs;
+    form.hidden = cnt.hidden = out.hidden = isDocs; if (srcNote) srcNote.hidden = isDocs;
+    if (isDocs) { out.innerHTML = ''; writeUrl(); return; }
     if (st.cat === 'gloss') {
       var terms = TERMS.filter(function (x) { return hit(x[0] + ' ' + x[1], t); });
       out.innerHTML = terms.length ? '<section class="fq-grp gloss"><h2>' + L.glossT + ' <small>' + terms.length + L.unit + '</small></h2><dl>' +
@@ -84,9 +95,14 @@
     cnt.textContent = L.count(n, st.q.trim());
     writeUrl();
   }
-  cats.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.cat; render(); });
+  cats.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.cat = b.dataset.cat; hashDoc = null; render(); });
   input.addEventListener('input', function () { st.q = input.value; render(); });
-  $('[data-faq-form]').addEventListener('submit', function (e) { e.preventDefault(); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
   render();
+  /* 자료 위치(#roofguard-spec)로 열었으면, 칸을 보인 뒤 그 자료로 바로 옮긴다 */
+  if (hashDoc) requestAnimationFrame(function () {
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    window.scrollTo({ top: hashDoc.getBoundingClientRect().top + window.pageYOffset - pad, behavior: 'instant' });
+  });
 
 })();

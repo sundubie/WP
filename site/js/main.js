@@ -307,7 +307,7 @@
       ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection project 50'],
       ['technology.html#patent', 'Patents & certifications', 'patent certification'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
-      ['faq.html', 'FAQ', 'faq questions cost time'], ['docs.html', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
+      ['faq.html', 'FAQ', 'faq questions cost time'], ['faq.html?cat=docs', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
       ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
     ] : [
       ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
@@ -320,7 +320,7 @@
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
       ['faq.html', '자주 묻는 질문', '질문 비용 기간 수명 용어'], ['faq.html?cat=gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
       ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
-      ['docs.html', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
+      ['faq.html?cat=docs', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
     ];
     var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };
     var close = function () { sBox.hidden = true; document.body.style.overflow = ''; if (sOpenBtn) sOpenBtn.focus(); };
