@@ -94,7 +94,7 @@
     cols.forEach(function (c) { c.classList.toggle('is-active', c.dataset.col === String(i)); });
   }
   function openMega(i) { clearTimeout(closeTimer); header.classList.add('is-open'); setActive(i); }
-  function closeMega() { header.classList.remove('is-open'); setActive(-1); showSide('default'); }
+  function closeMega() { header.classList.remove('is-open'); setActive(-1); }
   function laterClose() { clearTimeout(closeTimer); closeTimer = setTimeout(closeMega, 300); }
   gnbLinks.forEach(function (a) {
     a.addEventListener('mouseenter', function () { openMega(a.dataset.col); });
@@ -119,21 +119,6 @@
         if (e.key === 'ArrowDown') { e.preventDefault(); var first = $('.mega__col[data-col="' + a.dataset.col + '"] a'); if (first) first.focus(); }
       });
     });
-  }
-  /* 영상으로 보기에 올리면 오른쪽 칸을 썸네일로 바꾼다 */
-  function showSide(which) { $$('[data-side]').forEach(function (s) { s.hidden = s.dataset.side !== which; }); }
-  var pv = $('[data-preview="videos"]'), pvList = $('[data-mega-videos]'), pvFilled = false;
-  function fillPreview() {
-    if (pvFilled || !pvList || !window.PT_VIDEOS) return; pvFilled = true;
-    ['uxeToRFAPY8', '9_C5nbqkTNU', '36cPU5Ue2kc'].map(videoById).filter(Boolean).forEach(function (v) {
-      var li = document.createElement('li');
-      li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + v.id + '" data-video="' + v.id + '"><img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" alt="" width="112" height="63" loading="lazy"><span>' + esc(v.title) + '</span></a>';
-      pvList.appendChild(li);
-    });
-  }
-  if (pv) {
-    ['mouseenter', 'focus'].forEach(function (ev) { pv.addEventListener(ev, function () { fillPreview(); showSide('videos'); }); });
-    $$('.mega__col a').forEach(function (a) { if (a !== pv) a.addEventListener('mouseenter', function () { showSide('default'); }); });
   }
 
   /* ---- 모바일 메뉴 ---- */

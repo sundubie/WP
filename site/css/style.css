@@ -137,12 +137,8 @@ button { cursor: pointer; }
 .mega__side h3 { font-size: .9375rem; margin-bottom: var(--pt-s3); color: #fff; }
 .mega__call { font-size: clamp(1.25rem, .2rem + 1.5vw, 1.75rem); white-space: nowrap; font-weight: 800; color: #fff; text-decoration: none; display: block; margin: var(--pt-s2) 0 var(--pt-s4); }
 .mega__side p { color: rgba(255,255,255,.78); font-size: .9375rem; line-height: 1.55; margin-bottom: var(--pt-s4); }
-.mega__videos li { margin-bottom: var(--pt-s3); }
-.mega__videos a { display: flex; gap: var(--pt-s3); align-items: center; color: #fff; text-decoration: none; font-size: .9375rem; font-weight: 600; line-height: 1.35; }
-.mega__videos img { width: 112px; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--pt-radius-2); flex: none; }
 .mega .tag--new { color: #fff; }
 [tabindex="-1"]:focus { box-shadow: none; }
-.mega__channel { color: #fff; font-weight: 600; font-size: .9375rem; display: inline-flex; gap: 8px; align-items: center; }
 
 /* 모바일 메뉴 */
 .mnav { position: fixed; inset: 0; z-index: 150; background: #fff; overflow-y: auto; padding-bottom: 6rem; }

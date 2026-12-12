@@ -49,7 +49,7 @@ L = {
         "lang_title": "English",
         "mega_blank": "전체 메뉴", "partners_n": "전국 {n}곳", "faq_n": "{n}개",
         "side_title": "상담 전화", "side_text": "현장에 맞는 정확한 상담으로 최적의 시공 해법을 제안합니다.",
-        "pv_title": "옥상남TV 추천 영상", "pv_channel": "옥상남TV 채널 가기", "new": "새창",
+        "new": "새창",
         "strip_text": "<strong>에어레카 프로젝트 50</strong> 2027년 외벽 재도장·균열 보수를 계획 중인 단지 중 50곳을 선정해 AI 1차 진단을 무료로 해 드립니다. 신청은 2월 말까지입니다.",
         "strip_apply": "무료 진단 신청", "strip_close": "배너 닫기",
         "search_label": "사이트 검색", "search_ph": "예: 옥상 누수, 외벽 균열, 지하주차장",
@@ -93,7 +93,7 @@ L = {
         "lang_title": "한국어",
         "mega_blank": "All menus", "partners_n": "{n} nationwide", "faq_n": "{n}",
         "side_title": "Talk to us", "side_text": "Tell us about the building and the problem. We reply with an inspection plan and a repair proposal.",
-        "pv_title": "RoofmanTV picks", "pv_channel": "Open RoofmanTV channel", "new": "New tab",
+        "new": "New tab",
         "strip_text": "<strong>AIREKA Project 50</strong> We will pick 50 complexes planning wall repainting or crack repair in 2027 and give them a free first AI inspection. Apply by the end of February.",
         "strip_apply": "Apply for free inspection", "strip_close": "Close banner",
         "search_label": "Search this site", "search_ph": "e.g. roof leak, wall cracks, parking garage",
@@ -206,7 +206,7 @@ def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False
         elif kind == "foot":
             out += f'<a class="mega__foot" href="{href(tgt, key)}">{ICON_CERT}{name}</a>'
         elif kind == "view":
-            out += f'<a class="mega__view" href="{href(tgt, key)}" data-preview="videos">{ICON_PLAY}{name}</a>'
+            out += f'<a class="mega__view" href="{href(tgt, key)}">{ICON_PLAY}{name}</a>'
         elif kind == "btn":
             out += f'<a class="mega__btn" href="{href(tgt, key)}">{name}</a>'
         i += 1
@@ -240,17 +240,10 @@ def header(lang: str, page: str) -> str:
         f'<div class="mega__col" data-col="{i}" role="group" aria-label="{label}">{menu_body(t, key, items, counts)}</div>'
         for i, (key, label, items) in enumerate(t["nav"]))
     side = f'''<div class="mega__side">
-      <div data-side="default">
-        <h3>{t["side_title"]}</h3>
-        <a class="mega__call num" href="tel:15997041">1599-7041</a>
-        <p>{t["side_text"]}</p>
-        <a class="btn btn--action btn--sm" href="contact.html#form">{t["cta"]}</a>
-      </div>
-      <div data-side="videos" hidden>
-        <h3>{t["pv_title"]}</h3>
-        <ul class="mega__videos" data-mega-videos></ul>
-        <a class="mega__channel" href="{YT_CHANNEL}" target="_blank" rel="noopener">{t["pv_channel"]} <span class="tag tag--new">{t["new"]}</span></a>
-      </div>
+      <h3>{t["side_title"]}</h3>
+      <a class="mega__call num" href="tel:15997041">1599-7041</a>
+      <p>{t["side_text"]}</p>
+      <a class="btn btn--action btn--sm" href="contact.html#form">{t["cta"]}</a>
     </div>'''
     # 띠 배너 (공1, 2026-12-11): 대상·선정·혜택·마감을 한 줄에, 버튼은 하나. 모든 페이지 같은 문구
     strip = f'''<div class="strip" data-strip>
