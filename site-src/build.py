@@ -25,10 +25,10 @@ L = {
                 ("page", "", "회사 소개", ""),
                 ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
                 ("toc", "#vision", "회사비전·ESG", ""),
-                ("page", "partner.html#list", "협력기업", "partners"),
+                ("page", "partner.html", "협력기업", "partners"),
                 ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
-            # 메가메뉴 안 1 (2026-12-11 사용자 결정): 칸마다 구조에 맞는 모양. 칸 머리말(eyebrow)은 사용자 요청으로 뺌. 종류 = item(공법, 특허·인증도 같은 목록 2026-12-11) · foot(지금 안 씀)
-            # · page(페이지) · label(작은 제목) · chip(필터, 지금 안 씀: 2026-12-12 안 3으로 메가메뉴 바로가기를 뺌) · view(보는 방식) · toc(같은 쪽 목차) · btn(신청서)
+            # 메가메뉴 (2026-12-11 안 1 → 2026-12-12 안 3): 칸에는 쪽 구조만. 종류 = page(페이지, 덧말 partners/faq/gloss면 숫자)
+            # · item(공법 목록) · toc(같은 쪽 목차) · view(영상 보기) · btn(신청서). 부위·위치 바로가기는 각 쪽 왼쪽 필터·탭에서만
             ("technology", "기술공법", [
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
                 ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
@@ -72,7 +72,7 @@ L = {
                 ("page", "", "About", ""),
                 ("toc", "#ceo", "CEO message", ""), ("toc", "#company", "Company", ""), ("toc", "#history", "History", ""),
                 ("toc", "#vision", "Vision & ESG", ""),
-                ("page", "partner.html#list", "Partners", "partners"),
+                ("page", "partner.html", "Partners", "partners"),
                 ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
             ("technology", "Technology", [
                 ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
@@ -150,15 +150,11 @@ def ver(rel: str) -> str:
     return hashlib.md5((OUT / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 def data_counts() -> dict:
-    """메뉴 칩 건수: data.js의 사진 사례(part) + 영상(topic)을 부위별로, 협력기업 수 (2026-12-11)."""
+    """메뉴에 붙는 숫자: 협력기업 수, 질문 수, 용어 수 (data.js에서 셈)."""
     import json
     js = (OUT / "js" / "data.js").read_text(encoding="utf-8")
     arr = lambda name: json.loads(re.search(r"window\." + name + r" = (\[.*?\]);\s*$", js, re.M).group(1))
     n: dict = {}
-    for c in arr("PT_CASES"):
-        n[c["part"]] = n.get(c["part"], 0) + 1
-    for v in arr("PT_VIDEOS"):
-        n[v["topic"]] = n.get(v["topic"], 0) + 1
     n["partners"] = len(arr("PT_PARTNERS"))
     # 자주 묻는 질문: 문제 위치별 묶음 건수 (비용·기간·보증은 PT_FAQ_COST 전체)
     for lang, sfx in (("ko", ""), ("en", "_EN")):
@@ -172,39 +168,30 @@ def data_counts() -> dict:
     return n
 
 
-ICON_CERT = ('<svg class="mega__ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="9" rx="1"/>'
-             '<path d="M4 5h8M4 8h5"/><circle cx="11" cy="11.5" r="2.2"/></svg>')
 ICON_PLAY = '<svg class="mega__ico mega__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'
 
 
 def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False) -> str:
-    """메가메뉴 한 칸·모바일 메뉴 한 묶음의 속. 같은 종류가 이어지면 한 덩어리(목록·칩 줄·목차)로 묶는다."""
+    """메가메뉴 한 칸·모바일 메뉴 한 묶음의 속. 같은 종류가 이어지면 한 덩어리(목록·목차)로 묶는다."""
     cnt = lambda x: counts.get(f"{x}:{t['lang']}", counts.get(x, ""))
     out, i = "", 0
     while i < len(items):
         kind, tgt, name, extra = items[i]
-        if kind in ("item", "chip", "toc"):
+        if kind in ("item", "toc"):
             run = []
             while i < len(items) and items[i][0] == kind:
                 run.append(items[i]); i += 1
             if kind == "item":
                 lis = "".join(f'<li><a href="{href(g, key)}">{n}<i>{x}</i></a></li>' for _, g, n, x in run)
                 out += f'<ul class="mega__list">{lis}</ul>'
-            elif kind == "chip":
-                lis = "".join(f'<li><a class="mega__chip" href="{href(g, key)}">{n}<span class="num">{cnt(x)}</span></a></li>' for _, g, n, x in run)
-                out += f'<ul class="mega__chips">{lis}</ul>'
             else:
                 lis = "".join(f'<li><a href="{href(g, key)}">{n}</a></li>' for _, g, n, _x in run)
                 out += f'<ul class="mega__toc">{lis}</ul>'
             continue
-        if kind == "label":
-            out += f'<p class="mega__label">{name}</p>'
-        elif kind == "page":
+        if kind == "page":
             sub = (f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners"
                    else f'<i class="num">{t["faq_n"].format(n=cnt(extra))}</i>' if extra in ("faq", "gloss") else "")
             out += f'<a class="mega__page" href="{href(tgt, key)}">{name}{sub}</a>'
-        elif kind == "foot":
-            out += f'<a class="mega__foot" href="{href(tgt, key)}">{ICON_CERT}{name}</a>'
         elif kind == "view":
             out += f'<a class="mega__view" href="{href(tgt, key)}">{ICON_PLAY}{name}</a>'
         elif kind == "btn":
