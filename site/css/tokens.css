@@ -20,8 +20,8 @@
   --pt-success:  #157F3B;
   --pt-error:    #C62828;
 
-  /* 글자: Pretendard 한 가족, 본문 18px. 가변 글꼴의 「필요한 글자만 받는 판」을 씀 (2026-12-10 로딩 개선) */
-  --pt-font: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 글자: IBM Plex Sans KR 한 가족, 본문 18px (2026-12-14 버전 2 디자인. 이전 Pretendard) */
+  --pt-font: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --pt-fs-display: clamp(2.125rem, 1.2rem + 3.2vw, 3.25rem);
   --pt-fs-h1: clamp(1.875rem, 1.3rem + 1.8vw, 2.5rem);
   --pt-fs-h2: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
@@ -45,19 +45,19 @@
   --pt-radius-4: 4px;
 
   /* 크기 */
-  --pt-strip-h: 64px;
-  /* 헤더 = 위 줄(글자 크기·전화, 2026-12-11) 40px + 아래 줄(로고·메뉴) 80px, 스크롤하면 아래 줄만 64px로 */
-  --pt-hbar-h: 40px;
-  --pt-header-h: 120px;
-  --pt-header-h-small: 104px;
+  --pt-strip-h: 40px;
+  /* 헤더 (2026-12-14 버전 2): 위 줄을 없애고 한 줄 80px. 검색·전화는 메뉴 줄 오른쪽에. 스크롤하면 72px */
+  --pt-hbar-h: 0px;
+  --pt-header-h: 80px;
+  --pt-header-h-small: 72px;
   --pt-btn-h: 56px;
   --pt-btn-h-sm: 48px;
   --pt-tap: 48px;
 
   /* 헤더 열 폭: 1024px(최소)~1280px(최대) 사이에서 화면 폭에 따라 줄어든다.
      메가메뉴 열도 같은 값을 써서 메뉴 글자와 하위 메뉴가 세로로 맞는다. */
-  --pt-logo-col: clamp(176px, 31.25vw - 144px, 260px);
-  --pt-gnb-col: clamp(120px, 10.9vw + 14px, 154px); /* 메뉴 5개 (2026-12-11) */
+  --pt-logo-col: clamp(150px, 13.9vw, 200px);
+  --pt-gnb-col: clamp(104px, 3.6vw + 80px, 132px); /* 메뉴 5개 (2026-12-11), 오른쪽에 검색·전화·시공 문의가 들어가게 (2026-12-14) */
   --pt-gnb-fs: clamp(1.0625rem, .6rem + .75vw, 1.1875rem);
 
   /* 움직임: 사용자가 누르거나 올렸을 때만 */
@@ -69,7 +69,7 @@
 }
 
 @media (max-width: 1023px) {
-  :root { --pt-strip-h: 52px; --pt-hbar-h: 0px; --pt-header-h: 64px; --pt-header-h-small: 64px; --pt-btn-h: 52px; }
+  :root { --pt-strip-h: 56px; --pt-hbar-h: 0px; --pt-header-h: 64px; --pt-header-h-small: 64px; --pt-btn-h: 52px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
