@@ -76,7 +76,7 @@
           (meth ? '<dt>' + M.labels.method + '</dt><dd>' + esc(meth) + '</dd>' : '');
       }
       var cur = steps[n - 1]; var h = $('h2', cur);
-      if (h && !quiet) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); PT.scrollToEl(form); }
+      if (h && !quiet) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); PT.scrollToY(PT.landY(form)); }
     };
     form.addEventListener('click', function (e) {
       var s = e.target.closest('[data-step]'); if (!s) return; var n = +s.dataset.step;

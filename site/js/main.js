@@ -52,6 +52,34 @@
     var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
     PT.scrollToY(el.getBoundingClientRect().top + window.pageYOffset - pad);
   };
+  /* ---- 다른 쪽 버튼으로 #form(시공 문의)·공법 탭에 들어올 때 도착 자리 (2026-12-14 사용자 요청)
+     브라우저가 쪽을 다 읽은 뒤 # 자리로 한 번 더 내리거나, 앞 쪽에서 굴리던 관성 스크롤이 이어져 너무 내려간 채 열리던 것을 고친다.
+     머리 바로 아래 24px에 시작 줄(신청서 단계 막대, 공법 목록)이 오게 맞추고, 다 읽힐 때까지 다시 맞춘다. 사용자가 손대면 멈춘다. ---- */
+  PT.landY = function (el) {
+    var hh = parseFloat(getComputedStyle(html).getPropertyValue('--pt-header-h-small')) || 72;
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - hh - 24));
+  };
+  (function () {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    if (el.getAttribute('role') === 'tabpanel') el = el.closest('.sl') || el;
+    else if (id !== 'form') return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var t0 = Date.now(), done = false;
+    var land = function () { if (!done) window.scrollTo({ top: PT.landY(el), behavior: 'instant' }); };
+    var quit = function () {
+      done = true; window.removeEventListener('wheel', wheel);
+      ['touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.removeEventListener(ev, quit); });
+    };
+    /* 열리고 0.5초 안의 휠은 앞 쪽에서 이어진 관성으로 본다 */
+    var wheel = function (e) { if (Date.now() - t0 < 500) { e.preventDefault(); land(); } else quit(); };
+    window.addEventListener('wheel', wheel, { passive: false });
+    ['touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, quit, { passive: true }); });
+    land();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+    window.addEventListener('load', function () { setTimeout(land, 0); setTimeout(land, 250); });
+  })();
+
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip')) return;
@@ -278,7 +306,8 @@
       if (!found) return select(btns[0].getAttribute('aria-controls'));
       /* 탭을 누르면 탭 줄까지 천천히, 주소로 처음 열 때는 바로 */
       /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 탭+본문 묶음(.sl) 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
-      var head = (tabs.closest('.sl') || tabs).previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
+      var box = tabs.closest('.sl'), head = (box || tabs).previousElementSibling;
+      var tabTop = box ? PT.landY(box) : (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
       if (focusPanel) { if (smooth) PT.scrollToY(tabTop); else window.scrollTo({ top: tabTop, behavior: 'instant' }); }
     };
     btns.forEach(function (b, i) {

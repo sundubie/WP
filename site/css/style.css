@@ -1122,19 +1122,23 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
   .vc, .vq { min-height: var(--vh-fit); display: flex; align-items: center; }
 }
 
-/* 3 시공 전후: 한 장을 선으로 갈라 비교 */
+/* 3 시공 전후: 같은 단지 지붕 가장자리 두 장을 나란히 (2026-12-14 사용자 요청. 두 장면은 구도가 달라 한 장을 선으로 가르지 않는다) */
 .vc { background: var(--pt-concrete); padding: var(--pt-section) 0; }
-.vc__in { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: center; width: 100%; }
-.vc h2 { font-size: clamp(2rem, 1rem + 2.8vw, 3.5rem); line-height: 1.18; font-weight: 700; letter-spacing: -.035em; color: var(--pt-ink); word-break: keep-all; }
+.vc__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 1rem + 2vw, 3rem); width: 100%; }
+.vc__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pt-s5) clamp(2rem, 1rem + 3vw, 4rem); align-items: end; }
+.vc h2 { font-size: clamp(2rem, 1rem + 2.4vw, 3.25rem); line-height: 1.18; font-weight: 700; letter-spacing: -.035em; color: var(--pt-ink); word-break: keep-all; }
 .vc h2 span { display: block; }
 .vc__sub { color: #9A9FAB; }
-.vc__text > p { margin-top: var(--pt-s5); color: var(--pt-ink-sub); line-height: 1.6; word-break: keep-all; }
-.vc__btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-s3) var(--pt-s5); margin-top: var(--pt-s6); }
+.vc__side p { color: var(--pt-ink-sub); line-height: 1.6; word-break: keep-all; }
+.vc__btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-s3) var(--pt-s5); margin-top: var(--pt-s5); }
 .vc__btns .link { color: var(--pt-ink); text-underline-offset: 6px; }
-/* 시공 전후 비교선은 쓰지 않는다(2026-12-12 과제 조건: 전·후 장면 구도가 달라 「시공 후」 한 장만) */
-.vc__img { display: block; width: 100%; height: auto; aspect-ratio: 700 / 440; object-fit: cover; border-radius: var(--pt-radius-2); }
-.vc__fig figcaption .tag { margin-right: 6px; }
+.vc__pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pt-s4); }
+.vc__img { display: block; width: 100%; height: auto; aspect-ratio: 700 / 320; object-fit: cover; border-radius: var(--pt-radius-2); }
 .vc__fig figcaption { margin-top: var(--pt-s3); font-size: .9375rem; color: var(--pt-ink-sub); }
+.vc__fig figcaption .tag { margin-right: 6px; }
+.tag--before { background: #E4E6EB; color: var(--pt-ink); }
+@media (max-width: 1023px) { .vc__text { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .vc__pair { grid-template-columns: minmax(0, 1fr); } }
 
 /* 4 남색 문의 띠: 증상 세그먼트 버튼 */
 .vq { background: var(--pt-navy-900); color: #fff; padding: var(--pt-section) 0; }

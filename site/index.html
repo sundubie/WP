@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css?v=8ced3dc3">
-<link rel="stylesheet" href="css/style.css?v=8011f7b8">
-<script src="js/data.js?v=aad46afa" defer></script><script src="js/main.js?v=4f25c866" defer></script>
+<link rel="stylesheet" href="css/style.css?v=2b181134">
+<script src="js/data.js?v=aad46afa" defer></script><script src="js/main.js?v=bf42ebdb" defer></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -80,7 +80,7 @@
      구역 다섯 개, 넓은 화면(16:9·16:10)에서 한 구역이 한 화면에 꼭 맞는다.
      1 첫 화면: 제목 「경험에 데이터를 더하다」 + 한 문장 + 버튼 2개 + AI 링크, 아래 넓은 사진
      2 지붕·외벽·바닥: 화면에 고정된 채 옆으로 넘어간다(넓은 화면). 지나가는 장면의 단어만 남색, 시공 문의 버튼 글자도 따라 바뀜. 휴대폰은 세로로, 위에 붙는 세 단어 띠
-     3 시공 전후: 한 장을 선으로 갈라 비교(선을 끌거나 ←·→)
+     3 시공 전후: 같은 단지 지붕 가장자리 전·후 두 장을 나란히(구도가 달라 선으로 가르지 않음)
      4 남색 문의 띠: 증상 세그먼트 버튼 3개 → 신청서에 부위가 미리 골라짐
      5 협력사 모집 띠 -->
 <section class="vh" aria-labelledby="hero-title">
@@ -131,7 +131,7 @@
         <div class="vs__text">
           <h3 id="s-wall-t">외벽</h3><p class="vs__slogan">민원은 줄이고, 책임은 분명하게</p>
           <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>외벽</b><small>외벽 균열, 재도장, ALC·적벽돌 누수</small></span><em>월터가드</em></a></li><li><a href="technology.html#aireka"><span><b>균열 진단</b><small>드론으로 찍고 AI가 균열 위치·길이를 찾습니다</small></span><em>에어레카</em></a></li></ul>
-          <p class="vs__note">상자는 움직임을 보여 주는 화면 예시이며 실제 진단 결과가 아닙니다.</p>
+          <p class="vs__note">사진 위 네모는 이해를 돕는 예시이며, 실제 진단 결과가 아닙니다.</p>
         </div>
       </section>
       <section class="vs" id="s-floor" data-vt-scene="2" data-cta="바닥·도로 시공 문의" data-href="contact.html?part=floor#form" aria-labelledby="s-floor-t">
@@ -153,14 +153,19 @@
 <section class="vc" aria-labelledby="case-title">
   <div class="wrap vc__in">
     <div class="vc__text">
-      <h2 id="case-title"><span>부산</span> <span>LG메트로시티,</span> <span class="vc__sub">루프가드 시공 후</span></h2>
-      <p>낡은 방수층 위를 루프가드로 다시 덮은 지붕 가장자리. 옥상남TV 「Before VS After」 영상 2:09 장면입니다.</p>
-      <div class="vc__btns">
-        <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">이 공법으로 문의</a>
-        <a class="link" href="cases.html">전국 시공 사례 모두 보기</a>
+      <h2 id="case-title"><span>부산 LG메트로시티,</span> <span class="vc__sub">루프가드 시공 전후</span></h2>
+      <div class="vc__side">
+        <p>슁글이 날아가 바닥이 드러난 지붕 가장자리를 루프가드로 다시 덮었습니다. 사진은 옥상남TV 「Before VS After」 영상의 2:00, 2:09 장면입니다.</p>
+        <div class="vc__btns">
+          <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">이 공법으로 문의</a>
+          <a class="link" href="cases.html">전국 시공 사례 보기</a>
+        </div>
       </div>
     </div>
-    <figure class="vc__fig"><img class="vc__img" src="img/main/roof_after.webp" alt="시공 후: 루프가드로 덮은 파란 지붕 가장자리" width="700" height="320" loading="lazy"><figcaption><span class="tag">시공 후</span> 부산 용호동 LG메트로시티 아파트</figcaption></figure>
+    <div class="vc__pair">
+      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_before.webp" alt="시공 전: 슁글이 날아가 콘크리트 바닥이 드러난 지붕 가장자리" width="700" height="320" loading="lazy"><figcaption><span class="tag tag--before">시공 전</span> 슁글이 날아간 가장자리</figcaption></figure>
+      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_after.webp" alt="시공 후: 루프가드로 덮은 파란 지붕 가장자리" width="700" height="320" loading="lazy"><figcaption><span class="tag">시공 후</span> 루프가드로 다시 덮은 가장자리</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -168,12 +173,12 @@
   <div class="wrap vq__in">
     <div class="vq__text">
       <h2 id="cta-title">우리 건물 상황을<br>알려 주세요</h2>
-      <p>어디가 문제인지 고르면 신청서에 미리 표시됩니다</p>
+      <p>문제가 있는 곳을 고르시면 신청서에 미리 표시해 둡니다</p>
     </div>
     <div class="vq__act">
       <div class="seg" role="group" aria-label="증상 고르기"><a href="contact.html?part=roof#form">지붕이 새요</a><a href="contact.html?part=wall#form">외벽이 갈라져요</a><a href="contact.html?part=floor#form">바닥이 미끄러워요</a></div>
       <div class="vq__row"><a class="btn btn--action" href="contact.html#form">시공 문의</a><a class="vq__tel num" href="tel:15997041"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>1599-7041</a></div>
-      <p class="vq__more"><a href="contact.html?type=customer#form">펜테크가 시공한 단지라면 기존 고객 문의</a></p>
+      <p class="vq__more"><a href="contact.html?type=customer#form">펜테크가 시공한 단지인가요? 기존 고객 문의</a></p>
     </div>
   </div>
 </section>

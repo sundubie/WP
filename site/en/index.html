@@ -23,8 +23,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../css/tokens.css?v=8ced3dc3">
-<link rel="stylesheet" href="../css/style.css?v=8011f7b8">
-<script src="../js/data.js?v=aad46afa" defer></script><script src="../js/main.js?v=4f25c866" defer></script>
+<link rel="stylesheet" href="../css/style.css?v=2b181134">
+<script src="../js/data.js?v=aad46afa" defer></script><script src="../js/main.js?v=bf42ebdb" defer></script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
      구역 다섯 개, 넓은 화면(16:9·16:10)에서 한 구역이 한 화면에 꼭 맞는다.
      1 첫 화면: 제목 「경험에 데이터를 더하다」 + 한 문장 + 버튼 2개 + AI 링크, 아래 넓은 사진
      2 지붕·외벽·바닥: 화면에 고정된 채 옆으로 넘어간다(넓은 화면). 지나가는 장면의 단어만 남색, 시공 문의 버튼 글자도 따라 바뀜. 휴대폰은 세로로, 위에 붙는 세 단어 띠
-     3 시공 전후: 한 장을 선으로 갈라 비교(선을 끌거나 ←·→)
+     3 시공 전후: 같은 단지 지붕 가장자리 전·후 두 장을 나란히(구도가 달라 선으로 가르지 않음)
      4 남색 문의 띠: 증상 세그먼트 버튼 3개 → 신청서에 부위가 미리 골라짐
      5 협력사 모집 띠 -->
 <section class="vh" aria-labelledby="hero-title">
@@ -131,7 +131,7 @@
         <div class="vs__text">
           <h3 id="s-wall-t">Walls</h3><p class="vs__slogan">Fewer complaints, clear accountability</p>
           <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>Exterior walls</b><small>Wall cracks, repainting, leaks through ALC and brick</small></span><em>Wallter Guard</em></a></li><li><a href="technology.html#aireka"><span><b>Crack check</b><small>A drone takes photos and AI finds where the cracks are and how long</small></span><em>AIREKA drone</em></a></li></ul>
-          <p class="vs__note">The box only shows how the screen moves. It is not a real inspection result.</p>
+          <p class="vs__note">The box on the photo is an example, not a real inspection result.</p>
         </div>
       </section>
       <section class="vs" id="s-floor" data-vt-scene="2" data-cta="Floor quote request" data-href="contact.html?part=floor#form" aria-labelledby="s-floor-t">
@@ -153,14 +153,19 @@
 <section class="vc" aria-labelledby="case-title">
   <div class="wrap vc__in">
     <div class="vc__text">
-      <h2 id="case-title"><span>LG Metro City,</span> <span>Busan:</span> <span class="vc__sub">after Roof Guard</span></h2>
-      <p>A roof edge re-covered with Roof Guard. Frame at 2:09 of the RoofmanTV “Before VS After” video (in Korean).</p>
-      <div class="vc__btns">
-        <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">Ask about this method</a>
-        <a class="link" href="cases.html">See all projects</a>
+      <h2 id="case-title"><span>LG Metro City, Busan:</span> <span class="vc__sub">before and after Roof Guard</span></h2>
+      <div class="vc__side">
+        <p>A roof edge whose shingles had blown off, re-covered with Roof Guard. Frames at 2:00 and 2:09 of the RoofmanTV “Before VS After” video (in Korean).</p>
+        <div class="vc__btns">
+          <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">Ask about this method</a>
+          <a class="link" href="cases.html">See all projects</a>
+        </div>
       </div>
     </div>
-    <figure class="vc__fig"><img class="vc__img" src="../img/main/roof_after.webp" alt="After: a blue roof edge covered with Roof Guard" width="700" height="320" loading="lazy"><figcaption><span class="tag">After</span> LG Metro City apartments, Yongho-dong, Busan</figcaption></figure>
+    <div class="vc__pair">
+      <figure class="vc__fig"><img class="vc__img" src="../img/main/roof_before.webp" alt="Before: a roof edge with the shingles blown off and the concrete exposed" width="700" height="320" loading="lazy"><figcaption><span class="tag tag--before">Before</span> Shingles blown off</figcaption></figure>
+      <figure class="vc__fig"><img class="vc__img" src="../img/main/roof_after.webp" alt="After: a blue roof edge covered with Roof Guard" width="700" height="320" loading="lazy"><figcaption><span class="tag">After</span> Re-covered with Roof Guard</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -168,7 +173,7 @@
   <div class="wrap vq__in">
     <div class="vq__text">
       <h2 id="cta-title">Tell us about<br>your building</h2>
-      <p>Pick the problem and it is filled in on the form</p>
+      <p>Pick the problem and we fill it in on the form for you</p>
     </div>
     <div class="vq__act">
       <div class="seg" role="group" aria-label="Pick a problem"><a href="contact.html?part=roof#form">The roof leaks</a><a href="contact.html?part=wall#form">The walls are cracking</a><a href="contact.html?part=floor#form">The floor is slippery</a></div>
