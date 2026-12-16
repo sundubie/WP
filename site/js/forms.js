@@ -45,6 +45,16 @@
     return !bad.length;
   }
 
+  /* 개인정보 동의 옆 「상세 내용 확인」: 누르면 아래에 수집·이용 내용을 펼친다 (2026-12-16) */
+  $$('[data-more]').forEach(function (b) {
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    if (!box) return;
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); box.hidden = !open;
+    });
+  });
+
   /* ---------- 시공 문의 4단계: 한 번에 한 단계, 위에 진행 막대 n/4 (2026-12-11 새 시안 형식) ---------- */
   var form = $('[data-consult]');
   if (form) {
@@ -83,8 +93,7 @@
       if (e.target.closest('[data-next]')) { if (checkAll(s)) go(n + 1); }
       if (e.target.closest('[data-prev]')) go(n - 1);
     });
-    /* 이미 고른 값이 있으면 바로 다음 단계부터 */
-    if (valueOf('part') && valueOf('type')) go(2, true);
+    /* 다른 쪽 버튼으로 들어와도 1단계부터 연다. 주소로 넘어온 문의 종류·부위는 1단계에 골라 둔다 (2026-12-16 사용자 요청) */
     form.addEventListener('submit', function (e) {
       e.preventDefault(); /* 서버로 보내지 않는다 */
       form.hidden = true; var done = $('[data-done]'); done.hidden = false; done.focus();

@@ -56,7 +56,7 @@
      브라우저가 쪽을 다 읽은 뒤 # 자리로 한 번 더 내리거나, 앞 쪽에서 굴리던 관성 스크롤이 이어져 너무 내려간 채 열리던 것을 고친다.
      머리 바로 아래 24px에 시작 줄(신청서 단계 막대, 공법 목록)이 오게 맞추고, 다 읽힐 때까지 다시 맞춘다. 사용자가 손대면 멈춘다. ---- */
   PT.landY = function (el) {
-    var hh = parseFloat(getComputedStyle(html).getPropertyValue('--pt-header-h-small')) || 72;
+    var cs = getComputedStyle(html), hh = (parseFloat(cs.getPropertyValue('--pt-header-h-small')) || 72) + (parseFloat(cs.getPropertyValue('--pt-stick')) || 0);
     return Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - hh - 24));
   };
   (function () {
@@ -208,7 +208,7 @@
     var vtPin = $('[data-vt-pin]', vt), vtRail = $('[data-vt-rail]', vt), vtTrack = $('[data-vt-track]', vt), vtCta = $('[data-vt-cta]', vt);
     var vtScenes = $$('[data-vt-scene]', vt), vtWords = $$('[data-vt-word]', vt), vtN = vtScenes.length, vtCur = -1;
     var vtMq = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
-    var hSmall = function () { return parseFloat(getComputedStyle(html).getPropertyValue('--pt-header-h-small')) || 72; };
+    var hSmall = function () { var cs = getComputedStyle(html); return (parseFloat(cs.getPropertyValue('--pt-header-h-small')) || 72) + (parseFloat(cs.getPropertyValue('--pt-stick')) || 0); }; /* 붙어 있는 띠 포함 */
     var vtOn = function (i) {
       if (i === vtCur) return; vtCur = i;
       vtWords.forEach(function (w) { w.classList.toggle('is-on', +w.dataset.vtWord === i); });
@@ -346,9 +346,9 @@
       ['technology.html#roadguard', 'Road Guard', 'anti-slip crosswalk ice'],
       ['technology.html#polyurea', 'Polyurea', 'fast curing coating emergency'],
       ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection 50 project 2027'],
-      ['technology.html#patent', 'Patents & certifications', 'patent certification'],
+      ['technology.html#patent', 'Patents, certifications & press', 'patent certification press news award MOU'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
-      ['faq.html', 'FAQ', 'faq questions cost time'], ['faq.html?cat=docs', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
+      ['faq.html', 'FAQ', 'faq questions cost time'], ['docs.html', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
       ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
     ] : [
       ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
@@ -357,11 +357,11 @@
       ['technology.html#roadguard', '로드가드 · 미끄럼방지 포장', '미끄럼 결빙 횡단보도 어린이 보호구역 경사로'],
       ['technology.html#polyurea', '폴리우레아 · 친환경 방수재', '폴리우레아 긴급 누수 관급 수영장'],
       ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 50 프로젝트 무료 진단'],
-      ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
+      ['technology.html#patent', '특허·인증·언론', '특허 인증 환경표지 KC LH 언론 보도 뉴스 기사 수상 MOU'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
-      ['faq.html', '자주 묻는 질문', '질문 비용 기간 수명 용어'], ['faq.html?cat=gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
-      ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
-      ['faq.html?cat=docs', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
+      ['faq.html', '자주 묻는 질문', '질문 비용 기간 수명 용어'], ['gloss.html', '방수 용어 풀이', '용어 방수용어 뜻'],
+      ['partner.html', '협약사 목록', '협력기업 협약사 지도 목록'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
+      ['docs.html', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
     ];
     var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };
     var close = function () { sBox.hidden = true; document.body.style.overflow = ''; if (sOpenBtn) sOpenBtn.focus(); };
