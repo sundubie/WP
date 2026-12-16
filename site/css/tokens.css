@@ -20,8 +20,8 @@
   --pt-success:  #157F3B;
   --pt-error:    #C62828;
 
-  /* 글자: IBM Plex Sans KR 한 가족, 본문 18px (2026-12-14 버전 2 디자인. 이전 Pretendard) */
-  --pt-font: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 글자: Pretendard 한 가족, 본문 18px (2026-12-17 다시 Pretendard. 12-14~12-17은 IBM Plex Sans KR) */
+  --pt-font: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --pt-fs-display: clamp(2.125rem, 1.2rem + 3.2vw, 3.25rem);
   --pt-fs-h1: clamp(1.875rem, 1.3rem + 1.8vw, 2.5rem);
   --pt-fs-h2: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);

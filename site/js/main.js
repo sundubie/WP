@@ -220,8 +220,10 @@
     var vtUpdate = function () {
       if (!vtPinned()) return;
       var p = Math.min(1, Math.max(0, (hSmall() - vt.getBoundingClientRect().top) / Math.max(1, vtRange())));
-      vtRail.style.setProperty('--vt-p', p.toFixed(4));
-      vtOn(Math.round(p * (vtN - 1)));
+      var i = Math.round(p * (vtN - 1));
+      /* 중간에 걸친 채로 밀리지 않게 장면 단위로만 옮긴다(옮길 때만 짧게 미끄러짐) */
+      vtRail.style.setProperty('--vt-p', (i / (vtN - 1)).toFixed(4));
+      vtOn(i);
     };
     /* 외벽 사진의 균열 상자: 사진이 잘린 만큼 계산해 원본 사진 기준 자리(왼쪽 16%, 위 34%, 폭 9%, 높이 36%)에 둔다 */
     var vtBox = function () {
