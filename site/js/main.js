@@ -395,3 +395,17 @@
     out.addEventListener('click', function (e) { if (e.target.closest('a') && !e.target.closest('[data-video]')) close(); else if (e.target.closest('[data-video]')) { sBox.hidden = true; document.body.style.overflow = 'hidden'; } });
   }
 })();
+
+/* 특허·인증·언론: 전체 / 특허·인증 / 보도자료 단추로 묶음을 보였다 숨겼다 (2026-12-16 사용자 요청, 시공 사례 보기 단추와 같은 모양) */
+(function () {
+  'use strict';
+  var bar = document.querySelector('[data-kind-filter]');
+  if (!bar) return;
+  var scope = bar.parentNode, blocks = scope.querySelectorAll('[data-kind]:not(button)');
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.kind;
+    bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    blocks.forEach(function (el) { el.hidden = !!k && el.dataset.kind !== k; });
+  });
+})();

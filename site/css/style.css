@@ -796,6 +796,16 @@ html.rv-on .rv.is-in { opacity: 1; transform: none; }
 .why__g--s { display: none; }
 .why__note { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--pt-navy-050); font-size: .875rem; color: var(--pt-ink-sub); }
 .why__g + .why__note, .why__g--s + .why__note { margin-top: 16px; }
+/* 같은 줄 카드끼리 제목·숫자·그림·밑 글 시작 높이를 맞춘다 (2026-12-16 사용자 요청): 카드 속 줄을 바깥 격자에 맞춤 */
+@supports (grid-template-rows: subgrid) {
+  .why__card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .why__card > * { align-self: start; }
+  .why__card > .why__g { align-self: center; }
+  .why__card > .why__note { margin-top: 16px; }
+}
+/* 특허·인증·언론: 전체 / 특허·인증 / 보도자료 (2026-12-16) */
+.pfilter { margin-top: var(--pt-s4); } /* 메인 남색 띠의 .seg와 섞이지 않게 그 규칙은 .vq 안으로 좁힘 (2026-12-16) */
+.pfilter button { min-height: 48px; padding: 0 1.25rem; }
 
 /* 마무리 띠: 메인의 땅(14px)보다 얇은 선 */
 .end-band { background: var(--pt-concrete); border-top: 4px solid var(--pt-navy-900); margin-top: var(--pt-section); }
@@ -983,7 +993,8 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 .consult .fstep__head h2 { font-size: 1.375rem; }
 .consult .fnav { margin-top: var(--pt-s6); }
 .consult .fnav .btn { min-width: 10rem; }
-.aside .flow li { align-items: flex-start; }
+.aside .flow li { align-items: center; }
+.aside .flow li > span { line-height: 1.35; } /* 숫자 상자와 글자 가운데 맞춤 (2026-12-16) */
 .aside .flow small { display: block; font-weight: 400; font-size: .9375rem; color: var(--pt-ink-sub); }
 .box--navy .btn--kakao { width: 100%; margin-top: var(--pt-s4); }
 .box--navy .kakao-note { margin-top: var(--pt-s2); font-size: .875rem; }
@@ -1160,10 +1171,10 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 .vq__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--pt-s6); align-items: center; width: 100%; }
 .vq h2 { font-size: clamp(2.25rem, 1rem + 3.4vw, 4rem); line-height: 1.15; font-weight: 700; letter-spacing: -.04em; color: #fff; word-break: keep-all; }
 .vq__text p { margin-top: var(--pt-s4); color: var(--pt-navy-300); font-size: 1.0625rem; }
-.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(255,255,255,.7); border-radius: var(--pt-radius-2); }
-.seg a { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 8px 12px; color: #fff; font-weight: 600; text-align: center; text-decoration: none; word-break: keep-all; }
-.seg a + a { border-left: 1px solid rgba(255,255,255,.7); }
-.seg a:hover, .seg a:focus-visible { background: #fff; color: var(--pt-navy-900); }
+.vq .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid rgba(255,255,255,.7); border-radius: var(--pt-radius-2); }
+.vq .seg a { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 8px 12px; color: #fff; font-weight: 600; text-align: center; text-decoration: none; word-break: keep-all; }
+.vq .seg a + a { border-left: 1px solid rgba(255,255,255,.7); }
+.vq .seg a:hover, .vq .seg a:focus-visible { background: #fff; color: var(--pt-navy-900); }
 .vq__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-s3) var(--pt-s5); margin-top: var(--pt-s5); }
 .vq__tel { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
 .vq__tel svg { width: 22px; height: 22px; }
@@ -1188,8 +1199,8 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
   .vs__photo { order: -2; }
   .vs__certs { display: flex; overflow-x: auto; gap: 10px; padding-bottom: 6px; scrollbar-width: thin; }
   .vs__certs li { flex: 0 0 132px; }
-  .seg { grid-template-columns: minmax(0, 1fr); }
-  .seg a + a { border-left: 0; border-top: 1px solid rgba(255,255,255,.7); }
+  .vq .seg { grid-template-columns: minmax(0, 1fr); }
+  .vq .seg a + a { border-left: 0; border-top: 1px solid rgba(255,255,255,.7); }
 }
 @media (max-width: 599px) {
   .vh__btns .btn { flex: 1; }
