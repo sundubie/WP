@@ -346,7 +346,7 @@
       ['technology.html#roadguard', 'Road Guard', 'anti-slip crosswalk ice'],
       ['technology.html#polyurea', 'Polyurea', 'fast curing coating emergency'],
       ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection 50 project 2027'],
-      ['technology.html#patent', 'Patents & certifications', 'patent certification'],
+      ['technology.html#patent', 'Patents, certifications & press', 'patent certification press news award MOU'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
       ['faq.html', 'FAQ', 'faq questions cost time'], ['faq.html?cat=docs', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
       ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
@@ -357,7 +357,7 @@
       ['technology.html#roadguard', '로드가드 · 미끄럼방지 포장', '미끄럼 결빙 횡단보도 어린이 보호구역 경사로'],
       ['technology.html#polyurea', '폴리우레아 · 친환경 방수재', '폴리우레아 긴급 누수 관급 수영장'],
       ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 50 프로젝트 무료 진단'],
-      ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
+      ['technology.html#patent', '특허·인증·언론', '특허 인증 환경표지 KC LH 언론 보도 뉴스 기사 수상 MOU'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
       ['faq.html', '자주 묻는 질문', '질문 비용 기간 수명 용어'], ['faq.html?cat=gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
       ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],

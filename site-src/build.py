@@ -32,7 +32,7 @@ L = {
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
                 ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
                 ("item", "#polyurea", "폴리우레아", "방수재"), ("item", "#aireka", "에어레카", "AI 균열 진단"),
-                ("item", "#patent", "특허·인증", "원본 보기")]),
+                ("item", "#patent", "특허·인증·언론", "증서·보도")]),
             ("cases", "시공 사례", [
                 ("page", "", "전체 사례 보기", ""),
                 ("view", "?view=video", "영상으로 보기", "")]),
@@ -75,7 +75,7 @@ L = {
                 ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
                 ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
                 ("item", "#polyurea", "Polyurea", "Coating"), ("item", "#aireka", "AIREKA", "AI crack check"),
-                ("item", "#patent", "Patents", "Certificates")]),
+                ("item", "#patent", "Patents & press", "Certificates, news")]),
             ("cases", "Projects", [
                 ("page", "", "All projects", ""),
                 ("view", "?view=video", "Videos", "")]),
