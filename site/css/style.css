@@ -178,6 +178,7 @@ button { cursor: pointer; }
 /* 페이지 머리 (2026-12-14 버전 2): 흰 바탕, 아주 큰 제목 한 줄 + 한 줄 설명 */
 .phead { background: #fff; padding: clamp(2.5rem, 1rem + 4vw, 5rem) 0 clamp(2rem, 1rem + 2.5vw, 3.5rem); }
 .phead__slogan { display: block; margin-bottom: 4px; font-size: 1.0625rem; font-weight: 700; color: var(--pt-navy-700); } /* 회사 소개 쪽 머리 슬로건 (2026-12-12 과제 조건) */
+.phead__em { font-style: normal; font-weight: 700; color: var(--pt-navy-700); } /* 「발견·치유·오래」 파란 강조 (2026-12-16) */
 .phead__crumb { font-size: 1rem; color: var(--pt-ink-sub); margin-bottom: var(--pt-s3); }
 .phead__crumb a { color: inherit; text-decoration: none; }
 .phead__crumb a:hover { text-decoration: underline; }
@@ -531,8 +532,18 @@ textarea.field { min-height: 120px; padding: var(--pt-s3) var(--pt-s4); resize: 
 .tool-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; background: #fff; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); color: var(--pt-ink); font-weight: 500; text-decoration: none; }
 .tool-btn:hover { border-color: var(--pt-navy-900); color: var(--pt-navy-900); }
 .tool-btn img, .tool-btn svg { width: 20px; height: 20px; flex: none; }
-.tool-ico { width: 48px; height: 48px; display: inline-grid; place-items: center; background: #fff; color: var(--pt-navy-900); border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); }
-.tool-ico:hover { border-color: var(--pt-navy-900); }
+/* 테두리 없이, 평소엔 펜테크 남색 → 마우스를 올리면 원래 색 (2026-12-16 사용자 요청) */
+.tool-ico { position: relative; min-width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; background: none; color: var(--pt-navy-900); border: 0; border-radius: var(--pt-radius-2); text-decoration: none; }
+.tool-ico--yt svg rect { fill: var(--pt-navy-900); transition: fill var(--pt-fast) var(--pt-ease); }
+.tool-ico--yt:hover svg rect, .tool-ico--yt:focus-visible svg rect { fill: #FF0000; }
+.tool-ico--blog::before { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; transform: translate(-50%, -50%); background: var(--pt-navy-900);
+  -webkit-mask: url(../img/naver-blog.png) center / contain no-repeat; mask: url(../img/naver-blog.png) center / contain no-repeat; transition: opacity var(--pt-fast) var(--pt-ease); }
+.tool-ico--blog img { opacity: 0; transition: opacity var(--pt-fast) var(--pt-ease); }
+.tool-ico--blog:hover::before, .tool-ico--blog:focus-visible::before { opacity: 0; }
+.tool-ico--blog:hover img, .tool-ico--blog:focus-visible img { opacity: 1; }
+.tool-ico--lang { padding: 0 10px; }
+.tool-ico__label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; font-size: 1rem; font-weight: 600; transition: max-width var(--pt-mid) var(--pt-ease), opacity var(--pt-fast) var(--pt-ease), margin var(--pt-mid) var(--pt-ease); }
+.tool-ico--lang:hover .tool-ico__label, .tool-ico--lang:focus-visible .tool-ico__label { max-width: 8em; opacity: 1; margin-left: 8px; }
 .tool-ico svg, .tool-ico img { width: 28px; height: 28px; display: block; }
 .footer__note { margin-top: var(--pt-s5); font-size: .875rem; }
 
@@ -845,10 +856,10 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
 .route__steps { counter-reset: r; display: grid; gap: 12px; margin-top: 14px; line-height: 1.55; }
 .route__steps li { counter-increment: r; display: flex; gap: 12px; }
 .route__steps li::before { content: counter(r); flex: none; width: 26px; height: 26px; display: grid; place-items: center; background: var(--pt-navy-900); color: #fff; font-size: .875rem; font-weight: 800; border-radius: var(--pt-radius-2); }
-.route__dist { margin-top: 12px; font-size: .9375rem; color: var(--pt-ink-sub); }
 .route__sub { padding: 16px 0; font-size: .9375rem; color: var(--pt-ink-sub); }
 .route__sub b { font-weight: 600; color: var(--pt-ink); margin-right: 6px; }
-.route__map { grid-column: 7 / span 6; position: relative; margin: 0; aspect-ratio: 800 / 520; border: 1px solid var(--pt-line); overflow: hidden; background: var(--pt-concrete); }
+.route__side { grid-column: 7 / span 6; }
+.route__map { position: relative; margin: 0; aspect-ratio: 800 / 520; border: 1px solid var(--pt-line); overflow: hidden; background: var(--pt-concrete); }
 .route__map img, .route__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .route__map img { object-fit: cover; }
 .route__map path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
@@ -860,6 +871,9 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
 .route__p2 { transform: translate(-50%, -150%); padding: 2px 6px; background: rgba(255,255,255,.9); color: var(--pt-ink-sub); font-size: .875rem; font-weight: 600; }
 .route__pin { transform: translate(-50%, calc(-100% - 10px)); padding: 8px 14px; background: var(--pt-navy-900); color: #fff; font-size: 1.0625rem; font-weight: 800; border-radius: var(--pt-radius-2); }
 .route__pin::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -8px; border: 8px solid transparent; border-top: 10px solid var(--pt-navy-900); border-bottom: 0; }
+/* 카카오맵 링크: 지도 밑 오른쪽, 밑줄 글자 링크 (2026-12-16 사용자 요청: 버튼 → 작은 링크) */
+.route__kakao { margin-top: var(--pt-s2); text-align: right; font-size: .9375rem; }
+.route__kakao .link { font-weight: 400; }
 .route__map figcaption { position: absolute; right: 0; bottom: 0; padding: 2px 6px; background: rgba(255,255,255,.85); font-size: .75rem; color: var(--pt-ink-sub); }
 
 @media (max-width: 1199px) {
@@ -868,7 +882,7 @@ a.tabs__btn[aria-current="true"] { color: var(--pt-navy-900); border-bottom-colo
   .why__g { max-width: 560px; }
 }
 @media (max-width: 1023px) {
-  .m-head > div, .m-head > img, .route__info, .route__map { grid-column: 1 / -1; }
+  .m-head > div, .m-head > img, .route__info, .route__side { grid-column: 1 / -1; }
   .certs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .asec { padding-top: var(--pt-s8); }
 }

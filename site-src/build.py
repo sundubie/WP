@@ -286,10 +286,11 @@ def footer(lang: str, page: str) -> str:
     </div>
     <div class="footer__info">{info}</div>
     <div class="footer__tools">
-      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title -->
-      <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="{t["yt"]}">{ICON["yt"]}</a>
-      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog_new"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
-      <a class="tool-ico tool-ico--lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" aria-label="{t["lang_title"]}" title="{t["lang_title"]}" data-lang-link>{ICON["globe"]}</a>
+      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title.
+           평소엔 남색, 마우스를 올리면 원래 색. 한/영은 올리면 옆에 「English」「한국어」가 나온다 (style.css .tool-ico) -->
+      <a class="tool-ico tool-ico--yt" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="{t["yt"]}">{ICON["yt"]}</a>
+      <a class="tool-ico tool-ico--blog" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog_new"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
+      <a class="tool-ico tool-ico--lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" aria-label="{t["lang_title"]}" data-lang-link>{ICON["globe"]}<span class="tool-ico__label" aria-hidden="true">{t["lang_title"]}</span></a>
     </div>
     <p class="footer__note">© Pentech Co., Ltd.</p>
   </div>
