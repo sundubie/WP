@@ -12,7 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "site"
-PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact", "faq", "project50"]
+PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact", "faq", "gloss", "docs", "project50"]
+# 영어판이 없는 쪽: 언어 바꾸기는 영어판의 이 쪽으로 (2026-12-16 방수 용어 풀이는 한국어 원문만 있음)
+NO_EN = {"gloss": "faq"}
+# 메뉴에서 어느 대단원에 속하는지 (그 이름에 「지금 쪽」 표시)
+SECTION = {"partner-inquiry": "partner", "gloss": "faq", "docs": "faq"}
 
 L = {
     "ko": {
@@ -26,7 +30,7 @@ L = {
                 ("page", "", "회사 소개", ""),
                 ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
                 ("toc", "#vision", "회사비전·ESG", "")]),
-            # 메가메뉴 (2026-12-11 안 1 → 2026-12-12 안 3): 칸에는 쪽 구조만. 종류 = page(페이지, 덧말 partners/faq/gloss면 숫자)
+            # 메가메뉴 (2026-12-11 안 1 → 2026-12-12 안 3): 칸에는 쪽 구조만. 종류 = page(페이지. 덧말 숫자는 2026-12-16 사용자 요청으로 지움)
             # · item(공법 목록) · toc(같은 쪽 목차) · view(영상 보기) · btn(신청서). 부위·위치 바로가기는 각 쪽 왼쪽 필터·탭에서만
             ("technology", "기술공법", [
                 ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
@@ -37,16 +41,16 @@ L = {
                 ("page", "", "전체 사례 보기", ""),
                 ("view", "?view=video", "영상으로 보기", "")]),
             ("faq", "자주 묻는 질문", [
-                ("page", "", "질문 전체 보기", "faq"),
-                ("page", "?cat=gloss", "방수 용어 풀이", "gloss"),
-                ("page", "?cat=docs", "시방서·자료", "")]),
+                ("page", "", "질문 전체 보기", ""),
+                ("page", "gloss.html", "방수 용어 풀이", ""),
+                ("page", "docs.html", "시방서·자료", "")]),
             ("partner", "협력기업", [
-                ("page", "", "협력기업 찾기", "partners"),
-                ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
+                ("page", "", "협약사 목록", ""),
+                ("btn", "partner-inquiry.html", "협약 문의", "")]),
         ],
         "cta": "시공 문의", "search": "검색", "yt": "옥상남TV 유튜브 채널 (새 창)", "menu": "메뉴", "close": "닫기",
         "lang_title": "English",
-        "mega_blank": "전체 메뉴", "partners_n": "전국 {n}곳", "faq_n": "{n}개",
+        "mega_blank": "전체 메뉴",
         "side_title": "상담 전화", "side_text": "현장에 맞는 정확한 상담으로 최적의 시공 해법을 제안합니다.",
         "new": "새창",
         "strip_text": "<strong>2027 에어레카 50 프로젝트</strong><span>외벽 균열 진단 무료 신청하기</span>",
@@ -59,7 +63,6 @@ L = {
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
         "fs_group": "글자 크기", "fs_names": ["글자 보통", "글자 크게", "글자 아주 크게"], "fs_glyph": "가",
         "tel_hours": '전화 상담', "blog": "네이버 블로그", "blog_new": "네이버 블로그 (새 창)",
-        "note": "이 사이트는 상명대학교 「웹프로그래밍 및 AI 에이전트 활용」 기말 프로젝트로 만든 리뉴얼 시안입니다. 내용과 사진의 출처는 pentech.kr과 옥상남TV이며, 문의 양식은 실제로 전송되지 않습니다.",
         "mbar_tel": "전화 상담", "mbar_kakao": "카카오톡 상담", "mbar_ptel": "협약 상담 전화", "mbar_pform": "협약 문의",
     },
     "en": {
@@ -80,15 +83,15 @@ L = {
                 ("page", "", "All projects", ""),
                 ("view", "?view=video", "Videos", "")]),
             ("faq", "FAQ", [
-                ("page", "", "All questions", "faq"),
-                ("page", "?cat=docs", "Specs & documents", "")]),
+                ("page", "", "All questions", ""),
+                ("page", "docs.html", "Specs & documents", "")]),
             ("partner", "Partners", [
-                ("page", "", "Find a partner", "partners"),
+                ("page", "", "Find a partner", ""),
                 ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
         ],
         "cta": "Request a Quote", "search": "Search", "yt": "RoofmanTV YouTube channel (new window)", "menu": "Menu", "close": "Close",
         "lang_title": "한국어",
-        "mega_blank": "All menus", "partners_n": "{n} nationwide", "faq_n": "{n}",
+        "mega_blank": "All menus",
         "side_title": "Talk to us", "side_text": "Tell us about the building and the problem. We reply with an inspection plan and a repair proposal.",
         "new": "New tab",
         "strip_text": "<strong>2027 AIREKA 50 Project</strong><span>Apply for a free wall-crack inspection</span>",
@@ -102,7 +105,6 @@ L = {
                  ("Phone (Korea only)", "1599-7041")],
         "fs_group": "Text size", "fs_names": ["Normal text", "Large text", "Extra-large text"], "fs_glyph": "A",
         "tel_hours": 'Phone (in Korea)', "blog": "Naver blog (Korean)", "blog_new": "Naver blog in Korean (new window)",
-        "note": "This site is a redesign prototype made for the Sangmyung University course “Web Programming and AI Agents”. Content and photos come from pentech.kr and RoofmanTV. Forms are not sent anywhere.",
         "mbar_tel": "", "mbar_kakao": "", "mbar_ptel": "", "mbar_pform": "Partner inquiry",
     },
 }
@@ -110,12 +112,12 @@ L = {
 TITLES = {
     "ko": {"index": "(주)펜테크 | 지붕·외벽·바닥 방수와 AI 균열 진단",
            "technology": "기술공법 | (주)펜테크", "cases": "시공 사례 | (주)펜테크", "about": "회사 소개 | (주)펜테크",
-           "partner": "협력기업 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크",
-           "faq": "자주 묻는 질문 | (주)펜테크", "project50": "2027 에어레카 50 프로젝트 | (주)펜테크"},
+           "partner": "협약사 목록 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크",
+           "faq": "자주 묻는 질문 | (주)펜테크", "gloss": "방수 용어 풀이 | (주)펜테크", "docs": "시방서·자료 | (주)펜테크", "project50": "2027 에어레카 50 프로젝트 | (주)펜테크"},
     "en": {"index": "Pentech | Waterproofing for roofs, walls and floors, plus AI crack inspection",
            "technology": "Technology | Pentech", "cases": "Projects | Pentech", "about": "About | Pentech",
-           "partner": "Partners | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech",
-           "faq": "FAQ | Pentech", "project50": "2027 AIREKA 50 Project | Pentech"},
+           "partner": "Partner list | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech",
+           "faq": "FAQ | Pentech", "docs": "Specs & documents | Pentech", "project50": "2027 AIREKA 50 Project | Pentech"},
 }
 DESC = {
     "ko": "옥상·지붕, 외벽, 지하주차장 바닥의 누수와 균열을 특허 공법으로 고치고, 드론·AI 진단 에어레카로 균열을 데이터로 관리하는 건물 보수 전문 기업 (주)펜테크.",
@@ -146,31 +148,11 @@ def ver(rel: str) -> str:
     # 줄바꿈(CRLF/LF)을 통일한 뒤 계산: Windows·리눅스 어디서 빌드해도 같은 해시 (2026-12-11)
     return hashlib.md5((OUT / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
-def data_counts() -> dict:
-    """메뉴에 붙는 숫자: 협력기업 수, 질문 수, 용어 수 (data.js에서 셈)."""
-    import json
-    js = (OUT / "js" / "data.js").read_text(encoding="utf-8")
-    arr = lambda name: json.loads(re.search(r"window\." + name + r" = (\[.*?\]);\s*$", js, re.M).group(1))
-    n: dict = {}
-    n["partners"] = len(arr("PT_PARTNERS"))
-    # 자주 묻는 질문: 문제 위치별 묶음 건수 (비용·기간·보증은 PT_FAQ_COST 전체)
-    for lang, sfx in (("ko", ""), ("en", "_EN")):
-        cost = len(arr("PT_FAQ_COST" + sfx))
-        for key, _name, idx in arr("PT_FAQ_GROUPS" + sfx):
-            n[f"faq:{key}:{lang}"] = cost if key == "cost" else len(idx)
-        n[f"faq:{lang}"] = sum(v for k, v in n.items() if k.startswith("faq:") and k.endswith(":" + lang) and k.count(":") == 2)
-    # 방수 용어 풀이 탭의 용어 수 (faq.js와 같은 방법: 원문 '용어' 질문 답의 " - 용어 : 설명")
-    faq = arr("PT_FAQ")
-    n["gloss:ko"] = sum(1 for i in arr("PT_FAQ_GLOSS") for seg in re.split(r"(?:^|\s)- ", faq[i]["a"]) if re.match(r"^(.+?)\s:\s", seg))
-    return n
-
-
 ICON_PLAY = '<svg class="mega__ico mega__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'
 
 
-def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False) -> str:
+def menu_body(t: dict, key: str, items: list, mobile: bool = False) -> str:
     """메가메뉴 한 칸·모바일 메뉴 한 묶음의 속. 같은 종류가 이어지면 한 덩어리(목록·목차)로 묶는다."""
-    cnt = lambda x: counts.get(f"{x}:{t['lang']}", counts.get(x, ""))
     out, i = "", 0
     while i < len(items):
         kind, tgt, name, extra = items[i]
@@ -186,9 +168,7 @@ def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False
                 out += f'<ul class="mega__toc">{lis}</ul>'
             continue
         if kind == "page":
-            sub = (f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners"
-                   else f'<i class="num">{t["faq_n"].format(n=cnt(extra))}</i>' if extra in ("faq", "gloss") else "")
-            out += f'<a class="mega__page" href="{href(tgt, key)}">{name}{sub}</a>'
+            out += f'<a class="mega__page" href="{href(tgt, key)}">{name}</a>'
         elif kind == "view":
             out += f'<a class="mega__view" href="{href(tgt, key)}">{ICON_PLAY}{name}</a>'
         elif kind == "btn":
@@ -214,14 +194,13 @@ def fs3(t: dict) -> str:
 
 def header(lang: str, page: str) -> str:
     t = L[lang]
-    other_href = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
+    other_href = (f"../{page}.html" if lang == "en" else f"en/{NO_EN.get(page, page)}.html")
     gnb = "".join(
-        f'<a class="gnb__link{" is-current" if key == page or (page == "partner-inquiry" and key == "partner") else ""}" '
+        f'<a class="gnb__link{" is-current" if key == page or SECTION.get(page) == key else ""}" '
         f'href="{key}.html" data-col="{i}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
         for i, (key, label, _) in enumerate(t["nav"]))
-    counts = data_counts()
     cols = "".join(
-        f'<div class="mega__col" data-col="{i}" role="group" aria-label="{label}">{menu_body(t, key, items, counts)}</div>'
+        f'<div class="mega__col" data-col="{i}" role="group" aria-label="{label}">{menu_body(t, key, items)}</div>'
         for i, (key, label, items) in enumerate(t["nav"]))
     # 띠 배너 (2026-12-14 버전 2): 한 줄, 누르면 「50 프로젝트 신청」 쪽으로. 닫기 단추 없음
     strip = f'''<div class="strip" data-strip>
@@ -229,7 +208,7 @@ def header(lang: str, page: str) -> str:
 </div>'''
     # 모바일 메뉴도 같은 구조 (묶음 제목은 글자만, 페이지로 가는 링크는 속에 있음)
     mnav_groups = "".join(
-        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}</p>{menu_body(t, key, items, counts, mobile=True)}</div>'
+        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}</p>{menu_body(t, key, items, mobile=True)}</div>'
         for key, label, items in t["nav"])
     words = "".join(f'<button type="button" data-q="{w}">{w}</button>' for w in t["search_words"])
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
@@ -298,7 +277,7 @@ def footer(lang: str, page: str) -> str:
     else:
         mbar = f'<div class="mbar mbar--one"><a class="btn btn--action" href="contact.html#form">{t["cta"]}</a></div>'
     pre = "../" if lang == "en" else ""
-    other = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
+    other = (f"../{page}.html" if lang == "en" else f"en/{NO_EN.get(page, page)}.html")
     return f'''<footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -307,11 +286,11 @@ def footer(lang: str, page: str) -> str:
     </div>
     <div class="footer__info">{info}</div>
     <div class="footer__tools">
-      <a class="tool-btn" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}">YouTube</a>
-      <a class="tool-btn" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}"><img src="{pre}img/naver-blog.png" alt="" width="20" height="20" loading="lazy">{t["blog"]}</a>
-      <a class="tool-btn" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" data-lang-link>{ICON["globe"]}{t["lang_title"]}</a>
+      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title -->
+      <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="{t["yt"]}">{ICON["yt"]}</a>
+      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog_new"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
+      <a class="tool-ico tool-ico--lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" aria-label="{t["lang_title"]}" title="{t["lang_title"]}" data-lang-link>{ICON["globe"]}</a>
     </div>
-    <p class="footer__note">{t["note"]}</p>
     <p class="footer__note">© Pentech Co., Ltd.</p>
   </div>
 </footer>
@@ -328,9 +307,9 @@ def footer(lang: str, page: str) -> str:
 def page_html(lang: str, page: str, body: str) -> str:
     pre = "../" if lang == "en" else ""
     alt_ko = f'{"../" if lang == "en" else ""}{page}.html'
-    alt_en = f'{"" if lang == "en" else "en/"}{page}.html'
+    alt_en = f'{"" if lang == "en" else "en/"}{NO_EN.get(page, page)}.html'
     extra_js = {"cases": ["cases.js"], "contact": ["forms.js", "faq.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"],
-                "faq": ["faq.js"], "project50": ["forms.js"]}.get(page, [])
+                "faq": ["faq.js"], "gloss": ["faq.js"], "project50": ["forms.js"]}.get(page, [])
     scripts = "".join(f'<script src="{pre}js/{s}?v={ver('js/' + s)}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
     if page == "partner":  # 지도: Leaflet 1.9.4 (cdnjs)
         scripts = ('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
@@ -375,8 +354,8 @@ def page_html(lang: str, page: str, body: str) -> str:
 
 
 def project50_form(lang: str) -> str:
-    """50 프로젝트 쪽 신청서 = 시공 문의 쪽 신청서 그대로 (2026-12-14). 문의 종류 「50 프로젝트」·부위 「외벽」을 골라 두어
-    forms.js가 2단계부터 연다. 한 곳(contact.html)만 고치면 두 쪽이 같이 바뀐다."""
+    """50 프로젝트 쪽 신청서 = 시공 문의 쪽 신청서 그대로 (2026-12-14). 문의 종류 「50 프로젝트」·부위 「외벽」을 골라 둔 채
+    1단계부터 연다(2026-12-16). 한 곳(contact.html)만 고치면 두 쪽이 같이 바뀐다."""
     src = (ROOT / lang / "contact.html").read_text(encoding="utf-8")
     i = src.index('<div class="wrap form-layout">')
     j = src.index("</aside>", i)

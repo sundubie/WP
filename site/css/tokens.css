@@ -50,6 +50,9 @@
   --pt-hbar-h: 0px;
   --pt-header-h: 80px;
   --pt-header-h-small: 72px;
+  /* 맨 위 띠 배너는 넓은 화면에서 헤더와 함께 위에 붙어 있다 (2026-12-16). 붙어 있는 띠 높이 + 작은 헤더 = 늘 가려지는 높이 */
+  --pt-stick: var(--pt-strip-h);
+  --pt-top: calc(var(--pt-header-h-small) + var(--pt-stick));
   --pt-btn-h: 56px;
   --pt-btn-h-sm: 48px;
   --pt-tap: 48px;
@@ -69,7 +72,7 @@
 }
 
 @media (max-width: 1023px) {
-  :root { --pt-strip-h: 56px; --pt-hbar-h: 0px; --pt-header-h: 64px; --pt-header-h-small: 64px; --pt-btn-h: 52px; }
+  :root { --pt-strip-h: 56px; --pt-stick: 0px; --pt-hbar-h: 0px; --pt-header-h: 64px; --pt-header-h-small: 64px; --pt-btn-h: 52px; } /* 휴대폰·태블릿은 띠가 스크롤과 함께 올라간다 */
 }
 
 @media (prefers-reduced-motion: reduce) {

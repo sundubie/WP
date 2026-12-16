@@ -1,9 +1,9 @@
 <!-- 협약 문의: 별도 페이지 -->
 <div class="phead">
   <div class="wrap">
-    <p class="phead__crumb"><a href="index.html">홈</a> &gt; <a href="about.html">회사 소개</a> &gt; 협약 문의</p>
+    <p class="phead__crumb"><a href="index.html">홈</a> &gt; <a href="partner.html">협력기업</a> &gt; 협약 문의</p>
     <h1>협약 문의</h1>
-    <p>지속가능한 상생을 위한 협력 파트너를 기다립니다. 협약 조건은 문의를 주시면 담당자가 안내합니다.</p>
+    <p>펜테크와 함께 성장할 파트너를 기다립니다.</p>
   </div>
 </div>
 
@@ -29,8 +29,15 @@
       <div class="q"><label for="p-area">활동 지역<span class="opt">선택</span></label><input class="field" id="p-area" name="area" placeholder="예: 경기 남부, 충남"></div>
       <div class="q"><label for="p-msg">문의 내용<span class="opt">선택</span></label><textarea class="field" id="p-msg" name="msg"></textarea></div>
       <div class="q consent" data-required="check">
-        <p>수집 항목: 업체명, 담당자명, 연락처. 협약 문의 회신 목적으로만 사용되며, 문의 응대 후 파기됩니다.</p>
-        <label class="check"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+        <div class="consent__row">
+          <label class="check"><input type="checkbox" name="agree">개인정보 수집·이용에 동의합니다 (필수)</label>
+          <button class="consent__more" type="button" aria-expanded="false" aria-controls="p-privacy" data-more>상세 내용 확인</button>
+        </div>
+        <ol class="consent__detail" id="p-privacy" hidden>
+          <li><b>수집·이용 목적</b>협약 문의에 대한 회신</li>
+          <li><b>수집 항목</b>업체명, 담당자명, 연락처</li>
+          <li><b>보유·이용 기간</b>문의 응대 후 파기</li>
+        </ol>
       </div>
       <button class="btn btn--action" type="submit">협약 문의 보내기</button>
     </form>
@@ -47,12 +54,12 @@
     </div>
     <div class="box">
       <h2>펜테크가 약속하는 것</h2>
-      <p>협력사 상생과 공정 계약, 공정한 파트너십 운영 (ESG 경영 실천 항목)</p>
+      <p>협약사 상생과 공정 계약, 공정한 파트너십 운영</p>
     </div>
     <div class="box">
       <h2>지금 함께하는 곳</h2>
       <p>전국 12개 시·도의 협력기업 89곳</p>
-      <p style="margin-top:.75rem"><a class="link" href="partner.html">협력기업 지도 보기</a></p>
+      <p style="margin-top:.75rem"><a class="link" href="partner.html">협약사 리스트</a></p>
     </div>
   </aside>
 </div>

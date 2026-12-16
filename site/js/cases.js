@@ -8,7 +8,7 @@
   var L = EN ? {
     building: { apt: 'Apartment', house: 'House', public: 'Church/School/Public', biz: 'Shop/Factory', etc: 'Other' },
     method: { roofguard: 'Roof Guard', wallterguard: 'Wallter Guard', penterguard: 'Penter Guard', roadguard: 'Road Guard', polyurea: 'Polyurea' },
-    count: function (c, v) { return c + ' projects, ' + v + ' videos'; }, photo: 'Project',
+    photo: 'Project',
     empty: 'No projects match these filters yet. Remove a filter, or ask us directly.', reset: 'Clear filters', ask: 'Request a Quote',
     ask2: 'Ask about this method', names: null,
     head: { case: 'Projects', video: 'Videos' }, unit: { case: '', video: '' }, more: { case: 'See all projects', video: 'See all videos' },
@@ -16,10 +16,10 @@
   } : {
     building: { apt: '아파트', house: '주택·펜션', public: '교회·학교·공공', biz: '상가·공장', etc: '기타' },
     method: { roofguard: '루프가드', wallterguard: '월터가드', penterguard: '펜터가드', roadguard: '로드가드', polyurea: '폴리우레아' },
-    count: function (c, v) { return '사례 ' + c + '건 · 영상 ' + v + '편'; }, photo: '사진 사례',
+    photo: '사진',
     empty: '이 조건의 사례가 아직 없습니다. 조건을 하나 줄이거나 바로 문의해 보세요.', reset: '조건 초기화', ask: '시공 문의',
     ask2: '이 공법으로 시공 문의',
-    head: { case: '사진 사례', video: '영상' }, unit: { case: '건', video: '편' }, more: { case: '사진 사례 모두 보기', video: '영상 모두 보기' },
+    head: { case: '사진', video: '영상' }, unit: { case: '건', video: '편' }, more: { case: '사진 모두 보기', video: '영상 모두 보기' },
     chosen: '고른 조건', note: function (p) { return '신청서에 「' + p + '」이 미리 골라져 있습니다.'; }
   };
   var CASES = (window.PT_CASES || []).map(function (c, i) { return { kind: 'case', i: i, part: c.part, building: c.building, method: c.method, name: (EN && c.en) || c.name, img: c.img }; });
@@ -75,8 +75,7 @@
     var cs = list.filter(function (x) { return x.kind === 'case'; }), vs = list.filter(function (x) { return x.kind === 'video'; });
     box.innerHTML = list.length ? group('case', cs) + group('video', vs)
       : '<div class="empty" style="grid-column:1/-1"><p>' + L.empty + '</p><button class="btn btn--line btn--sm" type="button" data-reset>' + L.reset + '</button><a class="btn btn--action btn--sm" href="contact.html#form">' + L.ask + '</a></div>';
-    var nc = list.filter(function (x) { return x.kind === 'case'; }).length;
-    $('[data-count-total]').textContent = L.count(nc, list.length - nc);
+    /* 오른쪽 위 「사례 n건 · 영상 n편」은 2026-12-16 사용자 요청으로 지움 */
     /* 선택지 옆 개수 (그 조건을 고르면 몇 개가 되는지) */
     $$('[data-count]').forEach(function (em) {
       var kv = em.dataset.count.split(':'), k = kv[0], v = kv[1];
