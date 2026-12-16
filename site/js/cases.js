@@ -1,4 +1,6 @@
-/* 시공 사례: 사진 사례 + 영상을 왼쪽 필터로 함께 거른다. 조건은 주소(?part=roof&building=apt)에 남긴다. */
+/* 시공 사례: 사진 사례 + 영상을 왼쪽 필터로 함께 거른다. 조건은 주소(?method=roofguard&building=apt)에 남긴다.
+   왼쪽 첫 묶음은 공법(2026-12-11 사용자 요청, 부위 대신): 사진 사례는 적용 공법으로, 영상은 제목에 공법 이름이 나오는 것만.
+   부위(?part=roof)는 다른 쪽 링크로 들어올 때만 쓰이고, 위 「고른 조건」 칩으로 보이고 지울 수 있다 */
 (function () {
   'use strict';
   var root = document.querySelector('[data-cases]'); if (!root || !window.PT) return;
@@ -21,22 +23,30 @@
     chosen: '고른 조건', note: function (p) { return '신청서에 「' + p + '」이 미리 골라져 있습니다.'; }
   };
   var CASES = (window.PT_CASES || []).map(function (c, i) { return { kind: 'case', i: i, part: c.part, building: c.building, method: c.method, name: (EN && c.en) || c.name, img: c.img }; });
-  var VIDS = (window.PT_VIDEOS || []).map(function (v) { return { kind: 'video', id: v.id, part: v.topic, building: v.building, type: v.type, title: v.title, topic: v.topic }; });
+  var MNAME = { roofguard: '루프가드', wallterguard: '월터가드', penterguard: '펜터가드', roadguard: '로드가드', polyurea: '폴리우레아' };
+  var VIDS = (window.PT_VIDEOS || []).map(function (v) {
+    return { kind: 'video', id: v.id, part: v.topic, building: v.building, type: v.type, title: v.title, topic: v.topic,
+      methods: Object.keys(MNAME).filter(function (k) { return v.title.indexOf(MNAME[k]) > -1; }) };
+  });
   var ALL = CASES.concat(VIDS);
-  var state = { view: 'all', part: [], building: [], type: [] };
+  var state = { view: 'all', method: [], part: [], building: [], type: [] };
+  var KEYS = ['method', 'part', 'building', 'type'];
 
   /* 주소에서 조건 읽기 */
   var qs = new URLSearchParams(location.search);
   if (qs.get('view') === 'video' || qs.get('view') === 'case') state.view = qs.get('view');
-  ['part', 'building', 'type'].forEach(function (k) { if (qs.get(k)) state[k] = qs.get(k).split(','); });
+  KEYS.forEach(function (k) { if (qs.get(k)) state[k] = qs.get(k).split(','); });
+  state.method = state.method.filter(function (m) { return MNAME[m]; });
 
   function writeUrl() {
     var p = new URLSearchParams();
     if (state.view !== 'all') p.set('view', state.view);
-    ['part', 'building', 'type'].forEach(function (k) { if (state[k].length) p.set(k, state[k].join(',')); });
+    KEYS.forEach(function (k) { if (state[k].length) p.set(k, state[k].join(',')); });
     var s = p.toString(); history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
+  function byMethod(item, m) { return item.kind === 'case' ? item.method === m : item.methods.indexOf(m) > -1; }
   function match(item, skip) {
+    if (skip !== 'method' && state.method.length && !state.method.some(function (m) { return byMethod(item, m); })) return false;
     if (state.view === 'case' && item.kind !== 'case') return false;
     if (state.view === 'video' && item.kind !== 'video') return false;
     if (skip !== 'part' && state.part.length && state.part.indexOf(item.part) < 0) return false;
@@ -70,19 +80,23 @@
     /* 선택지 옆 개수 (그 조건을 고르면 몇 개가 되는지) */
     $$('[data-count]').forEach(function (em) {
       var kv = em.dataset.count.split(':'), k = kv[0], v = kv[1];
-      em.textContent = ALL.filter(function (x) { return match(x, k) && (k === 'type' ? x.type === v : x[k] === v); }).length;
+      em.textContent = ALL.filter(function (x) { return match(x, k) && (k === 'method' ? byMethod(x, v) : k === 'type' ? x.type === v : x[k] === v); }).length;
     });
     $$('input[type=checkbox]', root).forEach(function (inp) { inp.checked = state[inp.name].indexOf(inp.value) > -1; });
     $$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === state.view); });
     $$('[data-only="video"]').forEach(function (f) { f.hidden = state.view === 'case'; });
-    var n = state.part.length + state.building.length + state.type.length;
+    var n = state.method.length + state.part.length + state.building.length + state.type.length;
     $$('[data-filter-n]').forEach(function (s) { s.textContent = n ? '(' + n + ')' : ''; });
-    var names = { part: T.topic, building: L.building, type: T.type };
-    $('[data-chips]').innerHTML = (n ? '<span class="chips__label">' + L.chosen + '</span>' : '') + ['part', 'building', 'type'].map(function (k) {
+    var names = { method: L.method, part: T.topic, building: L.building, type: T.type };
+    $('[data-chips]').innerHTML = (n ? '<span class="chips__label">' + L.chosen + '</span>' : '') + KEYS.map(function (k) {
       return state[k].map(function (v) { return '<button type="button" data-chip="' + k + ':' + v + '">' + esc(names[k][v]) + ' ×</button>'; }).join('');
     }).join('');
     var cta = $('[data-cases-cta]');
-    if (cta) cta.href = 'contact.html' + (state.part.length === 1 ? '?' + (state.part[0] === 'ai' ? 'type=aireka' : 'part=' + state.part[0]) : '') + '#form';
+    if (cta) {
+      var q = state.part.length === 1 ? (state.part[0] === 'ai' ? 'type=aireka' : 'part=' + state.part[0]) : '';
+      if (state.method.length === 1) q += (q ? '&' : '') + 'method=' + state.method[0];
+      cta.href = 'contact.html' + (q ? '?' + q : '') + '#form';
+    }
     var note = $('[data-cases-note]');
     if (note) { note.hidden = state.part.length !== 1; note.textContent = state.part.length === 1 ? L.note(T.topic[state.part[0]]) : ''; }
     writeUrl();
@@ -96,7 +110,7 @@
   root.addEventListener('click', function (e) {
     var v = e.target.closest('[data-view]'); if (v) { state.view = v.dataset.view; if (state.view === 'case') state.type = []; render(); }
     var c = e.target.closest('[data-chip]'); if (c) { var kv = c.dataset.chip.split(':'); state[kv[0]].splice(state[kv[0]].indexOf(kv[1]), 1); render(); }
-    if (e.target.closest('[data-reset]')) { state.part = []; state.building = []; state.type = []; render(); }
+    if (e.target.closest('[data-reset]')) { state.method = []; state.part = []; state.building = []; state.type = []; render(); }
     var cc = e.target.closest('[data-case]');
     if (cc) {
       var it = CASES[+cc.dataset.case];

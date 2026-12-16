@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "site"
-PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact"]
+PAGES = ["index", "technology", "cases", "about", "partner", "partner-inquiry", "contact", "faq", "project50"]
 
 L = {
     "ko": {
@@ -20,81 +20,102 @@ L = {
         "brand": "(주)펜테크",
         "skip": "본문 바로가기",
         "nav": [
-            ("technology", "기술공법", [
-                ("#roofguard", "루프가드", "지붕·옥상"), ("#wallterguard", "월터가드", "외벽"),
-                ("#penterguard", "펜터가드", "지하주차장"), ("#roadguard", "로드가드", "미끄럼방지"),
-                ("#polyurea", "폴리우레아", "방수재"), ("#aireka", "에어레카", "AI 균열 진단"),
-                ("#patent", "특허·인증", "")]),
-            ("cases", "시공 사례", [
-                ("", "전체 사례", ""), ("?part=roof", "지붕·옥상", ""), ("?part=wall", "외벽", ""),
-                ("?part=floor", "바닥·주차장", ""), ("?view=video", "영상으로 보기", "")]),
+            # 대단원 순서 회사 소개 / 기술공법 / 시공 사례 / 자주 묻는 질문 / 협력기업 (2026-12-12 사용자 결정:
+            # 시방서·자료는 자주 묻는 질문 쪽 왼쪽 탭으로 합치고, 협력기업을 회사 소개에서 꺼냄)
             ("about", "회사 소개", [
-                ("#ceo", "CEO 인사말", ""), ("#company", "회사 소개", ""), ("#history", "연혁", ""),
-                ("#vision", "회사비전·ESG", ""), ("partner.html#list", "협력기업", ""),
-                ("partner-inquiry.html", "협약 문의", "")]),
+                ("page", "", "회사 소개", ""),
+                ("toc", "#ceo", "CEO 인사말", ""), ("toc", "#company", "회사 개요", ""), ("toc", "#history", "연혁", ""),
+                ("toc", "#vision", "회사비전·ESG", "")]),
+            # 메가메뉴 (2026-12-11 안 1 → 2026-12-12 안 3): 칸에는 쪽 구조만. 종류 = page(페이지, 덧말 partners/faq/gloss면 숫자)
+            # · item(공법 목록) · toc(같은 쪽 목차) · view(영상 보기) · btn(신청서). 부위·위치 바로가기는 각 쪽 왼쪽 필터·탭에서만
+            ("technology", "기술공법", [
+                ("item", "#roofguard", "루프가드", "지붕·옥상"), ("item", "#wallterguard", "월터가드", "외벽"),
+                ("item", "#penterguard", "펜터가드", "지하주차장"), ("item", "#roadguard", "로드가드", "미끄럼방지"),
+                ("item", "#polyurea", "폴리우레아", "방수재"), ("item", "#aireka", "에어레카", "AI 균열 진단"),
+                ("item", "#patent", "특허·인증", "원본 보기")]),
+            ("cases", "시공 사례", [
+                ("page", "", "전체 사례 보기", ""),
+                ("view", "?view=video", "영상으로 보기", "")]),
+            ("faq", "자주 묻는 질문", [
+                ("page", "", "질문 전체 보기", "faq"),
+                ("page", "?cat=gloss", "방수 용어 풀이", "gloss"),
+                ("page", "?cat=docs", "시방서·자료", "")]),
+            ("partner", "협력기업", [
+                ("page", "", "협력기업 찾기", "partners"),
+                ("btn", "partner-inquiry.html", "협약 문의하기", "")]),
         ],
         "cta": "시공 문의", "search": "검색", "yt": "옥상남TV 유튜브 채널 (새 창)", "menu": "메뉴", "close": "닫기",
         "lang_title": "English",
-        "mega_blank": "전체 메뉴",
+        "mega_blank": "전체 메뉴", "partners_n": "전국 {n}곳", "faq_n": "{n}개",
         "side_title": "상담 전화", "side_text": "현장에 맞는 정확한 상담으로 최적의 시공 해법을 제안합니다.",
-        "pv_title": "옥상남TV 추천 영상", "pv_channel": "옥상남TV 채널 가기", "new": "새창",
-        "strip_text": "<strong>에어레카 프로젝트 50</strong> 2027년 외벽 보수·재도장 계획 단지 50곳에 AI 균열 진단 1차 무료",
-        "strip_btn": "영상 보기", "strip_apply": "신청 문의", "strip_today": "오늘 하루 보지 않기", "strip_close": "배너 닫기",
+        "new": "새창",
+        "strip_text": "<strong>2027 에어레카 50 프로젝트</strong><span>외벽 균열 진단 무료 신청하기</span>",
+        "strip_apply": "무료 진단 신청", "strip_close": "배너 닫기",
         "search_label": "사이트 검색", "search_ph": "예: 옥상 누수, 외벽 균열, 지하주차장",
         "search_hint": "많이 찾는 말", "search_words": ["옥상 누수", "외벽 균열", "지하주차장", "재도장", "에어레카", "특허"],
-        "footer_nav": [("technology.html", "기술공법"), ("cases.html", "시공 사례"), ("about.html", "회사 소개"),
-                       ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
+        "footer_nav": [("about.html", "회사 소개"), ("technology.html", "기술공법"), ("cases.html", "시공 사례"),
+                       ("faq.html", "자주 묻는 질문"), ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
         "addr": [("본사·기업부설연구소", "인천광역시 서해구 보도진로73번길 10"), ("제2공장", "인천광역시 서해구 백범로810번길 27-1"),
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
-        "fs": "글자 크게", "fs_down": "글자 보통 크기로", "fs_group": "글자 크기", "fs_glyph": "가", "blog": "네이버 블로그", "blog_new": "네이버 블로그 (새 창)",
+        "fs_group": "글자 크기", "fs_names": ["글자 보통", "글자 크게", "글자 아주 크게"], "fs_glyph": "가",
+        "tel_hours": '전화 상담', "blog": "네이버 블로그", "blog_new": "네이버 블로그 (새 창)",
         "note": "이 사이트는 상명대학교 「웹프로그래밍 및 AI 에이전트 활용」 기말 프로젝트로 만든 리뉴얼 시안입니다. 내용과 사진의 출처는 pentech.kr과 옥상남TV이며, 문의 양식은 실제로 전송되지 않습니다.",
-        "mbar_tel": "전화 상담",
+        "mbar_tel": "전화 상담", "mbar_kakao": "카카오톡 상담", "mbar_ptel": "협약 상담 전화", "mbar_pform": "협약 문의",
     },
     "en": {
         "lang": "en", "other": "ko", "other_label": "KR", "cur_label": "EN",
         "brand": "Pentech Co., Ltd.",
         "skip": "Skip to content",
         "nav": [
-            ("technology", "Technology", [
-                ("#roofguard", "Roof Guard", "Roofs"), ("#wallterguard", "Wallter Guard", "Walls"),
-                ("#penterguard", "Penter Guard", "Parking"), ("#roadguard", "Road Guard", "Anti-slip"),
-                ("#polyurea", "Polyurea", "Coating"), ("#aireka", "AIREKA", "AI crack check"),
-                ("#patent", "Patents", "")]),
-            ("cases", "Projects", [
-                ("", "All projects", ""), ("?part=roof", "Roofs", ""), ("?part=wall", "Walls", ""),
-                ("?part=floor", "Floors & parking", ""), ("?view=video", "Videos", "")]),
             ("about", "About", [
-                ("#ceo", "CEO message", ""), ("#company", "Company", ""), ("#history", "History", ""),
-                ("#vision", "Vision & ESG", ""), ("partner.html#list", "Partners", ""),
-                ("partner-inquiry.html", "Partnership inquiry", "")]),
+                ("page", "", "About", ""),
+                ("toc", "#ceo", "CEO message", ""), ("toc", "#company", "Company", ""), ("toc", "#history", "History", ""),
+                ("toc", "#vision", "Vision & ESG", "")]),
+            ("technology", "Technology", [
+                ("item", "#roofguard", "Roof Guard", "Roofs"), ("item", "#wallterguard", "Wallter Guard", "Walls"),
+                ("item", "#penterguard", "Penter Guard", "Parking"), ("item", "#roadguard", "Road Guard", "Anti-slip"),
+                ("item", "#polyurea", "Polyurea", "Coating"), ("item", "#aireka", "AIREKA", "AI crack check"),
+                ("item", "#patent", "Patents", "Certificates")]),
+            ("cases", "Projects", [
+                ("page", "", "All projects", ""),
+                ("view", "?view=video", "Videos", "")]),
+            ("faq", "FAQ", [
+                ("page", "", "All questions", "faq"),
+                ("page", "?cat=docs", "Specs & documents", "")]),
+            ("partner", "Partners", [
+                ("page", "", "Find a partner", "partners"),
+                ("btn", "partner-inquiry.html", "Partner inquiry", "")]),
         ],
         "cta": "Request a Quote", "search": "Search", "yt": "RoofmanTV YouTube channel (new window)", "menu": "Menu", "close": "Close",
         "lang_title": "한국어",
-        "mega_blank": "All menus",
+        "mega_blank": "All menus", "partners_n": "{n} nationwide", "faq_n": "{n}",
         "side_title": "Talk to us", "side_text": "Tell us about the building and the problem. We reply with an inspection plan and a repair proposal.",
-        "pv_title": "RoofmanTV picks", "pv_channel": "Open RoofmanTV channel", "new": "New tab",
-        "strip_text": "<strong>AIREKA Project 50</strong> Free first AI crack inspection for 50 complexes repainting in 2027",
-        "strip_btn": "Watch video", "strip_apply": "Apply", "strip_today": "Hide for today", "strip_close": "Close banner",
+        "new": "New tab",
+        "strip_text": "<strong>2027 AIREKA 50 Project</strong><span>Apply for a free wall-crack inspection</span>",
+        "strip_apply": "Apply for free inspection", "strip_close": "Close banner",
         "search_label": "Search this site", "search_ph": "e.g. roof leak, wall cracks, parking garage",
         "search_hint": "Popular", "search_words": ["roof leak", "wall cracks", "parking", "repainting", "AIREKA", "patent"],
-        "footer_nav": [("technology.html", "Technology"), ("cases.html", "Projects"), ("about.html", "About"),
-                       ("partner.html", "Partners"), ("contact.html", "Request a Quote")],
+        "footer_nav": [("about.html", "About"), ("technology.html", "Technology"), ("cases.html", "Projects"),
+                       ("faq.html", "FAQ"), ("partner.html", "Partners"), ("contact.html", "Request a Quote")],
         "addr": [("Head office & R&D center", "10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Plant 2", "27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Phone (Korea only)", "1599-7041")],
-        "fs": "Larger text", "fs_down": "Normal text size", "fs_group": "Text size", "fs_glyph": "A", "blog": "Naver blog (Korean)", "blog_new": "Naver blog in Korean (new window)",
+        "fs_group": "Text size", "fs_names": ["Normal text", "Large text", "Extra-large text"], "fs_glyph": "A",
+        "tel_hours": 'Phone (in Korea)', "blog": "Naver blog (Korean)", "blog_new": "Naver blog in Korean (new window)",
         "note": "This site is a redesign prototype made for the Sangmyung University course “Web Programming and AI Agents”. Content and photos come from pentech.kr and RoofmanTV. Forms are not sent anywhere.",
-        "mbar_tel": "",
+        "mbar_tel": "", "mbar_kakao": "", "mbar_ptel": "", "mbar_pform": "Partner inquiry",
     },
 }
 
 TITLES = {
     "ko": {"index": "(주)펜테크 | 지붕·외벽·바닥 방수와 AI 균열 진단",
            "technology": "기술공법 | (주)펜테크", "cases": "시공 사례 | (주)펜테크", "about": "회사 소개 | (주)펜테크",
-           "partner": "협력기업 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크"},
+           "partner": "협력기업 | (주)펜테크", "partner-inquiry": "협약 문의 | (주)펜테크", "contact": "시공 문의 | (주)펜테크",
+           "faq": "자주 묻는 질문 | (주)펜테크", "project50": "2027 에어레카 50 프로젝트 | (주)펜테크"},
     "en": {"index": "Pentech | Waterproofing for roofs, walls and floors, plus AI crack inspection",
            "technology": "Technology | Pentech", "cases": "Projects | Pentech", "about": "About | Pentech",
-           "partner": "Partners | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech"},
+           "partner": "Partners | Pentech", "partner-inquiry": "Partnership inquiry | Pentech", "contact": "Request a Quote | Pentech",
+           "faq": "FAQ | Pentech", "project50": "2027 AIREKA 50 Project | Pentech"},
 }
 DESC = {
     "ko": "옥상·지붕, 외벽, 지하주차장 바닥의 누수와 균열을 특허 공법으로 고치고, 드론·AI 진단 에어레카로 균열을 데이터로 관리하는 건물 보수 전문 기업 (주)펜테크.",
@@ -110,6 +131,8 @@ ICON = {
     "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>',
 }
 YT_CHANNEL = "https://www.youtube.com/@roofmanTV"
+# 카카오톡 '에어레카' 채널 (옥상남TV 안내 기준, 2026-12-11 사용자 확인)
+KAKAO = "https://pf.kakao.com/_KAxieX"
 # 링크를 카톡·디스코드 등에 붙였을 때 나오는 미리보기 그림: pentech.kr 공식 OG 이미지(흰 바탕에 로고 원본, 1200x630).
 # 미리보기는 절대 주소만 읽으므로 파비콘처럼 pentech.kr 파일을 그대로 가리킨다.
 OG_IMAGE = "https://www.pentech.kr/images/common/og_img_site.png"
@@ -120,67 +143,94 @@ OG_ALT = {"ko": "(주)펜테크 로고", "en": "Pentech logo"}
 def ver(rel: str) -> str:
     """CSS·JS 주소 뒤 ?v=내용 해시 8자리. 고치면 주소가 바뀌어 미리보기·브라우저가 옛 파일을 쓰지 않는다 (2026-12-10)."""
     import hashlib
-    return hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]
+    # 줄바꿈(CRLF/LF)을 통일한 뒤 계산: Windows·리눅스 어디서 빌드해도 같은 해시 (2026-12-11)
+    return hashlib.md5((OUT / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+
+def data_counts() -> dict:
+    """메뉴에 붙는 숫자: 협력기업 수, 질문 수, 용어 수 (data.js에서 셈)."""
+    import json
+    js = (OUT / "js" / "data.js").read_text(encoding="utf-8")
+    arr = lambda name: json.loads(re.search(r"window\." + name + r" = (\[.*?\]);\s*$", js, re.M).group(1))
+    n: dict = {}
+    n["partners"] = len(arr("PT_PARTNERS"))
+    # 자주 묻는 질문: 문제 위치별 묶음 건수 (비용·기간·보증은 PT_FAQ_COST 전체)
+    for lang, sfx in (("ko", ""), ("en", "_EN")):
+        cost = len(arr("PT_FAQ_COST" + sfx))
+        for key, _name, idx in arr("PT_FAQ_GROUPS" + sfx):
+            n[f"faq:{key}:{lang}"] = cost if key == "cost" else len(idx)
+        n[f"faq:{lang}"] = sum(v for k, v in n.items() if k.startswith("faq:") and k.endswith(":" + lang) and k.count(":") == 2)
+    # 방수 용어 풀이 탭의 용어 수 (faq.js와 같은 방법: 원문 '용어' 질문 답의 " - 용어 : 설명")
+    faq = arr("PT_FAQ")
+    n["gloss:ko"] = sum(1 for i in arr("PT_FAQ_GLOSS") for seg in re.split(r"(?:^|\s)- ", faq[i]["a"]) if re.match(r"^(.+?)\s:\s", seg))
+    return n
+
+
+ICON_PLAY = '<svg class="mega__ico mega__ico--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>'
+
+
+def menu_body(t: dict, key: str, items: list, counts: dict, mobile: bool = False) -> str:
+    """메가메뉴 한 칸·모바일 메뉴 한 묶음의 속. 같은 종류가 이어지면 한 덩어리(목록·목차)로 묶는다."""
+    cnt = lambda x: counts.get(f"{x}:{t['lang']}", counts.get(x, ""))
+    out, i = "", 0
+    while i < len(items):
+        kind, tgt, name, extra = items[i]
+        if kind in ("item", "toc"):
+            run = []
+            while i < len(items) and items[i][0] == kind:
+                run.append(items[i]); i += 1
+            if kind == "item":
+                lis = "".join(f'<li><a href="{href(g, key)}">{n}<i>{x}</i></a></li>' for _, g, n, x in run)
+                out += f'<ul class="mega__list">{lis}</ul>'
+            else:
+                lis = "".join(f'<li><a href="{href(g, key)}">{n}</a></li>' for _, g, n, _x in run)
+                out += f'<ul class="mega__toc">{lis}</ul>'
+            continue
+        if kind == "page":
+            sub = (f'<i class="num">{t["partners_n"].format(n=counts["partners"])}</i>' if extra == "partners"
+                   else f'<i class="num">{t["faq_n"].format(n=cnt(extra))}</i>' if extra in ("faq", "gloss") else "")
+            out += f'<a class="mega__page" href="{href(tgt, key)}">{name}{sub}</a>'
+        elif kind == "view":
+            out += f'<a class="mega__view" href="{href(tgt, key)}">{ICON_PLAY}{name}</a>'
+        elif kind == "btn":
+            out += f'<a class="mega__btn" href="{href(tgt, key)}">{name}</a>'
+        i += 1
+    return out
+
 
 def href(target: str, page: str) -> str:
-    """메가메뉴 항목 주소: '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
+    """메가메뉴 항목 주소: ''은 그 페이지, '#x'는 해당 페이지 안 위치, '?x'는 필터, 'a.html#x'는 그대로."""
     if target.endswith(".html") or ".html#" in target:
         return target
     return f"{page}.html{target}"
 
 
-def fs_pair(t: dict) -> str:
-    """글자 크기 [가-][가+] 두 버튼 (2026-12-10 사용자 요청). 지금 크기 쪽 버튼은 눌린 상태로 잠긴다(main.js)."""
+def fs3(t: dict) -> str:
+    """글자 크기 3단계 [가][가][가] (공3, 2026-12-11): 모든 페이지 헤더에. 고른 단계는 페이지를 옮겨도 유지(main.js)."""
     g = t["fs_glyph"]
-    return (f'<div class="fs-pair" role="group" aria-label="{t["fs_group"]}">'
-            f'<button class="fs-btn" type="button" data-fs="md" aria-label="{t["fs_down"]}" title="{t["fs_down"]}">{g}<span aria-hidden="true">&minus;</span></button>'
-            f'<button class="fs-btn" type="button" data-fs="lg" aria-label="{t["fs"]}" title="{t["fs"]}">{g}<span aria-hidden="true">+</span></button>'
-            '</div>')
+    btns = "".join(f'<button type="button" data-fs="{k}" aria-pressed="{"true" if k == 0 else "false"}" aria-label="{n}" title="{n}">{g}</button>'
+                   for k, n in enumerate(t["fs_names"]))
+    return f'<div class="fs3" role="group" aria-label="{t["fs_group"]}"><span class="fs3__label" aria-hidden="true">{t["fs_group"]}</span><div class="fs3__grp">{btns}</div></div>'
 
 
 def header(lang: str, page: str) -> str:
     t = L[lang]
     other_href = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
     gnb = "".join(
-        f'<a class="gnb__link{" is-current" if key == page or (page.startswith("partner") and key == "about") else ""}" '
+        f'<a class="gnb__link{" is-current" if key == page or (page == "partner-inquiry" and key == "partner") else ""}" '
         f'href="{key}.html" data-col="{i}"{" aria-current=\"page\"" if key == page else ""}>{label}</a>'
         for i, (key, label, _) in enumerate(t["nav"]))
-    cols = ""
-    for i, (key, label, items) in enumerate(t["nav"]):
-        links = ""
-        for tgt, name, sub in items:
-            extra = ' data-preview="videos"' if "view=video" in tgt else ""
-            links += f'<li><a href="{href(tgt, key)}"{extra}>{name}{f"<i>{sub}</i>" if sub else ""}</a></li>'
-        cols += f'<ul class="mega__col" data-col="{i}" aria-label="{label}">{links}</ul>'
-    side = f'''<div class="mega__side">
-      <div data-side="default">
-        <h3>{t["side_title"]}</h3>
-        <a class="mega__call num" href="tel:15997041">1599-7041</a>
-        <p>{t["side_text"]}</p>
-        <a class="btn btn--action btn--sm" href="contact.html#form">{t["cta"]}</a>
-      </div>
-      <div data-side="videos" hidden>
-        <h3>{t["pv_title"]}</h3>
-        <ul class="mega__videos" data-mega-videos></ul>
-        <a class="mega__channel" href="{YT_CHANNEL}" target="_blank" rel="noopener">{t["pv_channel"]} <span class="tag tag--new">{t["new"]}</span></a>
-      </div>
-    </div>'''
+    counts = data_counts()
+    cols = "".join(
+        f'<div class="mega__col" data-col="{i}" role="group" aria-label="{label}">{menu_body(t, key, items, counts)}</div>'
+        for i, (key, label, items) in enumerate(t["nav"]))
+    # 띠 배너 (2026-12-14 버전 2): 한 줄, 누르면 「50 프로젝트 신청」 쪽으로. 닫기 단추 없음
     strip = f'''<div class="strip" data-strip>
-  <div class="wrap strip__in">
-    <img class="strip__thumb" src="https://i.ytimg.com/vi/b615Dmhrm4k/mqdefault.jpg" alt="" width="72" height="40" loading="lazy">
-    <p class="strip__text"><a href="contact.html?type=project50#form" style="color:inherit;text-decoration:none">{t["strip_text"]}</a></p>
-    <button class="btn btn--ghost strip__btn" type="button" data-video="b615Dmhrm4k">{t["strip_btn"]}</button>
-    <a class="btn btn--ghost strip__btn" href="contact.html?type=project50#form">{t["strip_apply"]}</a>
-    <div class="strip__tools">
-      <button class="strip__today" type="button" data-strip-today>{t["strip_today"]}</button>
-      <button class="strip__close" type="button" data-strip-close aria-label="{t["strip_close"]}">{ICON["x"]}</button>
-    </div>
-  </div>
+  <div class="wrap strip__in"><a class="strip__link" href="project50.html">{t["strip_text"]}</a></div>
 </div>'''
-    mnav_groups = ""
-    for key, label, items in t["nav"]:
-        lis = "".join(f'<li><a href="{href(tgt, key)}">{name}</a></li>' for tgt, name, _ in items)
-        mnav_groups += f'<div class="mnav__group"><a href="{key}.html">{label}</a><ul>{lis}</ul></div>'
+    # 모바일 메뉴도 같은 구조 (묶음 제목은 글자만, 페이지로 가는 링크는 속에 있음)
+    mnav_groups = "".join(
+        f'<div class="mnav__group mnav__group--{key}" role="group" aria-label="{label}"><p class="mnav__title">{label}</p>{menu_body(t, key, items, counts, mobile=True)}</div>'
+        for key, label, items in t["nav"])
     words = "".join(f'<button type="button" data-q="{w}">{w}</button>' for w in t["search_words"])
     return f'''<a class="skip" href="#main">{t["skip"]}</a>
 {strip}
@@ -189,18 +239,16 @@ def header(lang: str, page: str) -> str:
     <div class="header__logo"><a href="index.html"><img src="{'../' if lang == 'en' else ''}img/logo.webp" alt="{t["brand"]}" width="154" height="40"></a></div>
     <nav class="gnb" aria-label="{'주 메뉴' if lang == 'ko' else 'Main'}" data-gnb>{gnb}</nav>
     <div class="util">
-      <a class="btn btn--action" href="contact.html#form">{t["cta"]}</a>
       <button class="icon-btn" type="button" data-search-open aria-label="{t["search"]}" title="{t["search"]}">{ICON["search"]}</button>
-      <a class="icon-btn icon-btn--yt" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="{t["yt"]}">{ICON["yt"]}</a>
-      <a class="icon-btn icon-btn--lang" href="{other_href}" hreflang="{t["other"]}" lang="{t["other"]}" title="{t["lang_title"]}" data-lang-link>{ICON["globe"]}<span aria-hidden="true">{t["cur_label"]}</span><span class="sr-only">{t["lang_title"]}</span></a>
-      <button class="icon-btn menu-btn" type="button" data-mnav-open aria-label="{t["menu"]}" aria-expanded="false">{ICON["menu"]}</button>
+      <a class="util__tel num" href="tel:15997041" aria-label="{t["tel_hours"]} 1599-7041">{ICON["phone"]}<span>1599-7041</span></a>
+      <a class="btn btn--action" href="contact.html#form">{t["cta"]}</a>
+      <button class="menu-btn" type="button" data-mnav-open aria-expanded="false">{t["menu"]}</button>
     </div>
   </div>
   <div class="mega" data-mega>
     <div class="wrap mega__in">
-      <div class="mega__col mega__col--blank" aria-hidden="true">{t["mega_blank"]}</div>
+      <div class="mega__col mega__col--blank" aria-hidden="true"></div>
       {cols}
-      {side}
     </div>
   </div>
 </header>
@@ -214,7 +262,6 @@ def header(lang: str, page: str) -> str:
     <div class="mnav__tools">
       <a class="btn btn--line btn--sm" href="{other_href}" hreflang="{t["other"]}">{ICON["globe"]} {t["other_label"]}</a>
       <a class="btn btn--line btn--sm" href="{YT_CHANNEL}" target="_blank" rel="noopener">YouTube</a>
-      {fs_pair(t)}
     </div>
   </div>
 </div>
@@ -237,11 +284,21 @@ def footer(lang: str, page: str) -> str:
     t = L[lang]
     nav = "".join(f'<a href="{h}">{n}</a>' for h, n in t["footer_nav"])
     info = "".join(f"<p><b>{a}</b> {b}</p>" for a, b in t["addr"])
-    if lang == "ko":
-        mbar = f'''<div class="mbar"><a class="btn btn--line" href="tel:15997041">{ICON["phone"]}{t["mbar_tel"]}</a><a class="btn btn--action" href="contact.html#form">{t["cta"]}</a></div>'''
+    # 모바일 하단 바 (공4, 2026-12-11): 페이지에 맞게. 같은 행동을 두 번 보여 주지 않는다
+    # 기본 = 전화 상담 + 시공 문의 / 시공 문의 = 전화 + 카카오톡 / 협약 문의 = 협약 상담 전화 + 협약 문의
+    tel = lambda label: f'<a class="btn btn--line" href="tel:15997041">{ICON["phone"]}{label}</a>'
+    if lang == "ko" and page == "contact":
+        mbar = f'<div class="mbar">{tel(t["mbar_tel"])}<a class="btn btn--kakao" href="{KAKAO}" target="_blank" rel="noopener">{t["mbar_kakao"]}</a></div>'
+    elif lang == "ko" and page == "partner-inquiry":
+        mbar = f'<div class="mbar">{tel(t["mbar_ptel"])}<a class="btn btn--action" href="#form">{t["mbar_pform"]}</a></div>'
+    elif lang == "ko":
+        mbar = f'<div class="mbar">{tel(t["mbar_tel"])}<a class="btn btn--action" href="contact.html#form">{t["cta"]}</a></div>'
+    elif page in ("contact", "partner-inquiry"):
+        mbar = ""  # 영어판: 한국 안에서만 걸리는 전화·카카오톡은 빼고, 양식 쪽에서는 같은 버튼을 반복하지 않는다
     else:
-        mbar = f'''<div class="mbar mbar--one"><a class="btn btn--action" href="contact.html#form">{t["cta"]}</a></div>'''
+        mbar = f'<div class="mbar mbar--one"><a class="btn btn--action" href="contact.html#form">{t["cta"]}</a></div>'
     pre = "../" if lang == "en" else ""
+    other = (f"../{page}.html" if lang == "en" else f"en/{page}.html")
     return f'''<footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -250,9 +307,9 @@ def footer(lang: str, page: str) -> str:
     </div>
     <div class="footer__info">{info}</div>
     <div class="footer__tools">
-      {fs_pair(t)}
-      <a class="tool-ico" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}" title="YouTube">{ICON["yt"]}</a>
-      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}" title="{t["blog"]}"><img src="{pre}img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
+      <a class="tool-btn" href="{YT_CHANNEL}" target="_blank" rel="noopener" aria-label="{t["yt"]}">YouTube</a>
+      <a class="tool-btn" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="{t["blog_new"]}"><img src="{pre}img/naver-blog.png" alt="" width="20" height="20" loading="lazy">{t["blog"]}</a>
+      <a class="tool-btn" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" data-lang-link>{ICON["globe"]}{t["lang_title"]}</a>
     </div>
     <p class="footer__note">{t["note"]}</p>
     <p class="footer__note">© Pentech Co., Ltd.</p>
@@ -272,7 +329,8 @@ def page_html(lang: str, page: str, body: str) -> str:
     pre = "../" if lang == "en" else ""
     alt_ko = f'{"../" if lang == "en" else ""}{page}.html'
     alt_en = f'{"" if lang == "en" else "en/"}{page}.html'
-    extra_js = {"cases": ["cases.js"], "contact": ["forms.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"]}.get(page, [])
+    extra_js = {"cases": ["cases.js"], "contact": ["forms.js", "faq.js"], "partner": ["partner.js"], "partner-inquiry": ["forms.js"],
+                "faq": ["faq.js"], "project50": ["forms.js"]}.get(page, [])
     scripts = "".join(f'<script src="{pre}js/{s}?v={ver('js/' + s)}" defer></script>' for s in ["data.js", "main.js"] + extra_js)
     if page == "partner":  # 지도: Leaflet 1.9.4 (cdnjs)
         scripts = ('<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">'
@@ -298,8 +356,9 @@ def page_html(lang: str, page: str, body: str) -> str:
 <link rel="alternate" hreflang="ko" href="{alt_ko}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="{pre}css/tokens.css?v={ver("css/tokens.css")}">
 <link rel="stylesheet" href="{pre}css/style.css?v={ver("css/style.css")}">
 {scripts}
@@ -315,6 +374,21 @@ def page_html(lang: str, page: str, body: str) -> str:
 '''
 
 
+def project50_form(lang: str) -> str:
+    """50 프로젝트 쪽 신청서 = 시공 문의 쪽 신청서 그대로 (2026-12-14). 문의 종류 「50 프로젝트」·부위 「외벽」을 골라 두어
+    forms.js가 2단계부터 연다. 한 곳(contact.html)만 고치면 두 쪽이 같이 바뀐다."""
+    src = (ROOT / lang / "contact.html").read_text(encoding="utf-8")
+    i = src.index('<div class="wrap form-layout">')
+    j = src.index("</aside>", i)
+    j = src.index("</div>", j) + len("</div>")
+    form = src[i:j]
+    form = form.replace('value="construct" checked>', 'value="construct">')
+    for a, b in (('value="project50">', 'value="project50" checked>'), ('name="part" value="wall">', 'name="part" value="wall" checked>')):
+        assert form.count(a) == 1, a
+        form = form.replace(a, b)
+    return form
+
+
 def main():
     for lang in ("ko", "en"):
         out_dir = OUT if lang == "ko" else OUT / "en"
@@ -324,6 +398,8 @@ def main():
             if not src.exists():
                 continue
             body = src.read_text(encoding="utf-8")
+            if page == "project50":
+                body = body.replace("<!--FORM-->", project50_form(lang))
             if lang == "en":
                 body = body.replace('src="img/', 'src="../img/')
                 body = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ', '.join('../' + c if c.startswith('img/') else c for c in m.group(1).split(', ')) + '"', body)  # 영어판 srcset 경로도

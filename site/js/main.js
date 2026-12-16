@@ -1,5 +1,5 @@
 /* 펜테크 리뉴얼 공통 스크립트
-   띠 배너, 헤더(메가메뉴), 모바일 메뉴, 검색, 글자 크기, 탭, 영상 카드·창, 시즌 팝업, FAQ */
+   띠 배너, 헤더(메가메뉴), 모바일 메뉴, 검색, 글자 크기, 탭, 영상 카드·창, 시즌 팝업 (자주 묻는 질문은 faq.js) */
 (function () {
   'use strict';
   var html = document.documentElement;
@@ -52,6 +52,34 @@
     var pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
     PT.scrollToY(el.getBoundingClientRect().top + window.pageYOffset - pad);
   };
+  /* ---- 다른 쪽 버튼으로 #form(시공 문의)·공법 탭에 들어올 때 도착 자리 (2026-12-14 사용자 요청)
+     브라우저가 쪽을 다 읽은 뒤 # 자리로 한 번 더 내리거나, 앞 쪽에서 굴리던 관성 스크롤이 이어져 너무 내려간 채 열리던 것을 고친다.
+     머리 바로 아래 24px에 시작 줄(신청서 단계 막대, 공법 목록)이 오게 맞추고, 다 읽힐 때까지 다시 맞춘다. 사용자가 손대면 멈춘다. ---- */
+  PT.landY = function (el) {
+    var hh = parseFloat(getComputedStyle(html).getPropertyValue('--pt-header-h-small')) || 72;
+    return Math.max(0, Math.round(el.getBoundingClientRect().top + window.pageYOffset - hh - 24));
+  };
+  (function () {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (!el) return;
+    if (el.getAttribute('role') === 'tabpanel') el = el.closest('.sl') || el;
+    else if (id !== 'form') return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    var t0 = Date.now(), done = false;
+    var land = function () { if (!done) window.scrollTo({ top: PT.landY(el), behavior: 'instant' }); };
+    var quit = function () {
+      done = true; window.removeEventListener('wheel', wheel);
+      ['touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.removeEventListener(ev, quit); });
+    };
+    /* 열리고 0.5초 안의 휠은 앞 쪽에서 이어진 관성으로 본다 */
+    var wheel = function (e) { if (Date.now() - t0 < 500) { e.preventDefault(); land(); } else quit(); };
+    window.addEventListener('wheel', wheel, { passive: false });
+    ['touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, quit, { passive: true }); });
+    land();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+    window.addEventListener('load', function () { setTimeout(land, 0); setTimeout(land, 250); });
+  })();
+
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip')) return;
@@ -64,24 +92,8 @@
     else PT.scrollToEl(el);
   });
 
-  /* ---- 글자 크기 [가+][가-]: 지금 크기 쪽 버튼은 눌린 상태(더 누를 수 없음) ---- */
-  if (store('pt-fs') === 'lg') html.classList.add('fs-lg');
-  function syncFs() {
-    var lg = html.classList.contains('fs-lg');
-    $$('[data-fs]').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.fs === 'lg') === lg); });
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-fs]'); if (!b) return;
-    html.classList.toggle('fs-lg', b.dataset.fs === 'lg'); store('pt-fs', b.dataset.fs); syncFs();
-  });
-
-  /* ---- 띠 배너 ---- */
-  var strip = $('[data-strip]');
-  if (strip) {
-    if (store('pt-strip-hide') === today()) strip.hidden = true;
-    $('[data-strip-close]', strip).addEventListener('click', function () { strip.hidden = true; });
-    $('[data-strip-today]', strip).addEventListener('click', function () { store('pt-strip-hide', today()); strip.hidden = true; });
-  }
+  /* 글자 크기 단추·띠 배너 닫기는 버전 2(2026-12-14)에서 뺐다. 예전에 고른 글자 크기가 남아 있지 않게 지운다 */
+  try { localStorage.removeItem('pt-fs'); localStorage.removeItem('pt-strip-hide'); } catch (e) {}
 
   /* ---- 헤더: 스크롤 시 높이 줄이기 ---- */
   var header = $('[data-header]');
@@ -96,7 +108,7 @@
     cols.forEach(function (c) { c.classList.toggle('is-active', c.dataset.col === String(i)); });
   }
   function openMega(i) { clearTimeout(closeTimer); header.classList.add('is-open'); setActive(i); }
-  function closeMega() { header.classList.remove('is-open'); setActive(-1); showSide('default'); }
+  function closeMega() { header.classList.remove('is-open'); setActive(-1); }
   function laterClose() { clearTimeout(closeTimer); closeTimer = setTimeout(closeMega, 300); }
   gnbLinks.forEach(function (a) {
     a.addEventListener('mouseenter', function () { openMega(a.dataset.col); });
@@ -121,21 +133,6 @@
         if (e.key === 'ArrowDown') { e.preventDefault(); var first = $('.mega__col[data-col="' + a.dataset.col + '"] a'); if (first) first.focus(); }
       });
     });
-  }
-  /* 영상으로 보기에 올리면 오른쪽 칸을 썸네일로 바꾼다 */
-  function showSide(which) { $$('[data-side]').forEach(function (s) { s.hidden = s.dataset.side !== which; }); }
-  var pv = $('[data-preview="videos"]'), pvList = $('[data-mega-videos]'), pvFilled = false;
-  function fillPreview() {
-    if (pvFilled || !pvList || !window.PT_VIDEOS) return; pvFilled = true;
-    ['uxeToRFAPY8', '9_C5nbqkTNU', '36cPU5Ue2kc'].map(videoById).filter(Boolean).forEach(function (v) {
-      var li = document.createElement('li');
-      li.innerHTML = '<a href="https://www.youtube.com/watch?v=' + v.id + '" data-video="' + v.id + '"><img src="https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg" alt="" width="112" height="63" loading="lazy"><span>' + esc(v.title) + '</span></a>';
-      pvList.appendChild(li);
-    });
-  }
-  if (pv) {
-    ['mouseenter', 'focus'].forEach(function (ev) { pv.addEventListener(ev, function () { fillPreview(); showSide('videos'); }); });
-    $$('.mega__col a').forEach(function (a) { if (a !== pv) a.addEventListener('mouseenter', function () { showSide('default'); }); });
   }
 
   /* ---- 모바일 메뉴 ---- */
@@ -203,30 +200,71 @@
       '<a class="btn btn--action btn--sm" href="contact.html?' + partToQuery(v.topic) + '#form">' + T.ask + '</a>');
   });
 
-  /* ---- 메인 건물 단면: 층 표시판(지금 층만 켬) + 시공 전후 비교선 ---- */
-  var lift = $('[data-lift]');
-  if (lift) {
-    var liftLinks = $$('[data-lift-link]', lift), liftNow = $('[data-lift-now]', lift);
-    var floorEls = liftLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-    var liftAt = -1;
-    var pickFloor = function () {
-      var line = window.innerHeight * 0.4, cur = 0;
-      floorEls.forEach(function (f, k) { if (f && f.getBoundingClientRect().top <= line) cur = k; });
-      if (cur === liftAt) return;
-      liftAt = cur;
-      liftLinks.forEach(function (a, k) { if (k === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-      if (liftNow) liftNow.textContent = liftLinks[cur].dataset.code;
+  /* ---- 메인 버전 2 (2026-12-14): 지붕·외벽·바닥 장면 ----
+     넓고 높은 화면(1024px·700px 이상)에서는 장면 세 개가 화면에 고정된 채 스크롤한 만큼 옆으로 넘어간다.
+     그 밖에는 세로로 쌓이고, 화면 가운데를 지나는 장면을 고른다. 고른 장면의 단어만 남색, 시공 문의 버튼 글자·주소가 따라 바뀐다 */
+  var vt = $('[data-vt]');
+  if (vt) {
+    var vtPin = $('[data-vt-pin]', vt), vtRail = $('[data-vt-rail]', vt), vtTrack = $('[data-vt-track]', vt), vtCta = $('[data-vt-cta]', vt);
+    var vtScenes = $$('[data-vt-scene]', vt), vtWords = $$('[data-vt-word]', vt), vtN = vtScenes.length, vtCur = -1;
+    var vtMq = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
+    var hSmall = function () { return parseFloat(getComputedStyle(html).getPropertyValue('--pt-header-h-small')) || 72; };
+    var vtOn = function (i) {
+      if (i === vtCur) return; vtCur = i;
+      vtWords.forEach(function (w) { w.classList.toggle('is-on', +w.dataset.vtWord === i); });
+      var s = vtScenes[i]; s.classList.add('is-seen');
+      if (vtCta) { vtCta.textContent = s.dataset.cta; vtCta.setAttribute('href', s.dataset.href); }
     };
-    window.addEventListener('scroll', pickFloor, { passive: true });
-    window.addEventListener('resize', pickFloor);
-    pickFloor();
+    var vtPinned = function () { return vt.classList.contains('is-pinned'); };
+    var vtRange = function () { return vt.offsetHeight - vtPin.offsetHeight; };
+    var vtUpdate = function () {
+      if (!vtPinned()) return;
+      var p = Math.min(1, Math.max(0, (hSmall() - vt.getBoundingClientRect().top) / Math.max(1, vtRange())));
+      vtRail.style.setProperty('--vt-p', p.toFixed(4));
+      vtOn(Math.round(p * (vtN - 1)));
+    };
+    /* 외벽 사진의 균열 상자: 사진이 잘린 만큼 계산해 원본 사진 기준 자리(왼쪽 16%, 위 34%, 폭 9%, 높이 36%)에 둔다 */
+    var vtBox = function () {
+      $$('.vs__box', vt).forEach(function (b) {
+        var ph = b.parentNode, img = $('img', ph), W = ph.clientWidth, H = ph.clientHeight;
+        var iw = img.naturalWidth || +img.getAttribute('width'), ih = img.naturalHeight || +img.getAttribute('height');
+        var k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k, ox = (W - dw) / 2, oy = (H - dh) / 2;
+        b.style.left = (ox + 0.16 * dw) + 'px'; b.style.top = (oy + 0.34 * dh) + 'px';
+        b.style.width = (0.09 * dw) + 'px'; b.style.height = (0.36 * dh) + 'px';
+      });
+    };
+    var vtMode = function () {
+      vt.classList.toggle('is-pinned', vtMq.matches);
+      if (!vtMq.matches) vtRail.style.setProperty('--vt-p', '0');
+      vtUpdate(); vtBox();
+    };
+    var vtGo = function (i, smooth) {
+      var y = vt.getBoundingClientRect().top + window.scrollY - hSmall() + vtRange() * i / (vtN - 1) + 1;
+      window.scrollTo({ top: y, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+    };
+    if ('IntersectionObserver' in window) {
+      var vtIo = new IntersectionObserver(function (es) {
+        if (vtPinned()) return;
+        es.forEach(function (e) { if (e.isIntersecting) vtOn(+e.target.dataset.vtScene); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      vtScenes.forEach(function (s) { vtIo.observe(s); });
+    }
+    vtWords.forEach(function (w) {
+      w.addEventListener('click', function (e) { if (!vtPinned()) return; e.preventDefault(); vtGo(+w.dataset.vtWord, true); });
+    });
+    /* 고정된 동안 Tab으로 옆 장면의 링크에 가면 그 장면이 보이는 자리로 스크롤 */
+    vt.addEventListener('focusin', function (e) {
+      if (!vtPinned()) return;
+      var s = e.target.closest('[data-vt-scene]'); if (!s) return;
+      vtTrack.scrollLeft = 0;
+      if (+s.dataset.vtScene !== vtCur) vtGo(+s.dataset.vtScene, false);
+    });
+    window.addEventListener('scroll', vtUpdate, { passive: true });
+    window.addEventListener('resize', function () { vtUpdate(); vtBox(); });
+    window.addEventListener('load', vtBox);
+    if (vtMq.addEventListener) vtMq.addEventListener('change', vtMode); else vtMq.addListener(vtMode);
+    vtMode(); vtOn(0);
   }
-  $$('[data-ba]').forEach(function (box) {
-    var range = $('input', box);
-    var setPos = function () { box.style.setProperty('--pos', range.value + '%'); };
-    range.addEventListener('input', setPos);
-    setPos();
-  });
 
   /* ---- 특허증·인증서·상표등록증: 누르면 창에서 크게 ---- */
   document.addEventListener('click', function (e) {
@@ -238,7 +276,7 @@
   });
 
   /* ---- 스크롤 움직임: 화면에 들어오면 한 번만 부드럽게 올라온다. 움직임 줄이기 설정이면 하지 않는다 ---- */
-  var rvEls = $$('.rv, .fl');
+  var rvEls = $$('.rv');
   if (rvEls.length && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     html.classList.add('rv-on');
     var rvIo = new IntersectionObserver(function (entries) {
@@ -267,14 +305,15 @@
       });
       if (!found) return select(btns[0].getAttribute('aria-controls'));
       /* 탭을 누르면 탭 줄까지 천천히, 주소로 처음 열 때는 바로 */
-      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
-      var head = tabs.previousElementSibling, tabTop = (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
+      /* 탭 줄은 sticky라 offsetTop이 붙은 자리를 돌려준다 → 탭+본문 묶음(.sl) 바로 위 머리(.phead) 끝으로 원래 자리를 잰다 */
+      var box = tabs.closest('.sl'), head = (box || tabs).previousElementSibling;
+      var tabTop = box ? PT.landY(box) : (head ? head.offsetTop + head.offsetHeight : tabs.offsetTop) - 64;
       if (focusPanel) { if (smooth) PT.scrollToY(tabTop); else window.scrollTo({ top: tabTop, behavior: 'instant' }); }
     };
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { var id = b.getAttribute('aria-controls'); history.replaceState(null, '', '#' + id); select(id, true, true); });
       b.addEventListener('keydown', function (e) {
-        var k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+        var k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault();
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
@@ -296,41 +335,6 @@
     aSecs.forEach(function (sec) { if (sec) aIo.observe(sec); });
   }
 
-  /* ---- 시즌 안내 사이드바 (메인): 접으면 세로 탭으로 남고, 오늘 하루 숨기면 사라진다 ---- */
-  var popup = $('[data-popup]');
-  if (popup && store('pt-popup-hide') !== today()) {
-    var md = function (s) { var p = s.split('-'); return +p[0] * 100 + +p[1]; };
-    var now = new Date(), cur = (now.getMonth() + 1) * 100 + now.getDate();
-    var s = md(popup.dataset.start), e2 = md(popup.dataset.end);
-    var inRange = s <= e2 ? (cur >= s && cur <= e2) : (cur >= s || cur <= e2);
-    var tab = $('[data-popup-tab]', popup);
-    var setOpen = function (on) { popup.classList.toggle('is-open', on); tab.setAttribute('aria-expanded', on); store('pt-popup-fold', on ? '' : today()); };
-    if (inRange) { popup.hidden = false; popup.classList.remove('is-open'); tab.setAttribute('aria-expanded', 'false'); } /* 첫 화면 정보량을 줄이려고 처음에는 늘 접힌 탭으로 시작 */
-    tab.addEventListener('click', function () { setOpen(true); var b = $('.btn', popup); if (b) b.focus(); });
-    $('[data-popup-close]', popup).addEventListener('click', function () { setOpen(false); tab.focus(); });
-    $('[data-popup-today]', popup).addEventListener('click', function () { store('pt-popup-hide', today()); popup.hidden = true; });
-  }
-
-  /* ---- FAQ (시공 문의) ---- */
-  var faqBox = $('[data-faq]');
-  var FAQ = EN ? window.PT_FAQ_EN : window.PT_FAQ;
-  if (faqBox && FAQ) {
-    var pins = EN ? [] : ['겨울', '냄새', '통행', '폐기물', '개인주택'];
-    var cats = [T.all].concat(FAQ.map(function (f) { return f.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
-    var catBox = $('[data-faq-cats]'), list = $('[data-faq-list]');
-    var render = function (cat) {
-      var items = FAQ.slice();
-      if (cat === T.all) {
-        items.sort(function (a, b) { var pa = pins.some(function (p) { return a.q.indexOf(p) > -1; }) ? 0 : 1, pb = pins.some(function (p) { return b.q.indexOf(p) > -1; }) ? 0 : 1; return pa - pb; });
-      } else items = items.filter(function (f) { return f.cat === cat; });
-      list.innerHTML = items.map(function (f) { return '<details class="qa"><summary>' + esc(f.q) + ' <small>' + esc(f.cat) + '</small></summary><p>' + esc(f.a) + '</p></details>'; }).join('');
-      $$('button', catBox).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === cat); });
-    };
-    catBox.innerHTML = cats.map(function (c) { return '<button type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
-    catBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) render(b.dataset.cat); });
-    render(T.all);
-  }
-
   /* ---- 검색 ---- */
   var sBox = $('[data-search]');
   if (sBox) {
@@ -341,9 +345,10 @@
       ['technology.html#penterguard', 'Penter Guard', 'parking garage floor dust odor'],
       ['technology.html#roadguard', 'Road Guard', 'anti-slip crosswalk ice'],
       ['technology.html#polyurea', 'Polyurea', 'fast curing coating emergency'],
-      ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection project 50'],
+      ['technology.html#aireka', 'AIREKA', 'AI drone crack inspection 50 project 2027'],
       ['technology.html#patent', 'Patents & certifications', 'patent certification'],
       ['cases.html', 'Projects', 'cases photos videos'], ['about.html#history', 'History', 'history 2007'],
+      ['faq.html', 'FAQ', 'faq questions cost time'], ['faq.html?cat=docs', 'Specifications & documents', 'specification spec catalog proposal pdf download'],
       ['partner.html', 'Partners', 'partner map'], ['partner-inquiry.html', 'Partnership inquiry', 'partnership inquiry'], ['contact.html#form', 'Request a Quote', 'quote contact consult']
     ] : [
       ['technology.html#roofguard', '루프가드 · 지붕·옥상 방수', '옥상 지붕 누수 탑층 슬라브 슁글 기와 칼라강판 파라펫'],
@@ -351,11 +356,12 @@
       ['technology.html#penterguard', '펜터가드 · 지하주차장 바닥', '지하주차장 바닥 분진 냄새 타이어 에폭시'],
       ['technology.html#roadguard', '로드가드 · 미끄럼방지 포장', '미끄럼 결빙 횡단보도 어린이 보호구역 경사로'],
       ['technology.html#polyurea', '폴리우레아 · 친환경 방수재', '폴리우레아 긴급 누수 관급 수영장'],
-      ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 프로젝트 50'],
+      ['technology.html#aireka', '에어레카 · AI 균열 진단', '에어레카 AI 드론 균열 진단 50 프로젝트 무료 진단'],
       ['technology.html#patent', '특허·인증', '특허 인증 환경표지 KC LH'],
       ['cases.html', '시공 사례', '사례 시공 영상'], ['about.html#history', '연혁', '연혁 2007'],
+      ['faq.html', '자주 묻는 질문', '질문 비용 기간 수명 용어'], ['faq.html?cat=gloss', '방수 용어 풀이', '용어 방수용어 뜻'],
       ['partner.html', '협력기업', '협력기업 협약사 지도'], ['partner-inquiry.html', '협약 문의', '협약 문의 협력 파트너'], ['contact.html#form', '시공 문의', '문의 견적 상담 신청 전화'],
-      ['contact.html#docs', '자료 내려받기 (카탈로그·제안서·시방서)', '자료 다운로드 카탈로그 시방서 제안서']
+      ['faq.html?cat=docs', '시방서·자료 (시방서·카탈로그·제안서)', '자료 다운로드 카탈로그 시방서 제안서 PDF']
     ];
     var open = function () { sOpenBtn = document.activeElement; closeMega(); sBox.hidden = false; document.body.style.overflow = 'hidden'; input.focus(); };
     var close = function () { sBox.hidden = true; document.body.style.overflow = ''; if (sOpenBtn) sOpenBtn.focus(); };
@@ -373,8 +379,9 @@
       var vd = (window.PT_VIDEOS || []).filter(function (v) { return hit(v.title + ' ' + T.topic[v.topic]); }).slice(0, 6)
         .map(function (v) { return ['cases.html?view=video', v.title, T.topic[v.topic] + ' / ' + T.type[v.type], v.id]; });
       if (vd.length) groups.push([T.groups.video, vd]);
-      var fq = ((EN ? window.PT_FAQ_EN : window.PT_FAQ) || []).filter(function (f) { return hit(f.q + ' ' + f.a + ' ' + f.cat); }).slice(0, 5)
-        .map(function (f) { return ['contact.html#faq', f.q, f.cat]; });
+      var fq = ((EN ? window.PT_FAQ_EN : window.PT_FAQ) || []).concat((EN ? window.PT_FAQ_COST_EN : window.PT_FAQ_COST) || [])
+        .filter(function (f) { return hit(f.q + ' ' + f.a.replace(/<[^>]+>/g, '') + ' ' + (f.cat || '')); }).slice(0, 5)
+        .map(function (f) { return ['faq.html?q=' + encodeURIComponent(f.q), f.q, f.cat || '']; });
       if (fq.length) groups.push([T.groups.faq, fq]);
       out.innerHTML = groups.length ? groups.map(function (g) {
         return '<div><h3>' + g[0] + ' (' + g[1].length + ')</h3><ul>' + g[1].map(function (r) {
@@ -387,5 +394,4 @@
     $$('[data-q]', sBox).forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.q; run(b.dataset.q); input.focus(); }); });
     out.addEventListener('click', function (e) { if (e.target.closest('a') && !e.target.closest('[data-video]')) close(); else if (e.target.closest('[data-video]')) { sBox.hidden = true; document.body.style.overflow = 'hidden'; } });
   }
-  syncFs();
 })();
