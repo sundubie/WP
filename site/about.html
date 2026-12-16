@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/tokens.css?v=70616f06">
-<link rel="stylesheet" href="css/style.css?v=3734958e">
+<link rel="stylesheet" href="css/style.css?v=cbed647e">
 <script src="js/data.js?v=2980bd59" defer></script><script src="js/main.js?v=5c66e5c3" defer></script>
 </head>
 <body data-page="about">
@@ -81,7 +81,7 @@
   <div class="wrap">
     <p class="phead__crumb"><a href="index.html">홈</a> &gt; 회사 소개</p>
     <h1>회사 소개</h1>
-    <p><strong class="phead__slogan">경험에 데이터를 더하다</strong>건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다.</p>
+    <p><strong class="phead__slogan">경험에 데이터를 더하다</strong>건물의 상처를 <em class="phead__em">발견</em>하고, <em class="phead__em">치유</em>하여, <em class="phead__em">오래</em>도록 지켜냅니다.</p>
   </div>
 </div>
 
@@ -147,7 +147,7 @@
           <div class="route__hq">
             <p class="route__label">본사·기업부설연구소</p>
             <p class="route__addr">인천광역시 서해구 보도진로73번길 10</p>
-            <div class="route__acts"><a class="btn btn--line" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener">카카오맵에서 보기</a><span>고객 문의 <a class="num route__tel" href="tel:15997041">1599-7041</a></span></div>
+            <div class="route__acts"><span>고객 문의 <a class="num route__tel" href="tel:15997041">1599-7041</a></span></div>
           </div>
           <div class="route__drive">
             <p class="route__h">차로 오실 때</p>
@@ -156,10 +156,10 @@
               <li><span><b>봉수대로</b>에서 우회전해 약 <span class="num">1.3</span>km 올라갑니다.</span></li>
               <li><span><b>보도진로</b>로 좌회전하면 보도진로73번길입니다.</span></li>
             </ol>
-            <p class="route__dist">가좌IC에서 약 <span class="num">3</span>km · OpenStreetMap 도로 정보 기준</p>
           </div>
           <p class="route__sub"><b>제2공장</b> 인천광역시 서해구 백범로810번길 27-1</p>
         </div>
+        <div class="route__side">
         <figure class="route__map">
         <img src="img/about/map-office.webp" alt="본사 위치와 가좌IC에서 오는 길 지도" width="800" height="520" loading="lazy">
         <svg viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true"><path d="M667 402 L665 409 L663 414 L662 419 L660 424 L656 430 L648 438 L645 441 L642 444 L637 446 L632 448 L627 449 L622 449 L614 449 L580 448 L574 451 L509 447 L418 443 L412 443 L348 441 L343 440 L340 440 L339 439 L333 434 L336 430 L337 428 L337 421 L338 391 L338 383 L338 379 L340 320 L341 299 L341 294 L341 290 L342 270 L343 242 L344 234 L344 210 L344 207 L345 188 L346 168 L348 135 L349 108 L350 100 L343 104 L333 106 L322 108 L266 133" class="route__line-bg"/><path d="M667 402 L665 409 L663 414 L662 419 L660 424 L656 430 L648 438 L645 441 L642 444 L637 446 L632 448 L627 449 L622 449 L614 449 L580 448 L574 451 L509 447 L418 443 L412 443 L348 441 L343 440 L340 440 L339 439 L333 434 L336 430 L337 428 L337 421 L338 391 L338 383 L338 379 L340 320 L341 299 L341 294 L341 290 L342 270 L343 242 L344 234 L344 210 L344 207 L345 188 L346 168 L348 135 L349 108 L350 100 L343 104 L333 106 L322 108 L266 133" class="route__line"/></svg>
@@ -168,6 +168,8 @@
         <span class="route__pin" style="left:33.3%;top:25.6%" aria-hidden="true">(주)펜테크 본사</span>
         <figcaption>© OpenStreetMap</figcaption>
       </figure>
+        <p class="route__kakao"><a class="link" href="https://map.kakao.com/link/search/%EC%9D%B8%EC%B2%9C%20%EB%B3%B4%EB%8F%84%EC%A7%84%EB%A1%9C73%EB%B2%88%EA%B8%B8%2010" target="_blank" rel="noopener">카카오맵에서 보기</a></p>
+        </div>
       </div>
     </div>
   </div>
@@ -245,10 +247,11 @@
     </div>
     <div class="footer__info"><p><b>본사·기업부설연구소</b> 인천광역시 서해구 보도진로73번길 10</p><p><b>제2공장</b> 인천광역시 서해구 백범로810번길 27-1</p><p><b>고객 문의</b> <a href="tel:15997041">1599-7041</a></p></div>
     <div class="footer__tools">
-      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title -->
-      <a class="tool-ico" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="옥상남TV 유튜브 채널 (새 창)" title="옥상남TV 유튜브 채널 (새 창)"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg></a>
-      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="네이버 블로그 (새 창)"><img src="img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
-      <a class="tool-ico tool-ico--lang" href="en/about.html" hreflang="en" lang="en" aria-label="English" title="English" data-lang-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></a>
+      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title.
+           평소엔 남색, 마우스를 올리면 원래 색. 한/영은 올리면 옆에 「English」「한국어」가 나온다 (style.css .tool-ico) -->
+      <a class="tool-ico tool-ico--yt" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="옥상남TV 유튜브 채널 (새 창)" title="옥상남TV 유튜브 채널 (새 창)"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg></a>
+      <a class="tool-ico tool-ico--blog" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 창)" title="네이버 블로그 (새 창)"><img src="img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
+      <a class="tool-ico tool-ico--lang" href="en/about.html" hreflang="en" lang="en" aria-label="English" data-lang-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="tool-ico__label" aria-hidden="true">English</span></a>
     </div>
     <p class="footer__note">© Pentech Co., Ltd.</p>
   </div>

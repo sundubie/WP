@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="../css/tokens.css?v=70616f06">
-<link rel="stylesheet" href="../css/style.css?v=3734958e">
+<link rel="stylesheet" href="../css/style.css?v=cbed647e">
 <script src="../js/data.js?v=2980bd59" defer></script><script src="../js/main.js?v=5c66e5c3" defer></script><script src="../js/faq.js?v=6bce943c" defer></script>
 </head>
 <body data-page="faq">
@@ -106,10 +106,11 @@
     </div>
     <div class="footer__info"><p><b>Head office & R&D center</b> 10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Plant 2</b> 27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Phone (Korea only)</b> 1599-7041</p></div>
     <div class="footer__tools">
-      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title -->
-      <a class="tool-ico" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="RoofmanTV YouTube channel (new window)" title="RoofmanTV YouTube channel (new window)"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg></a>
-      <a class="tool-ico" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="Naver blog in Korean (new window)" title="Naver blog in Korean (new window)"><img src="../img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
-      <a class="tool-ico tool-ico--lang" href="../faq.html" hreflang="ko" lang="ko" aria-label="한국어" title="한국어" data-lang-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></a>
+      <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title.
+           평소엔 남색, 마우스를 올리면 원래 색. 한/영은 올리면 옆에 「English」「한국어」가 나온다 (style.css .tool-ico) -->
+      <a class="tool-ico tool-ico--yt" href="https://www.youtube.com/@roofmanTV" target="_blank" rel="noopener" aria-label="RoofmanTV YouTube channel (new window)" title="RoofmanTV YouTube channel (new window)"><svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5v9l7.5-4.5z" fill="#fff"/></svg></a>
+      <a class="tool-ico tool-ico--blog" href="https://blog.naver.com/p5727804" target="_blank" rel="noopener" aria-label="Naver blog in Korean (new window)" title="Naver blog in Korean (new window)"><img src="../img/naver-blog.png" alt="" width="28" height="28" loading="lazy"></a>
+      <a class="tool-ico tool-ico--lang" href="../faq.html" hreflang="ko" lang="ko" aria-label="한국어" data-lang-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="tool-ico__label" aria-hidden="true">한국어</span></a>
     </div>
     <p class="footer__note">© Pentech Co., Ltd.</p>
   </div>
