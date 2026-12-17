@@ -213,6 +213,7 @@
       if (i === vtCur) return; vtCur = i;
       vtWords.forEach(function (w) { w.classList.toggle('is-on', +w.dataset.vtWord === i); });
       var s = vtScenes[i]; s.classList.add('is-seen');
+      vtScenes.forEach(function (x) { x.classList.toggle('is-cur', x === s); }); /* 장면이 바뀔 때 새 장면 글이 차례로 올라옴(CSS 움직임 묶음) */
       if (vtCta) { vtCta.textContent = s.dataset.cta; vtCta.setAttribute('href', s.dataset.href); }
     };
     var vtPinned = function () { return vt.classList.contains('is-pinned'); };
@@ -292,6 +293,76 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
     rvEls.forEach(function (el) { rvIo.observe(el); });
+  }
+
+  /* ---- 메인 움직임·상호작용 (2026-12-17 사용자 요청). CSS 「메인 움직임·상호작용」 묶음과 짝.
+     사용자 PC가 움직임 줄이기 상태라 그 설정으로 끄지 않는다(4장 「움직임」). 무한 반복 없음 ---- */
+  /* 방향을 따라가는 밑줄: 들어온 쪽에서 그어지고, 나간 쪽으로 빠진다 (모든 쪽 헤더·바닥글 + 메인 링크) */
+  var hlSide = function (el, e) { var r = el.getBoundingClientRect(); el.style.setProperty('--hl-o', e.clientX < r.left + r.width / 2 ? 'left' : 'right'); };
+  $$('.gnb__link, .footer__nav a, .vs__more, .vg__aw a, .vs__rows li').forEach(function (el) {
+    el.addEventListener('mouseenter', function (e) { hlSide(el, e); });
+    el.addEventListener('mouseleave', function (e) { hlSide(el, e); });
+  });
+  /* 메가메뉴 칸 안 링크가 차례로 내려오게 순번 */
+  $$('.mega__col').forEach(function (c) { $$(':scope > a, li', c).forEach(function (a, i) { a.style.setProperty('--i', i); }); });
+
+  if (document.body.dataset.page === 'index' && 'IntersectionObserver' in window) {
+    html.classList.add('mo-on');
+    /* 첫 화면 제목: 낱말마다 가림막(.sw)으로 싸서 하나씩 올라오게. 줄바꿈(<br>)은 그대로 */
+    $$('[data-split]').forEach(function (t) {
+      var k = 0;
+      Array.prototype.slice.call(t.childNodes).forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var o = document.createElement('span'), i = document.createElement('span');
+          o.className = 'sw'; i.textContent = w; i.style.setProperty('--i', k++);
+          o.appendChild(i); frag.appendChild(o);
+        });
+        t.replaceChild(frag, n);
+      });
+      setTimeout(function () { t.classList.add('is-done'); }, 250 + k * 90 + 1200); /* 다 올라오면 가림막을 풀어 글자 그림자가 잘리지 않게 */
+    });
+
+    /* 화면에 들어오면 한 번: 실적 칸, 지붕·외벽·바닥 머리 */
+    var moIo = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.matches('.vg > li')) el.style.setProperty('--i', k++);
+        el.classList.add('is-in'); moIo.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    $$('.vg > li').forEach(function (li) { moIo.observe(li); });
+    var vtEl = $('[data-vt]');
+    if (vtEl) {
+      moIo.observe(vtEl);
+      /* 장면 안 글·특허증의 순번 */
+      $$('.vs', vtEl).forEach(function (s) {
+        $$('.vs__text > *', s).forEach(function (c, i) { c.style.setProperty('--i', i); });
+        $$('.vs__certs li', s).forEach(function (c, i) { c.style.setProperty('--i', i + 2); });
+      });
+    }
+
+    /* 스크롤에 붙는 움직임: 첫 화면 사진이 덮이는 정도(--vhp)와 스카이라인 건물이 솟는 정도(--skp) */
+    var vh = $('.vh'), vr = $('.vr'), moTick = false;
+    var moScroll = function () {
+      moTick = false;
+      var H = window.innerHeight;
+      if (vh && vr) {
+        var top = vr.getBoundingClientRect().top, hh = vh.offsetHeight;
+        var vhp = Math.min(1, Math.max(0, (vh.getBoundingClientRect().bottom - top) / (hh * 0.9)));
+        vh.style.setProperty('--vhp', vhp.toFixed(4));
+        vr.style.setProperty('--skp', Math.min(1, Math.max(0, (H - top) / (H * 0.55))).toFixed(4));
+      }
+    };
+    var moReq = function () { if (!moTick) { moTick = true; requestAnimationFrame(moScroll); } };
+    window.addEventListener('scroll', moReq, { passive: true });
+    window.addEventListener('resize', moReq);
+    moScroll();
   }
 
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
