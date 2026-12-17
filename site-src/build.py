@@ -59,6 +59,7 @@ L = {
         "search_hint": "많이 찾는 말", "search_words": ["옥상 누수", "외벽 균열", "지하주차장", "재도장", "에어레카", "특허"],
         "footer_nav": [("about.html", "회사 소개"), ("technology.html", "기술공법"), ("cases.html", "시공 사례"),
                        ("faq.html", "자주 묻는 질문"), ("partner.html", "협력기업"), ("contact.html", "시공 문의")],
+        "foot_ask": "우리 단지도 같은 문제인가요?<br>펜테크와 함께 해결할 수 있습니다.",
         "addr": [("본사·기업부설연구소", "인천광역시 서해구 보도진로73번길 10"), ("제2공장", "인천광역시 서해구 백범로810번길 27-1"),
                  ("고객 문의", '<a href="tel:15997041">1599-7041</a>')],
         "fs_group": "글자 크기", "fs_names": ["글자 보통", "글자 크게", "글자 아주 크게"], "fs_glyph": "가",
@@ -100,6 +101,7 @@ L = {
         "search_hint": "Popular", "search_words": ["roof leak", "wall cracks", "parking", "repainting", "AIREKA", "patent"],
         "footer_nav": [("about.html", "About"), ("technology.html", "Technology"), ("cases.html", "Projects"),
                        ("faq.html", "FAQ"), ("partner.html", "Partners"), ("contact.html", "Request a Quote")],
+        "foot_ask": "Same problem in your building?<br>Pentech can help you fix it.",
         "addr": [("Head office & R&D center", "10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Plant 2", "27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea"),
                  ("Phone (Korea only)", "1599-7041")],
@@ -261,7 +263,8 @@ def header(lang: str, page: str) -> str:
 
 def footer(lang: str, page: str) -> str:
     t = L[lang]
-    nav = "".join(f'<a href="{h}">{n}</a>' for h, n in t["footer_nav"])
+    # 시공 문의는 위의 큰 「시공 문의 →」가 맡으므로 바닥 메뉴에서는 뺀다 (2026-12-17 사용자 요청: 실험안 바닥글 적용)
+    nav = "".join(f'<a href="{h}">{n}</a>' for h, n in t["footer_nav"] if h != "contact.html")
     info = "".join(f"<p><b>{a}</b> {b}</p>" for a, b in t["addr"])
     # 모바일 하단 바 (공4, 2026-12-11): 페이지에 맞게. 같은 행동을 두 번 보여 주지 않는다
     # 기본 = 전화 상담 + 시공 문의 / 시공 문의 = 전화 + 카카오톡 / 협약 문의 = 협약 상담 전화 + 협약 문의
@@ -280,11 +283,16 @@ def footer(lang: str, page: str) -> str:
     other = (f"../{page}.html" if lang == "en" else f"en/{NO_EN.get(page, page)}.html")
     return f'''<footer class="footer">
   <div class="wrap">
-    <div class="footer__top">
-      <a class="footer__logo" href="index.html"><img src="{pre}img/logo.webp" alt="{t["brand"]}" width="154" height="40"></a>
+    <!-- 바닥글 (2026-12-17 사용자 요청): 물음 두 줄 + 큰 「시공 문의 →」 + 가는 선 아래 로고·메뉴·주소·아이콘.
+         큰 글자는 화면에 들어오면 한 자씩 한 번 내려앉는다 (main.js, 움직임 줄이기 설정이면 그대로 둔다) -->
+    <p class="footer__ask">{t["foot_ask"]}</p>
+    <a class="footer__big" href="contact.html#form" aria-label="{t["cta"]}"><span data-chars>{t["cta"]}</span><span class="footer__arrow" aria-hidden="true">→</span></a>
+    <div class="footer__bottom">
+    <a class="footer__logo" href="index.html"><img src="{pre}img/logo.webp" alt="{t["brand"]}" width="154" height="40"></a>
+    <div class="footer__mid">
       <nav class="footer__nav" aria-label="footer">{nav}</nav>
+      <div class="footer__info">{info}</div>
     </div>
-    <div class="footer__info">{info}</div>
     <div class="footer__tools">
       <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title.
            평소엔 남색, 마우스를 올리면 원래 색. 한/영은 올리면 옆에 「English」「한국어」가 나온다 (style.css .tool-ico) -->
@@ -293,6 +301,7 @@ def footer(lang: str, page: str) -> str:
       <a class="tool-ico tool-ico--lang" href="{other}" hreflang="{t["other"]}" lang="{t["other"]}" aria-label="{t["lang_title"]}" data-lang-link>{ICON["globe"]}<span class="tool-ico__label" aria-hidden="true">{t["lang_title"]}</span></a>
     </div>
     <p class="footer__note">© Pentech Co., Ltd.</p>
+    </div>
   </div>
 </footer>
 {mbar}

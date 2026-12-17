@@ -390,6 +390,27 @@
     moScroll();
   }
 
+  /* ---- 바닥글 큰 「시공 문의 →」: 화면에 들어오면 한 자씩 한 번 내려앉는다. 움직임 줄이기 설정이면 하지 않는다 ---- */
+  var bigTxt = $('.footer__big [data-chars]');
+  if (bigTxt && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var bigA = bigTxt.parentNode, word = bigTxt.textContent;
+    bigTxt.textContent = '';
+    Array.prototype.forEach.call(word, function (c, i) {
+      var o = document.createElement('span'), n = document.createElement('span');
+      o.className = 'ch'; n.className = 'ci';
+      n.textContent = c === ' ' ? '\u00a0' : c;
+      n.style.setProperty('--i', i);
+      o.appendChild(n); bigTxt.appendChild(o);
+    });
+    bigA.classList.add('is-armed');
+    var bigIo = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      bigA.classList.add('is-in');
+      bigIo.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    bigIo.observe(bigA);
+  }
+
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
   var tabs = $('[data-tabs]');
   if (tabs) {

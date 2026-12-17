@@ -516,14 +516,31 @@ textarea.field { min-height: 120px; padding: var(--pt-s3) var(--pt-s4); resize: 
 .map-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--pt-s4); }
 
 /* ---------- 푸터 ---------- */
-.footer { background: #fff; border-top: 1px solid var(--pt-line); padding: var(--pt-s7) 0 calc(var(--pt-s7) + 72px); font-size: .9375rem; color: var(--pt-ink-sub); }
-.footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--pt-s5); align-items: flex-start; }
+.footer { background: #fff; border-top: 1px solid var(--pt-line); padding: clamp(4rem, 8vw, 7.5rem) 0 calc(var(--pt-s7) + 72px); font-size: .9375rem; color: var(--pt-ink-sub); }
+/* 물음 두 줄 + 큰 「시공 문의 →」 (2026-12-17 사용자 요청: 실험안보다 조금 작게, 전화 버튼은 넣지 않음) */
+.footer__ask { margin: 0; color: var(--pt-ink); font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -.035em; }
+.footer__big { display: inline-flex; align-items: center; gap: .2em; margin-top: clamp(.75rem, 1.6vw, 1.5rem); color: var(--pt-navy-900); font-size: clamp(3.5rem, 12.5vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.06em; text-decoration: none; white-space: nowrap; }
+:lang(en) .footer__big { font-size: clamp(2.5rem, 8.5vw, 8rem); letter-spacing: -.045em; }
+.footer__big:hover, .footer__big:focus-visible { color: var(--pt-navy-700); }
+.footer__arrow { display: inline-block; transition: transform var(--pt-mid) var(--pt-ease); }
+.footer__big:hover .footer__arrow, .footer__big:focus-visible .footer__arrow { transform: translateX(.12em); }
+.footer__big .ch { display: inline-block; overflow: hidden; vertical-align: top; }
+.footer__big .ci { display: inline-block; }
+.footer__big.is-armed .ci { transform: translateY(-105%); transition: transform 800ms var(--pt-ease) calc(var(--i, 0) * 90ms); }
+.footer__big.is-armed.is-in .ci { transform: none; }
+.footer__bottom { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--pt-s5) var(--pt-s8); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: var(--pt-s6); border-top: 1px solid var(--pt-line); }
 .footer__logo img { width: 154px; height: 40px; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: var(--pt-s2) var(--pt-s5); }
 .footer__nav a { color: var(--pt-ink); font-weight: 600; text-decoration: none; }
-.footer__info { margin-top: var(--pt-s5); display: grid; gap: 4px; }
-.footer__info b { color: var(--pt-ink); }
-.footer__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-s3); margin-top: var(--pt-s5); }
+.footer__nav a:hover { color: var(--pt-navy-700); text-decoration: underline; text-underline-offset: 4px; }
+.footer__info { margin-top: var(--pt-s4); display: grid; gap: 4px; }
+.footer__info b { color: var(--pt-ink); margin-right: 4px; }
+.footer__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pt-s3); margin-top: -6px; }
+@media (max-width: 899px) {
+  .footer__bottom { grid-template-columns: 1fr; gap: var(--pt-s5); }
+  .footer__tools { margin-top: 0; }
+}
+@media (max-width: 599px) { .footer__big { white-space: normal; flex-wrap: wrap; } }
 /* 바닥글 유튜브·네이버 블로그: 아이콘만 (이름은 aria-label·title) */
 .tool-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; background: #fff; border: 1px solid var(--pt-line); border-radius: var(--pt-radius-2); color: var(--pt-ink); font-weight: 500; text-decoration: none; }
 .tool-btn:hover { border-color: var(--pt-navy-900); color: var(--pt-navy-900); }
@@ -541,7 +558,7 @@ textarea.field { min-height: 120px; padding: var(--pt-s3) var(--pt-s4); resize: 
 .tool-ico__label { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; font-size: 1rem; font-weight: 600; transition: max-width var(--pt-mid) var(--pt-ease), opacity var(--pt-fast) var(--pt-ease), margin var(--pt-mid) var(--pt-ease); }
 .tool-ico--lang:hover .tool-ico__label, .tool-ico--lang:focus-visible .tool-ico__label { max-width: 8em; opacity: 1; margin-left: 8px; }
 .tool-ico svg, .tool-ico img { width: 28px; height: 28px; display: block; }
-.footer__note { margin-top: var(--pt-s5); font-size: .875rem; }
+.footer__note { grid-column: 1 / -1; margin: 0; font-size: .875rem; }
 
 /* 모바일 하단 고정 바 */
 .mbar { display: none; }
