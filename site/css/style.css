@@ -800,6 +800,12 @@ html.rv-on .rv.is-in { opacity: 1; transform: none; }
 .probs li { border-left: 0; background: none; border-top: 2px solid var(--pt-navy-900); padding: var(--pt-s3) 0 0; }
 .probs b { font-size: 1.1875rem; color: var(--pt-navy-900); }
 .probs span { display: block; margin-top: 6px; font-size: 1rem; line-height: 1.6; }
+/* 공법 탭 문제 칸 픽토그램 (2026-12-17 캔버스 「픽토그램 2」) */
+.probs--ic { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--pt-s5) var(--pt-s6); }
+.probs--ic li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--pt-s4); align-items: start; border-top: 0; padding: 0 0 var(--pt-s5); border-bottom: 1px solid var(--pt-line); }
+.probs__ic { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; background: var(--pt-navy-050); color: var(--pt-navy-900); }
+.probs__ic svg { display: block; }
+.probs--ic span { margin-top: 4px; }
 .process img { aspect-ratio: 16 / 10; border-radius: 0; }
 .process b { align-items: flex-start; }
 .process b::before { flex: none; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; background: var(--pt-navy-900); color: #fff; font-size: .875rem; font-variant-numeric: tabular-nums; }
