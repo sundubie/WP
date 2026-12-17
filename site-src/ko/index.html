@@ -1,33 +1,42 @@
 <!-- 메인 버전 2 (2026-12-14 사용자 결정 「버전2대로」, 친구의 「펜테크 시안 버전 비교」 버전 2)
-     구역 다섯 개, 넓은 화면(16:9·16:10)에서 한 구역이 한 화면에 꼭 맞는다.
+     구역 세 개: 첫 화면, 실적 격자, 지붕·외벽·바닥.
      1 첫 화면: 제목 「경험에 데이터를 더하다」 + 한 문장 + 버튼 2개 + AI 링크, 아래 넓은 사진
-     2 지붕·외벽·바닥: 화면에 고정된 채 옆으로 넘어간다(넓은 화면). 지나가는 장면의 단어만 남색, 시공 문의 버튼 글자도 따라 바뀜. 휴대폰은 세로로, 위에 붙는 세 단어 띠
-     3 시공 전후: 같은 단지 지붕 가장자리 전·후 두 장을 나란히(구도가 달라 선으로 가르지 않음)
-     4 남색 문의 띠: 증상 세그먼트 버튼 3개 → 신청서에 부위가 미리 골라짐
-     5 협약사 모집 띠 -->
+     1-2 실적(2026-12-17 사용자 결정 「3 디자인의 타일」): 스카이라인 아래 남색 바탕에 단지 사진 5장·숫자 4칸·수상·시공 사례 칸을 창문 격자처럼 섞음
+     2 지붕·외벽·바닥: 화면에 고정된 채 장면 단위로 넘어간다(넓은 화면). 휴대폰은 세로로, 위에 붙는 세 단어 띠
+     (2026-12-17 사용자 결정 「나머진 날리자」: 시공 전후·이런 곳을 고쳤습니다·문의 띠·협약사 띠를 지움) -->
+<div class="vhr" data-vhr>
 <section class="vh" aria-labelledby="hero-title">
-  <div class="wrap vh__top">
-    <h1 class="vh__title" id="hero-title">경험에 <em>데이터</em>를<br>더하다</h1>
-    <div class="vh__side">
-      <p class="vh__desc">2007년부터 아파트를 고쳐 온 현장 경험에<br>드론과 AI 균열 진단을 더합니다.<br>특허증 <b class="num">14</b>장, 전국 협약사 <b class="num">89</b>곳.</p>
-      <div class="vh__btns">
-        <a class="btn btn--action" href="contact.html#form">시공 문의</a>
-        <a class="btn btn--line" href="technology.html">공법 보기</a>
-      </div>
-      <a class="vh__ai" href="technology.html#aireka">외벽 균열은 드론과 AI가 먼저 찾습니다</a>
-    </div>
-  </div>
   <div class="vh__photo">
     <img src="img/main/hero_02.webp" srcset="img/main/hero_02-900.webp 900w, img/main/hero_02.webp 1782w" sizes="100vw" alt="고층 아파트 단지를 드론으로 내려다본 모습. 파란 금속 지붕과 흰 외벽이 보인다" width="1782" height="901" fetchpriority="high">
   </div>
+  <div class="wrap vh__in">
+    <h1 class="vh__title" data-split id="hero-title">경험에 데이터를<br>더하다</h1>
+    <div class="vh__side">
+      <p class="vh__desc">2007년부터 아파트를 고쳐 온 현장 경험에<br>드론과 AI 균열 진단을 더합니다.</p>
+      <div class="vh__btns">
+        <a class="btn btn--action" href="contact.html#form">시공 문의</a>
+        <a class="btn btn--ghost" href="technology.html">공법 보기</a>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="vr" aria-labelledby="rec-title">
+  <svg class="vr__sky" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path style="--k:0.13" d="M0 160V26h96V160ZM30 26V8h36V26Z"/><path style="--k:0.1" d="M104 160V26h72V160ZM134 26V16h32V26ZM142 16V8h16V16Z"/><path style="--k:0.34" d="M188 160V102h72V160ZM218 102V92h32V102Z"/><path style="--k:0.15" d="M280 160V40h96V160ZM290 40V22h43V40ZM301 22V14h21V22Z"/><path style="--k:0.38" d="M404 160V102h64V160ZM437 102V92h19V102Z"/><path style="--k:0.35" d="M480 160V52h96V160ZM528 52V30h3V52Z"/><path style="--k:0.27" d="M588 160V102h96V160ZM633 102V88h36V102ZM642 88V80h18V88Z"/><path style="--k:0.5" d="M712 160V40h64V160ZM745 40V26h19V40ZM748 26V18h12V26Z"/><path style="--k:0.35" d="M804 160V64h64V160ZM824 64V54h24V64Z"/><path style="--k:0.54" d="M868 160V90h72V160ZM904 90V68h3V90Z"/><path style="--k:0.43" d="M960 160V64h128V160ZM1013 64V54h57V64Z"/><path style="--k:0.49" d="M1100 160V102h84V160ZM1129 102V92h25V102ZM1135 92V84h12V92Z"/><path style="--k:0.66" d="M1184 160V102h64V160ZM1192 102V84h24V102Z"/><path style="--k:0.86" d="M1268 160V90h112V160Z"/><path style="--k:0.63" d="M1400 160V64h128V160ZM1416 64V54h48V64ZM1428 54V46h24V54Z"/><path class="vr__base" d="M0 150H1440V160H0Z"/></svg>
+  <div class="vr__body">
+    <div class="wrap">
+      <h2 class="sr-only" id="rec-title">펜테크의 기록과 시공 단지</h2>
+      <ul class="vg"><li class="vg__ph"><img src="img/tech/1/ex_11.webp" alt="" width="378" height="272" loading="lazy"><span>부산 LG메트로시티</span></li><li class="vg__t"><a href="about.html"><b class="num">2007</b><span>설립</span></a></li><li class="vg__ph"><img src="img/tech/2/ex_05.webp" alt="" width="1280" height="720" loading="lazy"><span>서초 래미안아파트</span></li><li class="vg__t vg__t--w"><a href="technology.html#patent"><b><span class="num">14</span><small>장</small></b><span>특허증</span></a></li><li class="vg__t vg__t--w"><a href="partner.html"><b><span class="num">89</span><small>곳</small></b><span>전국 협약사</span></a></li><li class="vg__ph"><img src="img/tech/1/ex_10.webp" alt="" width="378" height="272" loading="lazy"><span>고양 옥빛마을 일신13단지</span></li><li class="vg__aw"><h3>수상</h3><ul><li><span class="num">2026</span>대한민국 산업대상</li><li><span class="num">2026</span>대한민국 AI 산업 대상</li><li><span class="num">2025</span>22회 신성장 경영대상</li></ul><a href="technology.html#patent">특허·인증·언론 보기</a></li><li class="vg__ph"><img src="img/tech/2/ex_03.webp" alt="" width="378" height="272" loading="lazy"><span>포항 삼도아파트</span></li><li class="vg__t"><a href="technology.html#press"><b><span class="num">35</span><small>건</small></b><span>언론보도</span></a></li><li class="vg__ph"><img src="img/tech/2/ex_01.webp" alt="" width="378" height="272" loading="lazy"><span>DMC한양아파트</span></li><li class="vg__more"><a href="cases.html"><b>시공 사례<br>전체 보기</b><span>지붕 · 외벽 · 바닥</span></a></li></ul>
+    </div>
+  </div>
+</section>
+</div>
 
 <section class="vt" aria-labelledby="toc-title" data-vt>
   <div class="vt__pin" data-vt-pin>
     <div class="wrap vt__head">
       <h2 class="vt__title" id="toc-title"><span class="vt__words"><a href="#s-roof" data-vt-word="0" class="is-on">지붕</a>, <a href="#s-wall" data-vt-word="1">외벽</a>, <a href="#s-floor" data-vt-word="2">바닥</a></span><span>어디를 고칠까요?</span></h2>
       <div class="vt__side">
-        <p>관리소장님이 보신 곳부터 고르세요.<br>맞는 공법과 사례로 바로 이어집니다.</p>
         <a class="btn btn--action" href="contact.html?part=roof#form" data-vt-cta>지붕·옥상 시공 문의</a>
       </div>
     </div>
@@ -40,8 +49,9 @@
           <ul class="vs__certs" aria-label="특허증 5장. 누르면 크게 봅니다"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1134486.webp" data-cert-title="특허 제10-1134486호 노출식 차열 복합방수공법"><img src="img/cert/10-1134486.webp" alt="" width="500" height="705" loading="lazy"><span class="cert__name">노출식 차열 복합방수공법</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1606867.webp" data-cert-title="특허 제10-1606867호 습기유도로 적용 옥상방수공법"><img src="img/cert/10-1606867.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">습기유도로 적용 옥상방수공법</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1753604.webp" data-cert-title="특허 제10-1753604호 무기질 복합 방수공법"><img src="img/cert/10-1753604.webp" alt="" width="594" height="841" loading="lazy"><span class="cert__name">무기질 복합 방수공법</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2119478.webp" data-cert-title="특허 제10-2119478호 건물 옥상면 반사차열공법"><img src="img/cert/10-2119478.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">건물 옥상면 반사차열공법</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2470658.webp" data-cert-title="특허 제10-2470658호 탄성 복합방수공법"><img src="img/cert/10-2470658.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">탄성 복합방수공법</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-roof-t">지붕</h3>
-          <ul class="vs__rows"><li><a href="technology.html#roofguard"><span><b>지붕·옥상</b><small>탑층 세대 누수, 방수층 들뜸·균열</small></span><em>루프가드</em></a></li><li><a href="technology.html#polyurea"><span><b>수조·급한 누수</b><small>분사 후 수십 초 안에 굳는 이음새 없는 방수막</small></span><em>폴리우레아</em></a></li></ul>
+          <h3 id="s-roof-t">지붕</h3><div class="vs__sym"><h4>이런 게 보이면</h4><ul><li>균열</li><li>들뜸</li><li>누수</li><li>박리</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#roofguard"><span><b>지붕·옥상</b></span><em>루프가드</em></a></li><li><a href="technology.html#polyurea"><span><b>수조·급한 누수</b></span><em>폴리우레아</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=roof">지붕 시공 사례 <b class="num">10</b>곳 보기</a>
           <p class="vs__note">루프가드 중도 신장률 <b class="num">618%</b> (품질기준 300% 이상) · 회사 시험성적서</p>
         </div>
       </section>
@@ -51,8 +61,9 @@
           <ul class="vs__certs" aria-label="특허증 3장. 누르면 크게 봅니다"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1857764.webp" data-cert-title="특허 제10-1857764호 건축물 외벽 시트보수공법 및 고정장치"><img src="img/cert/10-1857764.webp" alt="" width="595" height="841" loading="lazy"><span class="cert__name">건축물 외벽 시트보수공법 및 고정장치</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2470660.webp" data-cert-title="특허 제10-2470660호 건물 외벽 보수 보강 및 방수공법"><img src="img/cert/10-2470660.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">건물 외벽 보수 보강 및 방수공법</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2596351.webp" data-cert-title="특허 제10-2596351호 융복합형 차열방수페인트"><img src="img/cert/10-2596351.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">융복합형 차열방수페인트</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-wall-t">외벽</h3><p class="vs__slogan">민원은 줄이고, 책임은 분명하게</p>
-          <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>외벽</b><small>외벽 균열, 재도장, ALC·적벽돌 누수</small></span><em>월터가드</em></a></li><li><a href="technology.html#aireka"><span><b>균열 진단</b><small>드론으로 찍고 AI가 균열 위치·길이를 찾습니다</small></span><em>에어레카</em></a></li></ul>
+          <h3 id="s-wall-t">외벽</h3><div class="vs__sym"><h4>이런 게 보이면</h4><ul><li>미세 균열</li><li>백화</li><li>단차·박리</li><li>창문 코킹 균열</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>외벽</b></span><em>월터가드</em></a></li><li><a href="technology.html#aireka"><span><b>균열 진단</b></span><em>에어레카</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=wall">외벽 시공 사례 <b class="num">7</b>곳 보기</a>
           <p class="vs__note">사진 위 네모는 이해를 돕는 예시이며, 실제 진단 결과가 아닙니다.</p>
         </div>
       </section>
@@ -62,8 +73,9 @@
           <ul class="vs__certs" aria-label="특허증 3장. 누르면 크게 봅니다"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1924227.webp" data-cert-title="특허 제10-1924227호 바닥재 시공방법 및 바닥재"><img src="img/cert/10-1924227.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">바닥재 시공방법 및 바닥재</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2485610.webp" data-cert-title="특허 제10-2485610호 내마모성 및 차열성 미끄럼방지 포장재"><img src="img/cert/10-2485610.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">내마모성 및 차열성 미끄럼방지 포장재</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2864606.webp" data-cert-title="특허 제10-2864606호 친환경 폴리우레탄계 포장도료"><img src="img/cert/10-2864606.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">친환경 폴리우레탄계 포장도료</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-floor-t">바닥</h3>
-          <ul class="vs__rows"><li><a href="technology.html#roadguard"><span><b>단지 도로</b><small>교차로·경사로·어린이 보호구역 미끄럼방지</small></span><em>로드가드</em></a></li><li><a href="technology.html#penterguard"><span><b>지하주차장</b><small>주차장 분진·마모, 미끄럼, 긴급 방수</small></span><em>펜터가드</em></a></li></ul>
+          <h3 id="s-floor-t">바닥</h3><div class="vs__sym"><h4>이런 게 보이면</h4><ul><li>분진</li><li>타이어 자국</li><li>미끄럼</li><li>낙상</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#roadguard"><span><b>단지 도로</b></span><em>로드가드</em></a></li><li><a href="technology.html#penterguard"><span><b>지하주차장</b></span><em>펜터가드</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=floor">바닥 시공 사례 <b class="num">13</b>곳 보기</a>
           
         </div>
       </section>
@@ -71,43 +83,3 @@
     </div>
   </div>
 </section>
-
-<section class="vc" aria-labelledby="case-title">
-  <div class="wrap vc__in">
-    <div class="vc__text">
-      <h2 id="case-title"><span>부산 LG메트로시티,</span> <span class="vc__sub">루프가드 시공 전후</span></h2>
-      <div class="vc__side">
-        <p>슁글이 날아가 바닥이 드러난 지붕 가장자리를 루프가드로 다시 덮었습니다. 사진은 옥상남TV 「Before VS After」 영상의 2:00, 2:09 장면입니다.</p>
-        <div class="vc__btns">
-          <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">이 공법으로 문의</a>
-          <a class="link" href="cases.html">전국 시공 사례 보기</a>
-        </div>
-      </div>
-    </div>
-    <div class="vc__pair">
-      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_before.webp" alt="시공 전: 슁글이 날아가 콘크리트 바닥이 드러난 지붕 가장자리" width="700" height="320" loading="lazy"><figcaption><span class="tag tag--before">시공 전</span> 슁글이 날아간 가장자리</figcaption></figure>
-      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_after.webp" alt="시공 후: 루프가드로 덮은 파란 지붕 가장자리" width="700" height="320" loading="lazy"><figcaption><span class="tag">시공 후</span> 루프가드로 다시 덮은 가장자리</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="vq" aria-labelledby="cta-title">
-  <div class="wrap vq__in">
-    <div class="vq__text">
-      <h2 id="cta-title">우리 건물 상황을<br>알려 주세요</h2>
-      <p>문제가 있는 곳을 고르시면 신청서에 미리 표시해 둡니다</p>
-    </div>
-    <div class="vq__act">
-      <div class="seg" role="group" aria-label="증상 고르기"><a href="contact.html?part=roof#form">지붕이 새요</a><a href="contact.html?part=wall#form">외벽이 갈라져요</a><a href="contact.html?part=floor#form">바닥이 미끄러워요</a></div>
-      <div class="vq__row"><a class="btn btn--action" href="contact.html#form">시공 문의</a><a class="vq__tel num" href="tel:15997041"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg>1599-7041</a></div>
-      <p class="vq__more"><a href="contact.html?type=customer#form">펜테크가 시공한 단지인가요? 기존 고객 문의</a></p>
-    </div>
-  </div>
-</section>
-
-<div class="partner-band">
-  <div class="wrap partner-band__in">
-    <p><b>전국에서 펜테크 공법을 함께 시공할 협약사를 모집합니다</b><span>지금 <span class="num">89</span>곳과 함께합니다</span></p>
-    <a class="btn btn--navy" href="partner-inquiry.html">협약 문의</a>
-  </div>
-</div>

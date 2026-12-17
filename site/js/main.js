@@ -95,7 +95,7 @@
   /* 글자 크기 단추·띠 배너 닫기는 버전 2(2026-12-14)에서 뺐다. 예전에 고른 글자 크기가 남아 있지 않게 지운다 */
   try { localStorage.removeItem('pt-fs'); localStorage.removeItem('pt-strip-hide'); } catch (e) {}
 
-  /* ---- 헤더: 스크롤 시 높이 줄이기 ---- */
+  /* ---- 헤더: 스크롤 시 is-small (2026-12-17부터 높이는 그대로, tokens.css --pt-header-h-small = 80px) ---- */
   var header = $('[data-header]');
   var onScroll = function () { header.classList.toggle('is-small', window.scrollY > 40); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -213,15 +213,27 @@
       if (i === vtCur) return; vtCur = i;
       vtWords.forEach(function (w) { w.classList.toggle('is-on', +w.dataset.vtWord === i); });
       var s = vtScenes[i]; s.classList.add('is-seen');
+      vtScenes.forEach(function (x) { x.classList.toggle('is-cur', x === s); }); /* 장면이 바뀔 때 새 장면 글이 차례로 올라옴(CSS 움직임 묶음) */
       if (vtCta) { vtCta.textContent = s.dataset.cta; vtCta.setAttribute('href', s.dataset.href); }
     };
     var vtPinned = function () { return vt.classList.contains('is-pinned'); };
-    var vtRange = function () { return vt.offsetHeight - vtPin.offsetHeight; };
+    /* 옆으로 흐르는 구간. 끝(바닥 장면)에 화면 높이 70%만큼 더 머문 뒤 다음 구역으로 넘어간다 (2026-12-17 사용자 요청 「바닥 보는 시간 부족」) */
+    var vtRange = function () { return Math.max(1, vt.offsetHeight - vtPin.offsetHeight * 1.7); };
+    /* 스크롤한 만큼 옆으로 흐른다. 멈춤·맞춤 없이, 따라가는 움직임만 부드럽게(매 프레임 남은 거리의 14%씩) (2026-12-17 사용자 요청) */
+    var vtX = -1, vtGoal = 0, vtRaf = 0;
+    var vtFrame = function () {
+      vtX += (vtGoal - vtX) * 0.14;
+      if (Math.abs(vtGoal - vtX) < 0.0005) vtX = vtGoal;
+      vtRail.style.setProperty('--vt-p', vtX.toFixed(4));
+      vtRaf = vtX === vtGoal ? 0 : requestAnimationFrame(vtFrame);
+    };
     var vtUpdate = function () {
       if (!vtPinned()) return;
       var p = Math.min(1, Math.max(0, (hSmall() - vt.getBoundingClientRect().top) / Math.max(1, vtRange())));
-      vtRail.style.setProperty('--vt-p', p.toFixed(4));
       vtOn(Math.round(p * (vtN - 1)));
+      vtGoal = p;
+      if (vtX < 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) { vtX = p; vtRail.style.setProperty('--vt-p', p.toFixed(4)); return; }
+      if (!vtRaf) vtRaf = requestAnimationFrame(vtFrame);
     };
     /* 외벽 사진의 균열 상자: 사진이 잘린 만큼 계산해 원본 사진 기준 자리(왼쪽 16%, 위 34%, 폭 9%, 높이 36%)에 둔다 */
     var vtBox = function () {
@@ -292,6 +304,99 @@
     rvEls.forEach(function (el) { rvIo.observe(el); });
   }
 
+  /* ---- 메인 움직임·상호작용 (2026-12-17 사용자 요청). CSS 「메인 움직임·상호작용」 묶음과 짝.
+     사용자 PC가 움직임 줄이기 상태라 그 설정으로 끄지 않는다(4장 「움직임」). 무한 반복 없음 ---- */
+  /* 방향을 따라가는 밑줄: 들어온 쪽에서 그어지고, 나간 쪽으로 빠진다 (모든 쪽 헤더·바닥글 + 메인 링크) */
+  var hlSide = function (el, e) { var r = el.getBoundingClientRect(); el.style.setProperty('--hl-o', e.clientX < r.left + r.width / 2 ? 'left' : 'right'); };
+  $$('.gnb__link, .footer__nav a, .vs__more, .vg__aw a, .vs__rows li').forEach(function (el) {
+    el.addEventListener('mouseenter', function (e) { hlSide(el, e); });
+    el.addEventListener('mouseleave', function (e) { hlSide(el, e); });
+  });
+  /* 메가메뉴 칸 안 링크가 차례로 내려오게 순번 */
+  $$('.mega__col').forEach(function (c) { $$(':scope > a, li', c).forEach(function (a, i) { a.style.setProperty('--i', i); }); });
+
+  if (document.body.dataset.page === 'index' && 'IntersectionObserver' in window) {
+    html.classList.add('mo-on');
+    /* 첫 화면 제목: 낱말마다 가림막(.sw)으로 싸서 하나씩 올라오게. 줄바꿈(<br>)은 그대로 */
+    $$('[data-split]').forEach(function (t) {
+      var k = 0;
+      Array.prototype.slice.call(t.childNodes).forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var o = document.createElement('span'), i = document.createElement('span');
+          o.className = 'sw'; i.textContent = w; i.style.setProperty('--i', k++);
+          o.appendChild(i); frag.appendChild(o);
+        });
+        t.replaceChild(frag, n);
+      });
+      setTimeout(function () { t.classList.add('is-done'); }, 250 + k * 90 + 1200); /* 다 올라오면 가림막을 풀어 글자 그림자가 잘리지 않게 */
+    });
+
+    /* 화면에 들어오면 한 번: 지붕·외벽·바닥 머리 */
+    var moIo = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); moIo.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    /* 실적 칸은 들어올 때마다 다시(2026-12-17 「일회용으로 쓰이지 않게」): 화면 밖으로 완전히 나가면 처음 자리로 */
+    var vgIo = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (en) { if (en.isIntersecting && !en.target.classList.contains('is-in')) { en.target.style.setProperty('--i', k++); en.target.classList.add('is-in'); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    var vgOut = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (!en.isIntersecting) en.target.classList.remove('is-in'); });
+    });
+    $$('.vg > li').forEach(function (li) { vgIo.observe(li); vgOut.observe(li); });
+    var vtEl = $('[data-vt]');
+    if (vtEl) {
+      moIo.observe(vtEl);
+      /* 장면 안 글·특허증의 순번 */
+      $$('.vs', vtEl).forEach(function (s) {
+        $$('.vs__text > *', s).forEach(function (c, i) { c.style.setProperty('--i', i); });
+        $$('.vs__certs li', s).forEach(function (c, i) { c.style.setProperty('--i', i + 2); });
+      });
+    }
+
+    /* 스크롤에 붙는 움직임: 첫 화면 사진이 덮이는 정도(--vhp)와 스카이라인 건물이 솟는 정도(--skp) */
+    var vh = $('.vh'), vr = $('.vr'), moTick = false;
+    var moScroll = function () {
+      moTick = false;
+      var H = window.innerHeight;
+      if (vh && vr) {
+        var top = vr.getBoundingClientRect().top, hh = vh.offsetHeight;
+        var vhp = Math.min(1, Math.max(0, (vh.getBoundingClientRect().bottom - top) / (hh * 0.9)));
+        vh.style.setProperty('--vhp', vhp.toFixed(4));
+        vr.style.setProperty('--skp', Math.min(1, Math.max(0, (H - top) / (H * 0.95))).toFixed(4));
+      }
+    };
+    var moReq = function () { if (!moTick) { moTick = true; requestAnimationFrame(moScroll); } };
+    window.addEventListener('scroll', moReq, { passive: true });
+    window.addEventListener('resize', moReq);
+    moScroll();
+  }
+
+  /* ---- 바닥글 큰 「시공 문의 →」: 화면에 들어오면 한 자씩 한 번 내려앉는다. 움직임 줄이기 설정이면 하지 않는다 ---- */
+  var bigTxt = $('.footer__big [data-chars]');
+  if (bigTxt && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var bigA = bigTxt.parentNode, word = bigTxt.textContent;
+    bigTxt.textContent = '';
+    Array.prototype.forEach.call(word, function (c, i) {
+      var o = document.createElement('span'), n = document.createElement('span');
+      o.className = 'ch'; n.className = 'ci';
+      n.textContent = c === ' ' ? '\u00a0' : c;
+      n.style.setProperty('--i', i);
+      o.appendChild(n); bigTxt.appendChild(o);
+    });
+    bigA.classList.add('is-armed');
+    var bigIo = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      bigA.classList.add('is-in');
+      bigIo.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px' });
+    bigIo.observe(bigA);
+  }
+
   /* ---- 탭 (기술공법, 회사 소개): 주소의 #에 맞는 탭을 연다 ---- */
   var tabs = $('[data-tabs]');
   if (tabs) {
@@ -317,7 +422,13 @@
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
-    var fromHash = function (smooth) { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id), smooth === true); };
+    var fromHash = function (smooth) {
+      var id = location.hash.slice(1), el = id && document.getElementById(id);
+      /* 탭 안쪽 자리(#press 등): 그 탭을 열고 그 자리로 */
+      var pane = el && el.getAttribute('role') !== 'tabpanel' && el.closest('[role="tabpanel"]');
+      if (pane) { select(pane.id, false); requestAnimationFrame(function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (hSmall ? hSmall() : 80) - 64, behavior: 'instant' }); }); return; }
+      select(id, !!el, smooth === true);
+    };
     window.addEventListener('hashchange', function () { fromHash(true); }); fromHash();
   }
 

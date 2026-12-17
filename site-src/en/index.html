@@ -1,33 +1,43 @@
 <!-- 메인 버전 2 (2026-12-14 사용자 결정 「버전2대로」, 친구의 「펜테크 시안 버전 비교」 버전 2)
-     구역 다섯 개, 넓은 화면(16:9·16:10)에서 한 구역이 한 화면에 꼭 맞는다.
+     구역 세 개: 첫 화면, 실적 격자, 지붕·외벽·바닥.
      1 첫 화면: 제목 「경험에 데이터를 더하다」 + 한 문장 + 버튼 2개 + AI 링크, 아래 넓은 사진
      2 지붕·외벽·바닥: 화면에 고정된 채 옆으로 넘어간다(넓은 화면). 지나가는 장면의 단어만 남색, 시공 문의 버튼 글자도 따라 바뀜. 휴대폰은 세로로, 위에 붙는 세 단어 띠
      3 시공 전후: 같은 단지 지붕 가장자리 전·후 두 장을 나란히(구도가 달라 선으로 가르지 않음)
      4 남색 문의 띠: 증상 세그먼트 버튼 3개 → 신청서에 부위가 미리 골라짐
      5 협력사 모집 띠 -->
+<div class="vhr" data-vhr>
 <section class="vh" aria-labelledby="hero-title">
-  <div class="wrap vh__top">
-    <h1 class="vh__title" id="hero-title">Experience,<br>plus <em>data</em></h1>
-    <div class="vh__side">
-      <p class="vh__desc">Since 2007 we have repaired apartment buildings.<br>Now drones and AI check the cracks first.<br><b class="num">14</b> patent certificates, <b class="num">89</b> partner contractors.</p>
-      <div class="vh__btns">
-        <a class="btn btn--action" href="contact.html#form">Request a Quote</a>
-        <a class="btn btn--line" href="technology.html">Our methods</a>
-      </div>
-      <a class="vh__ai" href="technology.html#aireka">Drones and AI find wall cracks first</a>
-    </div>
-  </div>
   <div class="vh__photo">
     <img src="img/main/hero_02.webp" srcset="img/main/hero_02-900.webp 900w, img/main/hero_02.webp 1782w" sizes="100vw" alt="Drone view of a high-rise apartment complex with blue metal roofs and white walls" width="1782" height="901" fetchpriority="high">
   </div>
+  <div class="wrap vh__in">
+    <h1 class="vh__title" data-split id="hero-title">Experience,<br>plus data</h1>
+    <div class="vh__side">
+      <p class="vh__desc">Since 2007 we have repaired apartment buildings.<br>Now drones and AI check the cracks first.</p>
+      <div class="vh__btns">
+        <a class="btn btn--action" href="contact.html#form">Request a Quote</a>
+        <a class="btn btn--ghost" href="technology.html">Our methods</a>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="vr" aria-labelledby="rec-title">
+  <svg class="vr__sky" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><path style="--k:0.13" d="M0 160V26h96V160ZM30 26V8h36V26Z"/><path style="--k:0.1" d="M104 160V26h72V160ZM134 26V16h32V26ZM142 16V8h16V16Z"/><path style="--k:0.34" d="M188 160V102h72V160ZM218 102V92h32V102Z"/><path style="--k:0.15" d="M280 160V40h96V160ZM290 40V22h43V40ZM301 22V14h21V22Z"/><path style="--k:0.38" d="M404 160V102h64V160ZM437 102V92h19V102Z"/><path style="--k:0.35" d="M480 160V52h96V160ZM528 52V30h3V52Z"/><path style="--k:0.27" d="M588 160V102h96V160ZM633 102V88h36V102ZM642 88V80h18V88Z"/><path style="--k:0.5" d="M712 160V40h64V160ZM745 40V26h19V40ZM748 26V18h12V26Z"/><path style="--k:0.35" d="M804 160V64h64V160ZM824 64V54h24V64Z"/><path style="--k:0.54" d="M868 160V90h72V160ZM904 90V68h3V90Z"/><path style="--k:0.43" d="M960 160V64h128V160ZM1013 64V54h57V64Z"/><path style="--k:0.49" d="M1100 160V102h84V160ZM1129 102V92h25V102ZM1135 92V84h12V92Z"/><path style="--k:0.66" d="M1184 160V102h64V160ZM1192 102V84h24V102Z"/><path style="--k:0.86" d="M1268 160V90h112V160Z"/><path style="--k:0.63" d="M1400 160V64h128V160ZM1416 64V54h48V64ZM1428 54V46h24V54Z"/><path class="vr__base" d="M0 150H1440V160H0Z"/></svg>
+  <div class="vr__body">
+    <div class="wrap">
+      <h2 class="sr-only" id="rec-title">Pentech's record and projects</h2>
+      <ul class="vg"><li class="vg__ph"><img src="img/tech/1/ex_11.webp" alt="" width="378" height="272" loading="lazy"><span>LG Metro City, Busan</span></li><li class="vg__t"><a href="about.html"><b class="num">2007</b><span>Founded</span></a></li><li class="vg__ph"><img src="img/tech/2/ex_05.webp" alt="" width="1280" height="720" loading="lazy"><span>Raemian Apartments, Seocho</span></li><li class="vg__t vg__t--w"><a href="technology.html#patent"><b class="num">14</b><span>Patent certificates</span></a></li><li class="vg__t vg__t--w"><a href="partner.html"><b class="num">89</b><span>Partner contractors</span></a></li><li class="vg__ph"><img src="img/tech/1/ex_10.webp" alt="" width="378" height="272" loading="lazy"><span>Okbit Village Ilshin Complex 13, Goyang</span></li><li class="vg__aw"><h3>Awards</h3><ul><li><span class="num">2026</span>Korea Industry Grand Prize</li><li><span class="num">2026</span>Korea AI Industry Grand Prize</li><li><span class="num">2025</span>22nd New Growth Management Awards</li></ul><a href="technology.html#patent">Patents, certifications &amp; press</a></li><li class="vg__ph"><img src="img/tech/2/ex_03.webp" alt="" width="378" height="272" loading="lazy"><span>Samdo Apartments, Pohang</span></li><li class="vg__t"><a href="technology.html#press"><b class="num">35</b><span>Press articles</span></a></li><li class="vg__ph"><img src="img/tech/2/ex_01.webp" alt="" width="378" height="272" loading="lazy"><span>DMC Hanyang Apartments</span></li><li class="vg__more"><a href="cases.html"><b>See all<br>projects</b><span>Roof · Wall · Floor</span></a></li></ul>
+    </div>
+  </div>
+</section>
+</div>
 
 <section class="vt" aria-labelledby="toc-title" data-vt>
   <div class="vt__pin" data-vt-pin>
     <div class="wrap vt__head">
       <h2 class="vt__title" id="toc-title"><span class="vt__words"><a href="#s-roof" data-vt-word="0" class="is-on">Roofs</a>, <a href="#s-wall" data-vt-word="1">walls</a>, <a href="#s-floor" data-vt-word="2">floors</a></span><span>Where is the problem?</span></h2>
       <div class="vt__side">
-        <p>Start with what you see.<br>Each part leads to the right method and projects.</p>
         <a class="btn btn--action" href="contact.html?part=roof#form" data-vt-cta>Roof quote request</a>
       </div>
     </div>
@@ -40,8 +50,9 @@
           <ul class="vs__certs" aria-label="5 patent certificates. Select one to enlarge"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1134486.webp" data-cert-title="Patent No. 10-1134486, Exposed heat-shield composite waterproofing"><img src="img/cert/10-1134486.webp" alt="" width="500" height="705" loading="lazy"><span class="cert__name">Exposed heat-shield composite waterproofing</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1606867.webp" data-cert-title="Patent No. 10-1606867, Rooftop waterproofing with moisture channels"><img src="img/cert/10-1606867.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Rooftop waterproofing with moisture channels</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1753604.webp" data-cert-title="Patent No. 10-1753604, Inorganic composite waterproofing"><img src="img/cert/10-1753604.webp" alt="" width="594" height="841" loading="lazy"><span class="cert__name">Inorganic composite waterproofing</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2119478.webp" data-cert-title="Patent No. 10-2119478, Reflective heat-shield method for rooftops"><img src="img/cert/10-2119478.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Reflective heat-shield method for rooftops</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2470658.webp" data-cert-title="Patent No. 10-2470658, Elastic composite waterproofing"><img src="img/cert/10-2470658.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Elastic composite waterproofing</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-roof-t">Roofs</h3>
-          <ul class="vs__rows"><li><a href="technology.html#roofguard"><span><b>Roofs and rooftops</b><small>Top-floor leaks, blistering and cracked coatings</small></span><em>Roof Guard</em></a></li><li><a href="technology.html#polyurea"><span><b>Tanks and urgent leaks</b><small>A seamless membrane that sets within seconds of spraying</small></span><em>Polyurea</em></a></li></ul>
+          <h3 id="s-roof-t">Roofs</h3><div class="vs__sym"><h4>Signs to look for</h4><ul><li>Cracks</li><li>Blistering</li><li>Leaks</li><li>Peeling</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#roofguard"><span><b>Roofs and rooftops</b></span><em>Roof Guard</em></a></li><li><a href="technology.html#polyurea"><span><b>Tanks and urgent leaks</b></span><em>Polyurea</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=roof">See <b class="num">10</b> roof projects</a>
           <p class="vs__note">Roof Guard elongation at break, mid coat: <b class="num">618%</b> (standard: 300% or more) · company test report</p>
         </div>
       </section>
@@ -51,8 +62,9 @@
           <ul class="vs__certs" aria-label="3 patent certificates. Select one to enlarge"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1857764.webp" data-cert-title="Patent No. 10-1857764, Sheet repair method for exterior walls"><img src="img/cert/10-1857764.webp" alt="" width="595" height="841" loading="lazy"><span class="cert__name">Sheet repair method for exterior walls</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2470660.webp" data-cert-title="Patent No. 10-2470660, Wall repair, reinforcement and waterproofing"><img src="img/cert/10-2470660.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Wall repair, reinforcement and waterproofing</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2596351.webp" data-cert-title="Patent No. 10-2596351, Hybrid heat-shield waterproof paint"><img src="img/cert/10-2596351.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Hybrid heat-shield waterproof paint</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-wall-t">Walls</h3><p class="vs__slogan">Fewer complaints, clear accountability</p>
-          <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>Exterior walls</b><small>Wall cracks, repainting, leaks through ALC and brick</small></span><em>Wallter Guard</em></a></li><li><a href="technology.html#aireka"><span><b>Crack check</b><small>A drone takes photos and AI finds where the cracks are and how long</small></span><em>AIREKA drone</em></a></li></ul>
+          <h3 id="s-wall-t">Walls</h3><div class="vs__sym"><h4>Signs to look for</h4><ul><li>Hairline cracks</li><li>Efflorescence</li><li>Peeling finish</li><li>Window caulking cracks</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#wallterguard"><span><b>Exterior walls</b></span><em>Wallter Guard</em></a></li><li><a href="technology.html#aireka"><span><b>Crack check</b></span><em>AIREKA drone</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=wall">See <b class="num">7</b> wall projects</a>
           <p class="vs__note">The box on the photo is an example, not a real inspection result.</p>
         </div>
       </section>
@@ -62,8 +74,9 @@
           <ul class="vs__certs" aria-label="3 patent certificates. Select one to enlarge"><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-1924227.webp" data-cert-title="Patent No. 10-1924227, Floor material and installation method"><img src="img/cert/10-1924227.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Floor material and installation method</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2485610.webp" data-cert-title="Patent No. 10-2485610, Wear-resistant, heat-shield anti-slip paving"><img src="img/cert/10-2485610.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Wear-resistant, heat-shield anti-slip paving</span></button></li><li><button class="cert vs__cert" type="button" data-cert="img/cert/10-2864606.webp" data-cert-title="Patent No. 10-2864606, Eco-friendly polyurethane paving paint"><img src="img/cert/10-2864606.webp" alt="" width="595" height="842" loading="lazy"><span class="cert__name">Eco-friendly polyurethane paving paint</span></button></li></ul>
         </div>
         <div class="vs__text">
-          <h3 id="s-floor-t">Floors</h3>
-          <ul class="vs__rows"><li><a href="technology.html#roadguard"><span><b>Roads in the complex</b><small>Anti-slip for intersections, ramps and school zones</small></span><em>Road Guard</em></a></li><li><a href="technology.html#penterguard"><span><b>Parking garages</b><small>Dust and wear, slips, urgent leaks</small></span><em>Penter Guard</em></a></li></ul>
+          <h3 id="s-floor-t">Floors</h3><div class="vs__sym"><h4>Signs to look for</h4><ul><li>Dust</li><li>Tire marks</li><li>Slipping</li><li>Falls</li></ul></div>
+          <ul class="vs__rows"><li><a href="technology.html#roadguard"><span><b>Roads in the complex</b></span><em>Road Guard</em></a></li><li><a href="technology.html#penterguard"><span><b>Parking garages</b></span><em>Penter Guard</em></a></li></ul>
+          <a class="vs__more" href="cases.html?part=floor">See <b class="num">13</b> floor projects</a>
           
         </div>
       </section>
@@ -71,43 +84,3 @@
     </div>
   </div>
 </section>
-
-<section class="vc" aria-labelledby="case-title">
-  <div class="wrap vc__in">
-    <div class="vc__text">
-      <h2 id="case-title"><span>LG Metro City, Busan:</span> <span class="vc__sub">before and after Roof Guard</span></h2>
-      <div class="vc__side">
-        <p>A roof edge whose shingles had blown off, re-covered with Roof Guard. Frames at 2:00 and 2:09 of the RoofmanTV “Before VS After” video (in Korean).</p>
-        <div class="vc__btns">
-          <a class="btn btn--action" href="contact.html?part=roof&amp;method=roofguard#form">Ask about this method</a>
-          <a class="link" href="cases.html">See all projects</a>
-        </div>
-      </div>
-    </div>
-    <div class="vc__pair">
-      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_before.webp" alt="Before: a roof edge with the shingles blown off and the concrete exposed" width="700" height="320" loading="lazy"><figcaption><span class="tag tag--before">Before</span> Shingles blown off</figcaption></figure>
-      <figure class="vc__fig"><img class="vc__img" src="img/main/roof_after.webp" alt="After: a blue roof edge covered with Roof Guard" width="700" height="320" loading="lazy"><figcaption><span class="tag">After</span> Re-covered with Roof Guard</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="vq" aria-labelledby="cta-title">
-  <div class="wrap vq__in">
-    <div class="vq__text">
-      <h2 id="cta-title">Tell us about<br>your building</h2>
-      <p>Pick the problem and we fill it in on the form for you</p>
-    </div>
-    <div class="vq__act">
-      <div class="seg" role="group" aria-label="Pick a problem"><a href="contact.html?part=roof#form">The roof leaks</a><a href="contact.html?part=wall#form">The walls are cracking</a><a href="contact.html?part=floor#form">The floor is slippery</a></div>
-      <div class="vq__row"><a class="btn btn--action" href="contact.html#form">Request a Quote</a></div>
-      <p class="vq__more"><a href="contact.html?type=customer#form">Did Pentech work on your complex? Existing customer inquiry</a></p>
-    </div>
-  </div>
-</section>
-
-<div class="partner-band">
-  <div class="wrap partner-band__in">
-    <p><b>We are recruiting contractors to apply Pentech methods across Korea</b><span><span class="num">89</span> partners work with us today</span></p>
-    <a class="btn btn--navy" href="partner-inquiry.html">Partnership inquiry</a>
-  </div>
-</div>

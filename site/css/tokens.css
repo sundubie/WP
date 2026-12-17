@@ -20,8 +20,8 @@
   --pt-success:  #157F3B;
   --pt-error:    #C62828;
 
-  /* 글자: IBM Plex Sans KR 한 가족, 본문 18px (2026-12-14 버전 2 디자인. 이전 Pretendard) */
-  --pt-font: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* 글자: Pretendard 한 가족, 본문 18px (2026-12-17 다시 Pretendard. 12-14~12-17은 IBM Plex Sans KR) */
+  --pt-font: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --pt-fs-display: clamp(2.125rem, 1.2rem + 3.2vw, 3.25rem);
   --pt-fs-h1: clamp(1.875rem, 1.3rem + 1.8vw, 2.5rem);
   --pt-fs-h2: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
@@ -46,10 +46,11 @@
 
   /* 크기 */
   --pt-strip-h: 40px;
-  /* 헤더 (2026-12-14 버전 2): 위 줄을 없애고 한 줄 80px. 검색·전화는 메뉴 줄 오른쪽에. 스크롤하면 72px */
+  /* 헤더 (2026-12-14 버전 2): 위 줄을 없애고 한 줄 80px. 검색·전화는 메뉴 줄 오른쪽에.
+     2026-12-17 사용자 요청: 스크롤해도 높이가 줄지 않는다(예전 72px). 작은 값도 80px로 두어 고정 위치 계산이 같은 값을 쓴다 */
   --pt-hbar-h: 0px;
   --pt-header-h: 80px;
-  --pt-header-h-small: 72px;
+  --pt-header-h-small: 80px;
   /* 맨 위 띠 배너는 넓은 화면에서 헤더와 함께 위에 붙어 있다 (2026-12-16). 붙어 있는 띠 높이 + 작은 헤더 = 늘 가려지는 높이 */
   --pt-stick: var(--pt-strip-h);
   --pt-top: calc(var(--pt-header-h-small) + var(--pt-stick));

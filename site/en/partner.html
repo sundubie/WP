@@ -19,12 +19,10 @@
 <link rel="alternate" hreflang="ko" href="../partner.html">
 <link rel="alternate" hreflang="en" href="partner.html">
 <link rel="icon" href="https://www.pentech.kr/images/common/favicon_site.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../css/tokens.css?v=70616f06">
-<link rel="stylesheet" href="../css/style.css?v=cbed647e">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script><script src="../js/data.js?v=2980bd59" defer></script><script src="../js/main.js?v=5c66e5c3" defer></script><script src="../js/partner.js?v=0094744e" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../css/tokens.css?v=bdd48932">
+<link rel="stylesheet" href="../css/style.css?v=c63d6fc5">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script><script src="../js/data.js?v=2980bd59" defer></script><script src="../js/main.js?v=fb7d5969" defer></script><script src="../js/partner.js?v=0094744e" defer></script>
 </head>
 <body data-page="partner">
 <a class="skip" href="#main">Skip to content</a>
@@ -108,11 +106,16 @@
 </main>
 <footer class="footer">
   <div class="wrap">
-    <div class="footer__top">
-      <a class="footer__logo" href="index.html"><img src="../img/logo.webp" alt="Pentech Co., Ltd." width="154" height="40"></a>
-      <nav class="footer__nav" aria-label="footer"><a href="about.html">About</a><a href="technology.html">Technology</a><a href="cases.html">Projects</a><a href="faq.html">FAQ</a><a href="partner.html">Partners</a><a href="contact.html">Request a Quote</a></nav>
+    <!-- 바닥글 (2026-12-17 사용자 요청): 물음 두 줄 + 큰 「시공 문의 →」 + 가는 선 아래 로고·메뉴·주소·아이콘.
+         큰 글자는 화면에 들어오면 한 자씩 한 번 내려앉는다 (main.js, 움직임 줄이기 설정이면 그대로 둔다) -->
+    <p class="footer__ask">Same problem in your building?<br>Pentech can help you fix it.</p>
+    <a class="footer__big" href="contact.html#form" aria-label="Request a Quote"><span data-chars>Request a Quote</span><span class="footer__arrow" aria-hidden="true">→</span></a>
+    <div class="footer__bottom">
+    <a class="footer__logo" href="index.html"><img src="../img/logo.webp" alt="Pentech Co., Ltd." width="154" height="40"></a>
+    <div class="footer__mid">
+      <nav class="footer__nav" aria-label="footer"><a href="about.html">About</a><a href="technology.html">Technology</a><a href="cases.html">Projects</a><a href="faq.html">FAQ</a><a href="partner.html">Partners</a></nav>
+      <div class="footer__info"><p><b>Head office & R&D center</b> 10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Plant 2</b> 27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Phone (Korea only)</b> 1599-7041</p></div>
     </div>
-    <div class="footer__info"><p><b>Head office & R&D center</b> 10 Bodojin-ro 73beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Plant 2</b> 27-1 Baekbeom-ro 810beon-gil, Seohae-gu, Incheon, Korea</p><p><b>Phone (Korea only)</b> 1599-7041</p></div>
     <div class="footer__tools">
       <!-- 유튜브·네이버 블로그·한/영: 아이콘만 (2026-12-16 사용자 요청). 이름은 aria-label·title.
            평소엔 남색, 마우스를 올리면 원래 색. 한/영은 올리면 옆에 「English」「한국어」가 나온다 (style.css .tool-ico) -->
@@ -121,6 +124,7 @@
       <a class="tool-ico tool-ico--lang" href="../partner.html" hreflang="ko" lang="ko" aria-label="한국어" data-lang-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="tool-ico__label" aria-hidden="true">한국어</span></a>
     </div>
     <p class="footer__note">© Pentech Co., Ltd.</p>
+    </div>
   </div>
 </footer>
 <div class="mbar mbar--one"><a class="btn btn--action" href="contact.html#form">Request a Quote</a></div>
