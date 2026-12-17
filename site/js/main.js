@@ -95,7 +95,7 @@
   /* 글자 크기 단추·띠 배너 닫기는 버전 2(2026-12-14)에서 뺐다. 예전에 고른 글자 크기가 남아 있지 않게 지운다 */
   try { localStorage.removeItem('pt-fs'); localStorage.removeItem('pt-strip-hide'); } catch (e) {}
 
-  /* ---- 헤더: 스크롤 시 높이 줄이기 ---- */
+  /* ---- 헤더: 스크롤 시 is-small (2026-12-17부터 높이는 그대로, tokens.css --pt-header-h-small = 80px) ---- */
   var header = $('[data-header]');
   var onScroll = function () { header.classList.toggle('is-small', window.scrollY > 40); };
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -326,17 +326,19 @@
       setTimeout(function () { t.classList.add('is-done'); }, 250 + k * 90 + 1200); /* 다 올라오면 가림막을 풀어 글자 그림자가 잘리지 않게 */
     });
 
-    /* 화면에 들어오면 한 번: 실적 칸, 지붕·외벽·바닥 머리 */
+    /* 화면에 들어오면 한 번: 지붕·외벽·바닥 머리 */
     var moIo = new IntersectionObserver(function (es) {
-      var k = 0;
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        if (el.matches('.vg > li')) el.style.setProperty('--i', k++);
-        el.classList.add('is-in'); moIo.unobserve(el);
-      });
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); moIo.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
-    $$('.vg > li').forEach(function (li) { moIo.observe(li); });
+    /* 실적 칸은 들어올 때마다 다시(2026-12-17 「일회용으로 쓰이지 않게」): 화면 밖으로 완전히 나가면 처음 자리로 */
+    var vgIo = new IntersectionObserver(function (es) {
+      var k = 0;
+      es.forEach(function (en) { if (en.isIntersecting && !en.target.classList.contains('is-in')) { en.target.style.setProperty('--i', k++); en.target.classList.add('is-in'); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    var vgOut = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (!en.isIntersecting) en.target.classList.remove('is-in'); });
+    });
+    $$('.vg > li').forEach(function (li) { vgIo.observe(li); vgOut.observe(li); });
     var vtEl = $('[data-vt]');
     if (vtEl) {
       moIo.observe(vtEl);
@@ -360,6 +362,30 @@
       }
     };
     var moReq = function () { if (!moTick) { moTick = true; requestAnimationFrame(moScroll); } };
+    /* 넓은 화면: 첫 화면에서 아래로 굴리면 남색 구역이 붙는 자리로 딱 옮겨 가고, 그 자리에서 위로 굴리면 맨 위로 (2026-12-17 사용자 요청).
+       옮겨 가는 동안 들어오는 휠은 막는다(트랙패드 관성 포함, 끝난 뒤 0.45초까지). 터치·키보드는 그대로 */
+    var vrMq = window.matchMedia('(min-width: 1024px) and (min-height: 760px)');
+    var vrBody = $('.vr__body'), snapping = false, snapEnd = 0, snapDir = 0;
+    var ptTop = function () { var cs = getComputedStyle(html); return (parseFloat(cs.getPropertyValue('--pt-header-h-small')) || 80) + (parseFloat(cs.getPropertyValue('--pt-stick')) || 0); };
+    var snapTo = function (y, dir) {
+      var y0 = window.scrollY, d = y - y0, t0 = null, dur = Math.min(1100, 600 + Math.abs(d) * 0.5);
+      snapping = true; snapDir = dir;
+      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      (function step(now) {
+        if (t0 === null) t0 = now;
+        var t = Math.min(1, (now - t0) / dur);
+        window.scrollTo({ top: y0 + d * ease(t), behavior: 'instant' });
+        if (t < 1) requestAnimationFrame(step); else { snapping = false; snapEnd = Date.now(); }
+      })(performance.now());
+    };
+    if (vrBody) window.addEventListener('wheel', function (e) {
+      if (!vrMq.matches || e.ctrlKey) return;
+      var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir) return;
+      if (snapping || (Date.now() - snapEnd < 450 && dir === snapDir)) { e.preventDefault(); return; }
+      var y = window.scrollY, target = Math.round(vrBody.getBoundingClientRect().top + y - ptTop());
+      if (dir > 0 && y < target - 2) { e.preventDefault(); snapTo(target, 1); }
+      else if (dir < 0 && y > 2 && y <= target + 2) { e.preventDefault(); snapTo(0, -1); }
+    }, { passive: false });
     window.addEventListener('scroll', moReq, { passive: true });
     window.addEventListener('resize', moReq);
     moScroll();
