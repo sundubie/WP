@@ -278,6 +278,21 @@
     vtMode(); vtOn(0);
   }
 
+  /* ---- 메인 「대표 솔루션」: 왼쪽 공법 목록에 마우스를 올리거나 초점을 주면 오른쪽이 그 공법으로 바뀐다.
+     누르면 기술공법의 그 공법 탭으로 간다(링크 그대로). 자동으로 넘어가지 않는다 ---- */
+  $$('[data-sol]').forEach(function (box) {
+    var picks = $$('[data-sol-pick]', box), items = $$('[data-sol-item]', box);
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    function pick(i) {
+      picks.forEach(function (a, k) { a.classList.toggle('is-on', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      items.forEach(function (it, k) { it.classList.toggle('is-on', k === i); });
+    }
+    picks.forEach(function (a, i) {
+      if (canHover) a.addEventListener('mouseenter', function () { pick(i); });
+      a.addEventListener('focus', function () { pick(i); });
+    });
+  });
+
   /* ---- 특허증·인증서·상표등록증: 누르면 창에서 크게 ---- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-cert]'); if (!b || !PT.openModal) return;
