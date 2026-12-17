@@ -1390,10 +1390,9 @@ html.mo-on .vt.is-in .vt__side { opacity: 1; transform: none; }
 .header.is-open .mega__col > a, .header.is-open .mega__col li { opacity: 1; transform: none; transition: opacity .45s var(--mo-ease), transform .55s var(--mo-ease); transition-delay: calc(.08s + var(--i, 0) * 35ms); }
 .mnav .mega__col > a, .mnav .mega__col li, .mnav__group > a, .mnav__group li { opacity: 1; transform: none; }
 
-/* 남색 실적 구역: 넓은 화면에서 스크롤하면 이 구역으로 딱 옮겨 가(main.js) 잠깐 붙어 있다가 더 내리면 넘어간다 (2026-12-17 사용자 요청, 「어디를 고칠까요?」 고정처럼).
-   격자가 한 화면에 들어가는 높이에서만. 붙어 있는 길이 --vr-hold */
+/* 남색 실적 구역: 넓은 화면에서는 화면 높이보다 조금 길게(115svh), 멈추거나 붙지 않고 평소처럼 스크롤 (2026-12-17 사용자 요청).
+   격자가 한 화면에 들어가는 높이에서만 */
 @media (min-width: 1024px) and (min-height: 760px) {
-  .vr { --vr-hold: 45svh; }
-  .vr__body { padding: 0; height: calc(var(--vh-fit) + var(--vr-hold)); }
-  .vr__body > .wrap { position: sticky; top: var(--pt-top); height: var(--vh-fit); display: flex; flex-direction: column; justify-content: center; }
+  .vr__body { padding: 0; min-height: 115svh; display: flex; }
+  .vr__body > .wrap { display: flex; flex-direction: column; justify-content: center; }
 }

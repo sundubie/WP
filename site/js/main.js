@@ -362,29 +362,6 @@
       }
     };
     var moReq = function () { if (!moTick) { moTick = true; requestAnimationFrame(moScroll); } };
-    /* 넓은 화면: 처음엔 평소처럼 스크롤되어 건물이 굴린 만큼 솟고, 붙는 자리까지 절반 넘게 내려오면 나머지를 천천히(1.4초 안팎) 옮겨 가 붙는다 (2026-12-17 사용자 요청 「너무 빨라서 건물이 안 보임」 「어느 정도 내려가다가」).
-       위로는 늘 평소처럼. 옮겨 가는 동안 들어오는 휠은 막는다(트랙패드 관성 포함, 끝난 뒤 0.45초까지). 터치·키보드는 그대로 */
-    var vrMq = window.matchMedia('(min-width: 1024px) and (min-height: 760px)');
-    var vrBody = $('.vr__body'), snapping = false, snapEnd = 0, snapDir = 0;
-    var ptTop = function () { var cs = getComputedStyle(html); return (parseFloat(cs.getPropertyValue('--pt-header-h-small')) || 80) + (parseFloat(cs.getPropertyValue('--pt-stick')) || 0); };
-    var snapTo = function (y, dir) {
-      var y0 = window.scrollY, d = y - y0, t0 = null, dur = Math.min(1600, 900 + Math.abs(d) * 1.2);
-      snapping = true; snapDir = dir;
-      var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-      (function step(now) {
-        if (t0 === null) t0 = now;
-        var t = Math.min(1, (now - t0) / dur);
-        window.scrollTo({ top: y0 + d * ease(t), behavior: 'instant' });
-        if (t < 1) requestAnimationFrame(step); else { snapping = false; snapEnd = Date.now(); }
-      })(performance.now());
-    };
-    if (vrBody) window.addEventListener('wheel', function (e) {
-      if (!vrMq.matches || e.ctrlKey) return;
-      var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0; if (!dir) return;
-      if (snapping || (Date.now() - snapEnd < 450 && dir === snapDir)) { e.preventDefault(); return; }
-      var y = window.scrollY, target = Math.round(vrBody.getBoundingClientRect().top + y - ptTop());
-      if (dir > 0 && y >= target * 0.5 && y < target - 2) { e.preventDefault(); snapTo(target, 1); }
-    }, { passive: false });
     window.addEventListener('scroll', moReq, { passive: true });
     window.addEventListener('resize', moReq);
     moScroll();
