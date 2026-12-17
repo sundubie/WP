@@ -1129,7 +1129,7 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 .vt__words a.is-on { color: var(--pt-navy-900); }
 .vt__words a:hover { color: var(--pt-navy-700); }
 .vt__side p { color: var(--pt-ink-sub); font-size: 1.0625rem; line-height: 1.6; word-break: keep-all; }
-.vt__side .btn { margin-top: var(--pt-s4); min-width: 220px; }
+.vt__side .btn { min-width: 220px; }
 .vt__band { display: none; }
 .vt__track { overflow: hidden; }
 .vt__rail { display: grid; gap: clamp(3rem, 2rem + 3vw, 5rem); padding-bottom: var(--pt-section); }
@@ -1171,10 +1171,10 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 
 /* 넓고 충분히 높은 화면: 장면 세 개가 화면에 고정된 채 옆으로 넘어간다 (main.js가 --vt-x를 스크롤에 맞춰 바꿈) */
 @media (min-width: 1024px) and (min-height: 700px) {
-  .vt.is-pinned { height: calc(var(--vh-fit) * 3); }
+  .vt.is-pinned { height: calc(var(--vh-fit) * 4.9); } /* 장면 사이 스크롤 길이 1.6화면 (2026-12-17 「너무 빠름」) + 바닥 장면에서 0.7화면 더 머묾 */
   .vt.is-pinned .vt__pin { position: sticky; top: var(--pt-top); height: var(--vh-fit); display: flex; flex-direction: column; overflow: hidden; }
   .vt.is-pinned .vt__track { flex: 1; min-height: 0; }
-  .vt.is-pinned .vt__rail { display: flex; gap: 0; max-width: none; padding: 0; height: 100%; transform: translate3d(calc(var(--vt-p, 0) * -200%), 0, 0); transition: transform 450ms var(--pt-ease); will-change: transform; } /* 장면 3개: 0 → -100% → -200%, 장면 단위로만 */
+  .vt.is-pinned .vt__rail { display: flex; gap: 0; max-width: none; padding: 0; height: 100%; transform: translate3d(calc(var(--vt-p, 0) * -200%), 0, 0); will-change: transform; } /* 장면 3개: 스크롤을 따라 옆으로 흐르고, 멈추면 가까운 장면에 맞춰진다(main.js) */
   .vt.is-pinned .vs { flex: 0 0 100%; padding: 0 max(var(--pt-gutter), calc((100% - var(--pt-container)) / 2)); align-content: start; }
   .vt.is-pinned .vs__photo { max-height: calc(var(--vh-fit) - 420px); min-height: 220px; aspect-ratio: auto; height: calc(var(--vh-fit) - 420px); }
 }
@@ -1197,6 +1197,23 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 .vg__t > span { font-size: 1.0625rem; font-weight: 600; color: var(--pt-navy-300); }
 .vg__t--w { background: #fff; color: var(--pt-navy-900); }
 .vg__t--w > span { color: var(--pt-ink-sub); }
+/* 숫자 칸을 누르면 해당 쪽으로 (2026-12-17 사용자 요청: 설립→회사 소개, 특허증→특허·인증·언론, 협약사→협약사 목록, 언론보도→언론보도) */
+.vg__t:has(> a) { padding: 0; }
+.vg__t > a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: inherit; text-decoration: none; }
+.vg__t > a > span { font-size: 1.0625rem; font-weight: 600; color: var(--pt-navy-300); }
+.vg__t--w > a > span { color: var(--pt-ink-sub); }
+/* 마우스를 올리면 「시공 사례 전체 보기」 칸과 같은 움직임(아래에서 차오름 + 숫자가 살짝 뜸). 색은 뒤집힌다: 파랑 칸 → 흰 바탕, 흰 칸 → 파랑 바탕 */
+.vg__t > a { position: relative; isolation: isolate; overflow: hidden; transition: color .45s var(--mo-ease); }
+.vg__t > a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--mo-ease); }
+.vg__t--w > a::before { background: var(--pt-navy-700); }
+.vg__t > a > span { transition: color .45s var(--mo-ease); }
+.vg__t > a:hover, .vg__t > a:focus-visible { color: var(--pt-navy-900); }
+.vg__t > a:hover > span, .vg__t > a:focus-visible > span { color: var(--pt-ink-sub); }
+.vg__t--w > a:hover, .vg__t--w > a:focus-visible { color: #fff; }
+.vg__t--w > a:hover > span, .vg__t--w > a:focus-visible > span { color: var(--pt-navy-300); }
+.vg__t > a:hover::before, .vg__t > a:focus-visible::before { transform: none; }
+.vg__t > a > b { transition: transform .6s var(--mo-ease); }
+.vg__t > a:hover > b, .vg__t > a:focus-visible > b { transform: translate3d(0, -6px, 0); }
 .vg__aw { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px 24px; background: #10133F; color: #fff; }
 .vg__aw h3 { font-size: 1rem; font-weight: 600; color: var(--pt-navy-300); }
 .vg__aw ul { display: grid; gap: 4px; }
@@ -1210,7 +1227,8 @@ dl.gloss div { border-top: 1px solid var(--pt-line); padding-top: var(--pt-s3); 
 .vg__more a:hover b, .vg__more a:focus-visible b { text-decoration: underline; text-underline-offset: 6px; }
 @media (max-width: 760px) {
   .vg { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(156px, auto); gap: 8px; }
-  .vg__t, .vg__aw, .vg__more a { padding: 16px; }
+  .vg__t, .vg__aw, .vg__more a, .vg__t > a { padding: 16px; }
+  .vg__t:has(> a) { padding: 0; }
   .vg__aw li { font-size: 1.0625rem; }
   .vg__ph > span { font-size: .875rem; padding: 5px 10px; }
 }
@@ -1390,9 +1408,9 @@ html.mo-on .vt.is-in .vt__side { opacity: 1; transform: none; }
 .header.is-open .mega__col > a, .header.is-open .mega__col li { opacity: 1; transform: none; transition: opacity .45s var(--mo-ease), transform .55s var(--mo-ease); transition-delay: calc(.08s + var(--i, 0) * 35ms); }
 .mnav .mega__col > a, .mnav .mega__col li, .mnav__group > a, .mnav__group li { opacity: 1; transform: none; }
 
-/* 남색 실적 구역: 넓은 화면에서는 화면 높이보다 조금 길게(115svh), 멈추거나 붙지 않고 평소처럼 스크롤 (2026-12-17 사용자 요청).
+/* 남색 실적 구역: 넓은 화면에서는 화면 높이보다 조금 길게(105svh), 멈추거나 붙지 않고 평소처럼 스크롤 (2026-12-17 사용자 요청).
    격자가 한 화면에 들어가는 높이에서만 */
 @media (min-width: 1024px) and (min-height: 760px) {
-  .vr__body { padding: 0; min-height: 115svh; display: flex; }
+  .vr__body { padding: 0; min-height: 105svh; display: flex; }
   .vr__body > .wrap { display: flex; flex-direction: column; justify-content: center; }
 }

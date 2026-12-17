@@ -217,14 +217,23 @@
       if (vtCta) { vtCta.textContent = s.dataset.cta; vtCta.setAttribute('href', s.dataset.href); }
     };
     var vtPinned = function () { return vt.classList.contains('is-pinned'); };
-    var vtRange = function () { return vt.offsetHeight - vtPin.offsetHeight; };
+    /* 옆으로 흐르는 구간. 끝(바닥 장면)에 화면 높이 70%만큼 더 머문 뒤 다음 구역으로 넘어간다 (2026-12-17 사용자 요청 「바닥 보는 시간 부족」) */
+    var vtRange = function () { return Math.max(1, vt.offsetHeight - vtPin.offsetHeight * 1.7); };
+    /* 스크롤한 만큼 옆으로 흐른다. 멈춤·맞춤 없이, 따라가는 움직임만 부드럽게(매 프레임 남은 거리의 14%씩) (2026-12-17 사용자 요청) */
+    var vtX = -1, vtGoal = 0, vtRaf = 0;
+    var vtFrame = function () {
+      vtX += (vtGoal - vtX) * 0.14;
+      if (Math.abs(vtGoal - vtX) < 0.0005) vtX = vtGoal;
+      vtRail.style.setProperty('--vt-p', vtX.toFixed(4));
+      vtRaf = vtX === vtGoal ? 0 : requestAnimationFrame(vtFrame);
+    };
     var vtUpdate = function () {
       if (!vtPinned()) return;
       var p = Math.min(1, Math.max(0, (hSmall() - vt.getBoundingClientRect().top) / Math.max(1, vtRange())));
-      var i = Math.round(p * (vtN - 1));
-      /* 중간에 걸친 채로 밀리지 않게 장면 단위로만 옮긴다(옮길 때만 짧게 미끄러짐) */
-      vtRail.style.setProperty('--vt-p', (i / (vtN - 1)).toFixed(4));
-      vtOn(i);
+      vtOn(Math.round(p * (vtN - 1)));
+      vtGoal = p;
+      if (vtX < 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) { vtX = p; vtRail.style.setProperty('--vt-p', p.toFixed(4)); return; }
+      if (!vtRaf) vtRaf = requestAnimationFrame(vtFrame);
     };
     /* 외벽 사진의 균열 상자: 사진이 잘린 만큼 계산해 원본 사진 기준 자리(왼쪽 16%, 위 34%, 폭 9%, 높이 36%)에 둔다 */
     var vtBox = function () {
@@ -413,7 +422,13 @@
         var n = btns[(i + k + btns.length) % btns.length]; n.focus(); n.click();
       });
     });
-    var fromHash = function (smooth) { var id = location.hash.slice(1); select(id, !!id && !!document.getElementById(id), smooth === true); };
+    var fromHash = function (smooth) {
+      var id = location.hash.slice(1), el = id && document.getElementById(id);
+      /* 탭 안쪽 자리(#press 등): 그 탭을 열고 그 자리로 */
+      var pane = el && el.getAttribute('role') !== 'tabpanel' && el.closest('[role="tabpanel"]');
+      if (pane) { select(pane.id, false); requestAnimationFrame(function () { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (hSmall ? hSmall() : 80) - 64, behavior: 'instant' }); }); return; }
+      select(id, !!el, smooth === true);
+    };
     window.addEventListener('hashchange', function () { fromHash(true); }); fromHash();
   }
 
